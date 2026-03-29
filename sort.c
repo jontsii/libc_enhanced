@@ -39,6 +39,13 @@ EXPORT void *slctnsrt_dbl(double *arr, int len) { //selection sort
 }
 
 //Quick sort:
+
+void swap_int(int *arr, int i, int j) { //helper
+    arr[i] = arr[j];
+    int temp = arr[j];
+    arr[j] = temp;
+}
+
 int partition_int(int *arr, int low, int high) { //helper
     int pivot = arr[high];
 
@@ -54,22 +61,22 @@ int partition_int(int *arr, int low, int high) { //helper
     return i + 1;
 }
 
-void swap_int(int *arr, int i, int j) { //helper
-    arr[i] = arr[j];
-    int temp = arr[j];
-    arr[j] = temp;
-}
 
 EXPORT void qcksrt_int(int *arr, int low, int high) { //quick sort
     if (low < high) {
 
-        int pi = partitiion_int(arr, low, high);
+        int pi = partition_int(arr, low, high);
 
         qcksrt_int(arr, low, pi -1);
         qcksrt_int(arr, pi + 1, high);
     }
 }
 
+void swap_flt(float *arr, int i, int j) { //helper
+    arr[i] = arr[j];
+    int temp = arr[j];
+    arr[j] = temp;
+}
 
 int partition_flt(float *arr, int low, int high) { //helper
     int pivot = arr[high];
@@ -79,29 +86,29 @@ int partition_flt(float *arr, int low, int high) { //helper
     for (int j = low; j <= high; j++) {
         if (arr[j] < pivot) {
             i += 1;
-            swap_float(arr, i, j);
+            swap_flt(arr, i, j);
         }
     }
     swap_flt(arr, i + 1, high);
     return i + 1;
 }
 
-void swap_flt(float *arr, int i, int j) { //helper
-    arr[i] = arr[j];
-    int temp = arr[j];
-    arr[j] = temp;
-}
 
 EXPORT void qcksrt_flt(float *arr, int low, int high) {
     if (low < high) {
 
-        int pi = partitiion_int(arr, low, high);
+        int pi = partition_flt(arr, low, high);
 
         qcksrt_flt(arr, low, pi -1);
         qcksrt_flt(arr, pi + 1, high);
     }
 }
 
+void swap_dbl(double *arr, int i, int j) { //helper
+    arr[i] = arr[j];
+    int temp = arr[j];
+    arr[j] = temp;
+}
 
 int partition_dbl(double *arr, int low, int high) { //helper
     int pivot = arr[high];
@@ -118,16 +125,10 @@ int partition_dbl(double *arr, int low, int high) { //helper
     return i + 1;
 }
 
-void swap_dbl(double *arr, int i, int j) { //helper
-    arr[i] = arr[j];
-    int temp = arr[j];
-    arr[j] = temp;
-}
-
 EXPORT void qcksrt_dbl(double *arr, int low, int high) {
     if (low < high) {
 
-        int pi = partitiion_int(arr, low, high);
+        int pi = partition_dbl(arr, low, high);
 
         qcksrt_dbl(arr, low, pi -1);
         qcksrt_dbl(arr, pi + 1, high);
