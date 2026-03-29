@@ -1,5 +1,5 @@
 //LINEAR SEARCHES
-int lnrsrch(double *arr, double target, int len) { //linear search
+int lnrsrch_dbl(double *arr, double target, int len) { //linear search
     for (int i = 0; i < len; i++) {
         if (arr[i] == target) {
             return i;
@@ -9,7 +9,7 @@ int lnrsrch(double *arr, double target, int len) { //linear search
     return -1;
 }
 
-int lnrsrch(float* arr, float target, int len) { //linear search
+int lnrsrch_flt(float* arr, float target, int len) { //linear search
     for (int i = 0; i < len; i++) {
         if (arr[i] == target) {
             return i;
@@ -19,7 +19,7 @@ int lnrsrch(float* arr, float target, int len) { //linear search
     return -1;
 }
 
-int lnrsrch(int *arr, int target, int len) { //linear search
+int lnrsrch_int(int *arr, int target, int len) { //linear search
     for (int i = 0; i < len; i++) {
         if (arr[i] == target) {
             return i;
@@ -31,7 +31,7 @@ int lnrsrch(int *arr, int target, int len) { //linear search
 
 //BINARY SEARCHES
 
-int binsrch(int *arr, int target, int len) { //binary search
+int binsrch_int(int *arr, int target, int len) { //binary search
     int low = 0;
     int high = len - 1;
     int mid = 0;
@@ -53,7 +53,7 @@ int binsrch(int *arr, int target, int len) { //binary search
     return -1;
 }
 
-int binsrch(float *arr, float target, int len) { //binary search
+int binsrch_flt(float *arr, float target, int len) { //binary search
     int low = 0;
     int high = len - 1;
     int mid = 0;
@@ -75,7 +75,7 @@ int binsrch(float *arr, float target, int len) { //binary search
     return -1;
 }
 
-int binsrch(double *arr, double target, int len) { //binary search
+int binsrch_dbl(double *arr, double target, int len) { //binary search
     int low = 0;
     int high = len - 1;
     int mid = 0;
