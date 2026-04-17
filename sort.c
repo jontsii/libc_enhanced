@@ -1,5 +1,7 @@
 #include <stdlib.h>
+#include "libc_enhanced.h"
 #include <string.h>
+#include <stdio.h>
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)
 #else
@@ -7,7 +9,7 @@
 #endif
 //Selection sort:
 
-EXPORT void *slctnsrt_int(int *arr, int len) { //selection sort
+EXPORT void slctnsrt_int(int *arr, int len) { //selection sort
     int min = arr[0];
 
     for (int i = 0; i < len; i++) {
@@ -18,7 +20,7 @@ EXPORT void *slctnsrt_int(int *arr, int len) { //selection sort
     }
 }
 
-EXPORT void *slctnsrt_flt(float *arr, int len) { //selection sort
+EXPORT void slctnsrt_flt(float *arr, int len) { //selection sort
     float min = arr[0];
 
     for (int i = 0; i < len; i++) {
@@ -29,7 +31,7 @@ EXPORT void *slctnsrt_flt(float *arr, int len) { //selection sort
     }
 }
 
-EXPORT void *slctnsrt_dbl(double *arr, int len) { //selection sort
+EXPORT void slctnsrt_dbl(double *arr, int len) { //selection sort
     double min = arr[0];
 
     for (int i = 0; i < len; i++) {
@@ -42,9 +44,11 @@ EXPORT void *slctnsrt_dbl(double *arr, int len) { //selection sort
 
 //Quick sort:
 
+//int
+
 void swap_int(int *arr, int i, int j) { //helper
+    int temp = arr[i];
     arr[i] = arr[j];
-    int temp = arr[j];
     arr[j] = temp;
 }
 
@@ -53,9 +57,9 @@ int partition_int(int *arr, int low, int high) { //helper
 
     int i = low - 1;
 
-    for (int j = low; j <= high; j++) {
+    for (int j = low; j <= high - 1; j++) {
         if (arr[j] < pivot) {
-            i += 1;
+            i++;
             swap_int(arr, i, j);
         }
     }
@@ -64,7 +68,7 @@ int partition_int(int *arr, int low, int high) { //helper
 }
 
 
-EXPORT void qcksrt_int(int *arr, int low, int high) { //quick sort
+void qcksrt_int(int *arr, int low, int high) { //quick sort
     if (low < high) {
 
         int pi = partition_int(arr, low, high);
@@ -74,20 +78,23 @@ EXPORT void qcksrt_int(int *arr, int low, int high) { //quick sort
     }
 }
 
+//float
+
+
 void swap_flt(float *arr, int i, int j) { //helper
+    float temp = arr[i];
     arr[i] = arr[j];
-    int temp = arr[j];
     arr[j] = temp;
 }
 
 int partition_flt(float *arr, int low, int high) { //helper
-    int pivot = arr[high];
+    float pivot = arr[high];
 
     int i = low - 1;
 
-    for (int j = low; j <= high; j++) {
+    for (int j = low; j <= high - 1; j++) {
         if (arr[j] < pivot) {
-            i += 1;
+            i++;
             swap_flt(arr, i, j);
         }
     }
@@ -96,7 +103,7 @@ int partition_flt(float *arr, int low, int high) { //helper
 }
 
 
-EXPORT void qcksrt_flt(float *arr, int low, int high) {
+void qcksrt_flt(float *arr, int low, int high) { //quick sort
     if (low < high) {
 
         int pi = partition_flt(arr, low, high);
@@ -106,20 +113,22 @@ EXPORT void qcksrt_flt(float *arr, int low, int high) {
     }
 }
 
+//double
+
 void swap_dbl(double *arr, int i, int j) { //helper
+    double temp = arr[i];
     arr[i] = arr[j];
-    int temp = arr[j];
     arr[j] = temp;
 }
 
 int partition_dbl(double *arr, int low, int high) { //helper
-    int pivot = arr[high];
+    double pivot = arr[high];
 
     int i = low - 1;
 
-    for (int j = low; j <= high; j++) {
+    for (int j = low; j <= high - 1; j++) {
         if (arr[j] < pivot) {
-            i += 1;
+            i++;
             swap_dbl(arr, i, j);
         }
     }
@@ -127,7 +136,8 @@ int partition_dbl(double *arr, int low, int high) { //helper
     return i + 1;
 }
 
-EXPORT void qcksrt_dbl(double *arr, int low, int high) {
+
+void qcksrt_dbl(double *arr, int low, int high) { //quick sort
     if (low < high) {
 
         int pi = partition_dbl(arr, low, high);
@@ -135,85 +145,198 @@ EXPORT void qcksrt_dbl(double *arr, int low, int high) {
         qcksrt_dbl(arr, low, pi -1);
         qcksrt_dbl(arr, pi + 1, high);
     }
-    //if function reaches here, it means an error happened
 }
 
-//combination sort 1:
+//ParallerSort:
+//structs and wrappers:
+typedef struct {int *arr; int low, high;} qcksrt_int_args;
+typedef struct {float *arr; int low, high;} qcksrt_flt_args;
+typedef struct {double *arr; int low, high;} qcksrt_dbl_args;
 
-void cmbsrt1_merge_int(int *arr, int len) {
-    int *temp = malloc(sizeof(int) * len);
+void qcksrt_int_wrapper(void *args) {
+    qcksrt_int_args *arg = (qcksrt_int_args *)args;
+    qcksrt_int(arg[0].arr, arg[0].low, arg[0].high);
+}
+
+void qcksrt_flt_wrapper(void *args) {
+    qcksrt_flt_args *arg = (qcksrt_flt_args *)args;
+    qcksrt_flt(arg[0].arr, arg[0].low, arg[0].high);
+}
+
+void qcksrt_dbl_wrapper(void *args) {
+    qcksrt_dbl_args *arg = (qcksrt_dbl_args *)args;
+    qcksrt_dbl(arg[0].arr, arg[0].low, arg[0].high);
+}
+
+//int:
+
+void paraller_sort_merge_int(int *arr, int len) {
     int *new_arr = malloc(sizeof(int) * len);
-    int i, j, k, l, m, q, r;
-    i = 0;
-    j = (int)(len / 4);
-    k = (int)(len / 4) + (int)(len / 4);
-    l = (int)(len / 4) + ((int)(len / 4) * 2); 
+    int mid = len / 2;
+    int i = 0;
+    int j = mid;
+    int k = 0;
 
-    m = 0;
-    q = 0;
-    r = 0;
-    
-    for (int n = 0; n < (int)(len / 2); n++) { //merge arrays 1 and 2
-        if (arr[i] < arr[j]) {
-            temp[m] = arr[i];
+    while (i < mid && j < len) {
+        if (arr[i] <= arr[j]) {
+            new_arr[k] = arr[i];
             i++;
         }
         else {
-            temp[m] = arr[j];
+            new_arr[k] = arr[j];
             j++;
         }
-        m++;
+        k++;
     }
 
-    for (int o = (int)(len / 2); o < len; o++) { //merge arrays 3 and 4
-        if (arr[k] < arr[l]) {
-            temp[m] = arr[k];
-            k++;
-        }
-        else {
-            temp[m] = arr[l];
-            l++;
-        }
-        m++;
-    } 
-
-    for (int p = 0; p < len; p++) { //merge the merged sub-arrays
-        if (arr[q] < arr[r]) {
-            new_arr[p] = arr[q];
-            q++;
-        }
-        else {
-            new_arr[p] = arr[r];
-            r++;
-        }
+    while (i < mid) {
+        new_arr[k++] = arr[i++];
     }
-
-    free(temp);
-    memcpy(new_arr, arr, sizeof(int));
+    
+    while (j < len) {
+        new_arr[k++] = arr[j++];
+    }
+    
+    memcpy(arr, new_arr, sizeof(int) * len);
     free(new_arr);
     return;
 }
 
-EXPORT void cmbsrt1_int(int *arr, int len) {
-    //divide array to 4 parts
-    
-    int lows[4];
-    int highs[4];
+void paraller_sort_int(int *arr, int len) {
+    thread t1, t2;
+    qcksrt_int_args t1_arg = {arr, 0, (int)len / 2};
+    qcksrt_int_args t2_arg = {arr, (int)len / 2, len - 1}; 
 
-    lows[0] = 0;
-    lows[1] = (int)(len / 4);
-    lows[2] = (int)(len / 4) + (int)(len / 4); 
-    lows[3] = (int)(len / 4) + ((int)(len / 4) * 2); 
+    ThreadCreate(qcksrt_int_wrapper, &t1_arg, &t1);
+    ThreadCreate(qcksrt_int_wrapper, &t2_arg, &t2);
 
-    highs[0] = (int)(len / 4) -1;
-    highs[1] = ((int)(len / 4) * 2) -1;
-    highs[2] = ((int)(len / 4) * 3) -1;
-    highs[3] = len - 1;
+    ThreadJoin(t1);
+    ThreadJoin(t2);
 
-    qcksrt_int(arr, lows[0], highs[0]);
-    qcksrt_int(arr, lows[1], highs[1]);
-    qcksrt_int(arr, lows[2], highs[2]);
-    qcksrt_int(arr, lows[3], highs[3]);
-    
-    cmbsrt1_merge_int(arr, len);
+    paraller_sort_merge_int(arr, len);
+    return;
+}
+
+//float:
+void paraller_sort_merge_flt(float *arr, int len) {
+    float *new_arr = malloc(sizeof(int) * len);
+    int mid = len / 2;
+    int i = 0;
+    int j = mid;
+
+    for (int k = 0; k < len / 2; k++) {
+        if (arr[i] < arr[j]) {
+            new_arr[k] = arr[i];
+            i++;
+        }
+        else {
+            new_arr[k] = arr[j];
+            j++;
+        }
+    }
+    *arr = *new_arr;
+    return;
+}
+
+void paraller_sort_flt(float *arr, int len) {
+    thread t1, t2;
+    qcksrt_flt_args t1_arg = {arr, 0, (int)len / 2};
+    qcksrt_flt_args t2_arg = {arr, (int)len / 2, len - 1}; 
+
+    ThreadCreate(qcksrt_int_wrapper, &t1_arg, &t1);
+    ThreadCreate(qcksrt_int_wrapper, &t2_arg, &t2);
+
+    ThreadJoin(t1);
+    ThreadJoin(t2);
+
+    paraller_sort_merge_flt(arr, len);
+    return;
+}
+
+//double:
+
+void paraller_sort_merge_dbl(double *arr, int len) {
+    double *new_arr = malloc(sizeof(int) * len);
+    int mid = len / 2;
+    int i = 0;
+    int j = mid;
+
+    for (int k = 0; k < len / 2; k++) {
+        if (arr[i] < arr[j]) {
+            new_arr[k] = arr[i];
+            i++;
+        }
+        else {
+            new_arr[k] = arr[j];
+            j++;
+        }
+    }
+    *arr = *new_arr;
+    return;
+}
+
+void paraller_sort_dbl(double *arr, int len) {
+    thread t1, t2;
+    qcksrt_dbl_args t1_arg = {arr, 0, (int)len / 2};
+    qcksrt_dbl_args t2_arg = {arr, (int)len / 2, len - 1}; 
+
+    ThreadCreate(qcksrt_int_wrapper, &t1_arg, &t1);
+    ThreadCreate(qcksrt_int_wrapper, &t2_arg, &t2);
+
+    ThreadJoin(t1);
+    ThreadJoin(t2);
+
+    paraller_sort_merge_dbl(arr, len);
+    return;
+} 
+
+EXPORT void QuickSort(void *arr, int len, number_type type) { //assumes array is verified and not NULL
+    switch (type) {
+        case TYPE_INT:
+        qcksrt_int((int*)arr, 0, len);
+        break;
+        case TYPE_FLOAT:
+        qcksrt_flt((float*)arr, 0, len);
+        break;
+        case TYPE_DOUBLE:
+        qcksrt_dbl((double*)arr, 0, len);
+        break;
+        default:
+        //make error
+        break;
+    }
+}
+
+EXPORT void ParallelSort(void *arr, int len, number_type type) { //assumes array is verified and not NULL
+    switch (type) {
+        case TYPE_INT:
+        paraller_sort_int((int*)arr, len);
+        break;
+        case TYPE_FLOAT:
+        paraller_sort_flt((float*)arr, len);
+        break;
+        case TYPE_DOUBLE:
+        paraller_sort_dbl((double*)arr, len);
+        break;
+        default:
+        //make error
+        break;
+    }
+}
+
+EXPORT void SelectionSort(void *arr, int len, number_type type) {
+    switch (type) {
+        case TYPE_INT:
+        slctnsrt_int((int*)arr, len);
+        break;
+        case TYPE_FLOAT:
+        slctnsrt_flt((float*)arr, len);
+        break;
+        case TYPE_DOUBLE:
+        slctnsrt_dbl((double*)arr, len);
+        break;
+        default:
+        //make error
+        break;
+    }
 }
