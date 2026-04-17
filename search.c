@@ -1,3 +1,5 @@
+#include "libc_enhanced.h"
+
 //LINEAR SEARCHES
 int lnrsrch_dbl(double *arr, double target, int len) { //linear search
     for (int i = 0; i < len; i++) {
@@ -95,4 +97,38 @@ int binsrch_dbl(double *arr, double target, int len) { //binary search
     }
     //target not found :
     return -1;
+}
+
+EXPORT int BinarySearch(void *arr, int len, void *target, number_type type) {
+    switch (type) {
+        case TYPE_INT:
+            return binsrch_int((int*)arr, target, len);
+            break;
+        case TYPE_FLOAT:
+            return binsrch_int((float*)arr, target, len);
+            break;
+        case TYPE_DOUBLE:
+            return binsrch_int((double*)arr, target, len);
+            break;
+        default:
+            return -1;
+            break; 
+    }
+}
+
+EXPORT int LinearSearch(void *arr, int len, void *target, number_type type) {
+    switch (type) {
+        case TYPE_INT:
+            return lnrsrch_int((int*)arr, target, len);
+            break;
+        case TYPE_FLOAT:
+            return lnrsrch_int((float*)arr, target, len);
+            break;
+        case TYPE_DOUBLE:
+            return lnrsrch_int((double*)arr, target, len);
+            break;
+        default:
+            return -1;
+            break; 
+    }
 }

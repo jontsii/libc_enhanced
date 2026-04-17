@@ -8,14 +8,8 @@
 #endif //_WIN32 _WIN64
 
 //SEARCHING ALGORITHMS:
-int lnrsrch_dbl(double *arr, double target, int len);
-int lnrsrch_flt(float *arr, float target, int len);
-int lnrsrch_int(int *arr, int target, int len);
-
-//binary search
-int binsrch_int(int *arr, int target, int len);
-int binsrch_flt(float *arr, float target, int len);
-int binsrch_sbl(double *arr, double target, int len);
+EXPORT int BinarySearch(void *arr, int len, void *target, number_type type);
+EXPORT int LinearSearch(void *arr, int len, void *target, number_type type);
 
 //SORTING ALGORITHMS:
 
