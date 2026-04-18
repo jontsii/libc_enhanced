@@ -29,7 +29,7 @@ int main() {
 
             QueryPerformanceCounter(&start);
 
-            ParallerSort(arr, item_count, TYPE_DOUBLE);
+            InsertionSort(arr, item_count, TYPE_DOUBLE);
 
             QueryPerformanceCounter(&end);
 

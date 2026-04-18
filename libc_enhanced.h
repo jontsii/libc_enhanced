@@ -27,6 +27,8 @@ EXPORT void ParallelSort(void *arr, int len, number_type type);
 
 EXPORT void SelectionSort(void *arr, int len, number_type type);
 
+EXPORT void InsertionSort(void *arr, int len, number_type type);
+
 //THREADING:
 
 #ifdef _WIN32

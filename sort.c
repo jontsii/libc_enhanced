@@ -42,6 +42,55 @@ EXPORT void slctnsrt_dbl(double *arr, int len) { //selection sort
     }
 }
 
+//Insertion sort:
+
+void insrtnsrt_int(int *arr, int len) {
+    int k, j;
+
+    for (int i = 1; i < len; i++) {
+        k = arr[i];
+        j = i - 1;
+
+        while (j >= 0 && arr[j] > k) {
+            arr[j + 1] = arr[j];
+            j -= 1;
+        }
+        arr[j + 1] = k;
+    }
+}
+
+void insrtnsrt_flt(float *arr, int len) {
+    float k;
+    int j;
+
+    for (int i = 1; i < len; i++) {
+        k = arr[i];
+        j = i - 1;
+
+        while (j >= 0 && arr[j] > k) {
+            arr[j + 1] = arr[j];
+            j -= 1;
+        }
+        arr[j + 1] = k;
+    }
+}
+
+void insrtnsrt_int(double *arr, int len) {
+    double k;
+    int j;
+
+    for (int i = 1; i < len; i++) {
+        k = arr[i];
+        j = i - 1;
+
+        while (j >= 0 && arr[j] > k) {
+            arr[j + 1] = arr[j];
+            j -= 1;
+        }
+        arr[j + 1] = k;
+    }
+}
+
 //Quick sort:
 
 //int
@@ -290,53 +339,72 @@ void paraller_sort_dbl(double *arr, int len) {
     return;
 } 
 
+//APIs
+
 EXPORT void QuickSort(void *arr, int len, number_type type) { //assumes array is verified and not NULL
     switch (type) {
         case TYPE_INT:
-        qcksrt_int((int*)arr, 0, len);
-        break;
+            qcksrt_int((int*)arr, 0, len);
+            break;
         case TYPE_FLOAT:
-        qcksrt_flt((float*)arr, 0, len);
-        break;
+            qcksrt_flt((float*)arr, 0, len);
+            break;
         case TYPE_DOUBLE:
-        qcksrt_dbl((double*)arr, 0, len);
-        break;
+            qcksrt_dbl((double*)arr, 0, len);
+            break;
         default:
-        //make error
-        break;
+            //make error
+            break;
     }
 }
 
 EXPORT void ParallelSort(void *arr, int len, number_type type) { //assumes array is verified and not NULL
     switch (type) {
         case TYPE_INT:
-        paraller_sort_int((int*)arr, len);
-        break;
+            paraller_sort_int((int*)arr, len);
+            break;
         case TYPE_FLOAT:
-        paraller_sort_flt((float*)arr, len);
-        break;
+            paraller_sort_flt((float*)arr, len);
+            break;
         case TYPE_DOUBLE:
-        paraller_sort_dbl((double*)arr, len);
-        break;
+            paraller_sort_dbl((double*)arr, len);
+            break;
         default:
-        //make error
-        break;
+            //make error
+            break;
     }
 }
 
 EXPORT void SelectionSort(void *arr, int len, number_type type) {
     switch (type) {
         case TYPE_INT:
-        slctnsrt_int((int*)arr, len);
-        break;
+            slctnsrt_int((int*)arr, len);
+            break;
         case TYPE_FLOAT:
-        slctnsrt_flt((float*)arr, len);
-        break;
+            slctnsrt_flt((float*)arr, len);
+            break;
         case TYPE_DOUBLE:
-        slctnsrt_dbl((double*)arr, len);
-        break;
+            slctnsrt_dbl((double*)arr, len);
+            break;
         default:
-        //make error
-        break;
+            //make error
+            break;
+    }
+}
+
+EXPORT void InsertionSort(void *arr, int len, number_type type) {
+    switch (type) {
+        case TYPE_INT:
+            slctnsrt_int((int*)arr, len);
+            break;
+        case TYPE_FLOAT:
+            slctnsrt_flt((float*)arr, len);
+            break;
+        case TYPE_DOUBLE:
+            slctnsrt_dbl((double*)arr, len);
+            break;
+        default:
+            //make error
+            break;
     }
 }
