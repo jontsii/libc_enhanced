@@ -2,44 +2,83 @@
 #include <string.h>
 #include "libc_enhanced.h"
 
-typedef struct {void *data;
-                int len;
-                int element_size;
-                } list;
-
-list ListCreate(int len, int element_size) {
-    list l = (list){malloc(element_size * len), len, element_size};
+//LIST:
+list ListCreate(int len, int elementSize) {
+    list l = (list){malloc(elementSize * len), len, elementSize};
     return l;
 }
 
-
 void ListAdd(list *l, void *element) {
     l->len++;
-    l->data = realloc(l->data, l->element_size * l->len);
+    l->data = realloc(l->data, l->elementSize * l->len);
     int i = l->len-1;
     unsigned char *base = (char*)l->data;
 
-    memcpy(base + i * l->element_size, element, l->element_size);
+    memcpy(base + i * l->elementSize, element, l->elementSize);
+    return;
 }
 
 void ListRemove(list *l, int index) {
 
     unsigned char *base = (char*)l->data;
 
-    unsigned char *addr = base + index * l->element_size; //set value at index t0 0x00 
-    for (int i = 0; i < l->element_size; i++) {
+    unsigned char *addr = base + index * l->elementSize; //set value at index t0 0x00 
+    for (int i = 0; i < l->elementSize; i++) {
         addr[i] = 0x00;
     }
 
-    void *temp = malloc(l->element_size * (l->len - index));
+    void *temp = malloc(l->elementSize * (l->len - index));
 
-    memcpy(temp, addr + l->element_size, l->element_size * (l->len - index)); //copy memory to the right of index
+    memcpy(temp, addr + l->elementSize, l->elementSize * (l->len - index)); //copy memory to the right of index
 
     l->len--;
 
     l->data = realloc(l->data, l->len); //reallocate buffer
-    memcpy(addr, temp, l->element_size * (l->len - index)); //copy data from the right of index to the right of index - 1
+    memcpy(addr, temp, l->elementSize * (l->len - index)); //copy data from the right of index to the right of index - 1
     
     return;
+}
+
+void ListAccess(list l, int index, void *var) {
+    unsigned char *base = (char*)l.data;
+
+    unsigned char *addr = base + index * l.elementSize;
+
+    memcpy(var, addr, l.elementSize);
+    return;
+}
+
+//MAP:
+
+map MapCreate(int keyElementSize, int valElementSize) {
+    map m = (map){ListCreate(1, keyElementSize), ListCreate(1, valElementSize)};
+    return m;
+}
+
+void MapAdd(map *m, void *newKey, void *newVal) {
+    ListAdd(&m->keys, newKey);
+    ListAdd(&m->vals, newVal);
+    return;
+}
+
+void MapRemove(map *m, void *kv) {
+    char *addr;
+    for (int i = 0; i < m->keys.len; i++) {
+        addr = i * m->keys.elementSize;
+        if (memcmp(addr, kv, m->keys.elementSize) == 0) {
+            ListRemove(&m->keys, i);
+            ListRemove(&m->vals, i);
+        }
+    }
+}
+
+void MapAccess(map m, void *key, void *dest) {
+    char *addr; //key
+    for (int i = 0; i < m.keys.len; i++) {
+        addr = i = m.keys.elementSize;
+        if (memcmp(addr, key, m.keys.elementSize) == 0) {
+            ListAccess(m.vals, i, dest);
+        }
+    }
 }
 

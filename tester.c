@@ -13,7 +13,7 @@ int main() {
 
         scanf("%i", &item_count);
 
-        double *arr = malloc(sizeof(double) * item_count);
+        int *arr = malloc(sizeof(int) * item_count);
         double *times = malloc(item_count * sizeof(double));
 
         if (item_count == 0) {free(times); free(arr); break;}
@@ -21,7 +21,7 @@ int main() {
         for (int j = 0; j <= 1000; j++) {
 
             for (int i = 0; i < item_count; i++) {
-                arr[i] = rand() / 123;
+                arr[i] = rand();
             }
     
             LARGE_INTEGER start, end, frequency;
@@ -29,7 +29,7 @@ int main() {
 
             QueryPerformanceCounter(&start);
 
-            InsertionSort(arr, item_count, TYPE_DOUBLE);
+            ParallelSort(arr, item_count, TYPE_INT);
 
             QueryPerformanceCounter(&end);
 

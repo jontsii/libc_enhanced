@@ -6,28 +6,21 @@
 #else
 #define EXPORT
 #endif //_WIN32 _WIN64
+typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE} numberType;
 
 //SEARCHING ALGORITHMS:
-EXPORT int BinarySearch(void *arr, int len, void *target, number_type type);
-EXPORT int LinearSearch(void *arr, int len, void *target, number_type type);
+EXPORT int BinarySearch(void *arr, int len, void *target, numberType type);
+EXPORT int LinearSearch(void *arr, int len, void *target, numberType type);
 
 //SORTING ALGORITHMS:
 
-//combination sort 1:
-/*combination sort 1 is a combination of sorting algorithms I invented.
-  it works by dividing the array into 4 equal parts, then sorting those with quicksort, then merging them together, like merge sort does
-  NOTE: this works best for large datasets
-  */
+EXPORT void QuickSort(void *arr, int len, numberType type);
 
-  //quicksort:
-typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE} number_type;
-EXPORT void QuickSort(void *arr, int len, number_type type);
+EXPORT void ParallelSort(void *arr, int len, numberType type);
 
-EXPORT void ParallelSort(void *arr, int len, number_type type);
+EXPORT void SelectionSort(void *arr, int len, numberType type);
 
-EXPORT void SelectionSort(void *arr, int len, number_type type);
-
-EXPORT void InsertionSort(void *arr, int len, number_type type);
+EXPORT void InsertionSort(void *arr, int len, numberType type);
 
 //THREADING:
 
@@ -52,5 +45,16 @@ typedef struct {fptr fn;
 void ThreadCreate(fptr fn, void *args, thread *t);
 void ThreadJoin(thread t);
 void ThreadClose(thread t); //cleanup function for threading
+
+//DATASTRUCTURES:
+
+typedef struct {void *data;
+                int len;
+                int elementSize;
+                } list;
+
+typedef struct {list keys;
+				list vals;
+				} map; 
 
 #endif //LIBC_ENHANCED

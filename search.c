@@ -99,7 +99,7 @@ int binsrch_dbl(double *arr, double target, int len) { //binary search
     return -1;
 }
 
-EXPORT int BinarySearch(void *arr, int len, void *target, number_type type) {
+EXPORT int BinarySearch(void *arr, int len, void *target, numberType type) {
     switch (type) {
         case TYPE_INT:
             return binsrch_int((int*)arr, target, len);
@@ -116,7 +116,7 @@ EXPORT int BinarySearch(void *arr, int len, void *target, number_type type) {
     }
 }
 
-EXPORT int LinearSearch(void *arr, int len, void *target, number_type type) {
+EXPORT int LinearSearch(void *arr, int len, void *target, numberType type) {
     switch (type) {
         case TYPE_INT:
             return lnrsrch_int((int*)arr, target, len);

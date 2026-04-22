@@ -1,12 +1,12 @@
 #include <stdlib.h>
 #include "libc_enhanced.h"
 #include <string.h>
-#include <stdio.h>
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)
 #else
 #define EXPORT
 #endif
+
 //Selection sort:
 
 EXPORT void slctnsrt_int(int *arr, int len) { //selection sort
@@ -44,7 +44,7 @@ EXPORT void slctnsrt_dbl(double *arr, int len) { //selection sort
 
 //Insertion sort:
 
-void insrtnsrt_int(int *arr, int len) {
+void insrtnsrt_int(int *arr, int len) { //insertion sort
     int k, j;
 
     for (int i = 1; i < len; i++) {
@@ -75,7 +75,7 @@ void insrtnsrt_flt(float *arr, int len) {
     }
 }
 
-void insrtnsrt_int(double *arr, int len) {
+void insrtnsrt_dbl(double *arr, int len) {
     double k;
     int j;
 
@@ -341,7 +341,7 @@ void paraller_sort_dbl(double *arr, int len) {
 
 //APIs
 
-EXPORT void QuickSort(void *arr, int len, number_type type) { //assumes array is verified and not NULL
+EXPORT void QuickSort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
     switch (type) {
         case TYPE_INT:
             qcksrt_int((int*)arr, 0, len);
@@ -358,7 +358,7 @@ EXPORT void QuickSort(void *arr, int len, number_type type) { //assumes array is
     }
 }
 
-EXPORT void ParallelSort(void *arr, int len, number_type type) { //assumes array is verified and not NULL
+EXPORT void ParallelSort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
     switch (type) {
         case TYPE_INT:
             paraller_sort_int((int*)arr, len);
@@ -375,7 +375,7 @@ EXPORT void ParallelSort(void *arr, int len, number_type type) { //assumes array
     }
 }
 
-EXPORT void SelectionSort(void *arr, int len, number_type type) {
+EXPORT void SelectionSort(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             slctnsrt_int((int*)arr, len);
@@ -392,16 +392,16 @@ EXPORT void SelectionSort(void *arr, int len, number_type type) {
     }
 }
 
-EXPORT void InsertionSort(void *arr, int len, number_type type) {
+EXPORT void InsertionSort(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
-            slctnsrt_int((int*)arr, len);
+            insrtnsrt_int((int*)arr, len);
             break;
         case TYPE_FLOAT:
-            slctnsrt_flt((float*)arr, len);
+            insrtnsrt_flt((float*)arr, len);
             break;
         case TYPE_DOUBLE:
-            slctnsrt_dbl((double*)arr, len);
+            insrtnsrt_dbl((double*)arr, len);
             break;
         default:
             //make error
