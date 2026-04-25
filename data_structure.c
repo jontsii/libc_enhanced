@@ -75,7 +75,7 @@ void MapRemove(map *m, void *kv) {
 void MapAccess(map m, void *key, void *dest) {
     char *addr; //key
     for (int i = 0; i < m.keys.len; i++) {
-        addr = i = m.keys.elementSize;
+        addr = i * m.keys.elementSize;
         if (memcmp(addr, key, m.keys.elementSize) == 0) {
             ListAccess(m.vals, i, dest);
         }
