@@ -88,4 +88,13 @@ EXPORT int ArraySearch(void *arr, void *target, int len, int elementSize); //for
 EXPORT bool ArrayContains(void *arr, void *val, int len, int elementSize);
 EXPORT void ArrayConversion(void *arr, void *newArr, numberType type, int len, int elementSize);
 
+//time handling
+typedef struct {int year, month, day, hour, 
+				minute, second, millisecond;
+				char weekDay[9];
+			    } timeStamp;
+
+EXPORT void getTime(timeStamp *t); //returns UTC time
+EXPORT void addTime(timeStamp *a, timeStamp b); 
+
 #endif //LIBC_ENHANCED
