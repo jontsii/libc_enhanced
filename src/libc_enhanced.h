@@ -17,12 +17,10 @@ EXPORT int LinearSearch(void *arr, int len, void *target, numberType type); //fo
 //SORTING ALGORITHMS:
 
 EXPORT void QuickSort(void *arr, int len, numberType type);
-
 EXPORT void ParallelSort(void *arr, int len, numberType type);
-
 EXPORT void SelectionSort(void *arr, int len, numberType type);
-
 EXPORT void InsertionSort(void *arr, int len, numberType type);
+EXPORT void Sort(void *arr, int len, numberType type);
 
 //THREADING:
 

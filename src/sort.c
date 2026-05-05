@@ -410,3 +410,10 @@ EXPORT void InsertionSort(void *arr, int len, numberType type) {
             break;
     }
 }
+
+EXPORT void Sort(void *arr, int len, numberType type) {
+    if (len < 128) InsertionSort(arr, len, type);
+    else if (len > 128 && len < 32768) QuickSort(arr, len, type);
+    else ParallelSort(arr, len, type);
+    return;
+}
