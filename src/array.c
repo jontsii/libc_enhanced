@@ -20,7 +20,7 @@ EXPORT int ArraySearch(void *arr, void *target, int len, int elementSize) {
     unsigned char *base;
     
     for (int i = 0; i < len; i++) {
-        base = i * elementSize;
+        base = arr + i * elementSize;
         if(memcmp(base, target, elementSize) == 0) {
             return i;
         }

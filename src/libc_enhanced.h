@@ -9,8 +9,6 @@
 #define EXPORT
 #endif //_WIN32 _WIN64
 typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE} numberType;
-typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE, TYPE_CHAR,
-			  TYPE_INT_PTR, TYPE_FLOAT_PTR, TYPE_DOUBLE_PTR, TYPE_CHAR_PTR, TYPE_STRUCT} Type;
 
 //SEARCHING ALGORITHMS:
 EXPORT int BinarySearch(void *arr, int len, void *target, numberType type); //for numbers
@@ -71,16 +69,12 @@ EXPORT void Upper(char *str);
 EXPORT void Replace(char *str, char *old, char *new);
 EXPORT void GetSubstring(char *str, char *dest, int start, int end);
 
-char ascii[] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 
-    'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '!', '"', '#', '$', 
-    '%', '&', '\'', '(', ')', '*', '+', ',', '-', '.', '/', ':', ';', '<', '=', '>', '?', '@', '[', '\\', ']', '^', '_', '`', '{', '|', '}', '~', ' '};
-
-char lower[] = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'};
-char upper[] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-char nums[] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
-
-int ascii_lower[] = {97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122};
-int ascii_upper[] = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90};
+extern int ascii_upper[26];
+extern int ascii_lower[26];
+extern char lower[26];
+extern char upper[26];
+extern char nums[10];
+extern char ascii[100];
 
 
 //array handling
