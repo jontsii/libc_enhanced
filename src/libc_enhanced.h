@@ -120,4 +120,34 @@ EXPORT double StandardDeviation(void *arr, int len, numberType type, bool useGPU
 EXPORT double Percentile(void *arr, int percent, int len, numberType type);
 EXPORT double Product(void *arr, int len, numberType type);
 
+//OS interaction
+
+//directory / file stuff
+void MakeDirectory(char *path);
+void RemoveDirectory(char *path);
+void RenameFile(char *path, char *newName);
+void Delete(char *path);
+char **ListDirectory(char *path);
+bool Exists(char *path);
+char *GetCurrentWorkingDirectory();
+void *LoadFunctionFromSharedLibrary(char *path, char *functionName);
+
+typedef enum {PATH, HOME, DEBUG} environmentVariableKind;
+typedef enum {AMD_64, ARM_64, INTEL_86, X86_64, RISC_V} CPUArchitecture;
+
+void AddEnvironVariable(char *name, environmentVariableKind kind);
+void GetEnvironVariables(environmentVariableKind kind);
+
+void RunShellCommand(char *command);
+char *ReadShell();
+
+char *GetOSName();
+
+typedef struct {char *version; char *name;} OSData;
+typedef struct {int coreCount; int RAM; int freeRAM;
+				CPUArchitecture architecture; OSData osData; int pageSize;} machineSpecs;
+
+OSData GetOSInfo();
+machineSpecs GetMachineInfo();
+
 #endif //LIBC_ENHANCED

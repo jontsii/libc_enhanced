@@ -621,7 +621,8 @@ void launchRndArr(void *args, int threadsPerBlock) {
 //dispatcher
 
 launcher l_table[] = {launchAdd, launchSub, launchMul, launchDiv, launchPow, launchSqrt, launchExp, launchLog, 
-                      launchFloor, launchCeil, launchRound, launchSine, launchCos, launchTan, launchAddby, launchSubby, launchMulby, launchDivby, launchPowby, launchRndArr};
+                      launchFloor, launchCeil, launchRound, launchSine, launchCos, launchTan, launchAddby, 
+                      launchSubby, launchMulby, launchDivby, launchPowby, launchRndArr};
 
 void LaunchGPU(void *args, int id) {
     //allocate and copy memory

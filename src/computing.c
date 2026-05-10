@@ -570,7 +570,144 @@ double percentile_dbl(double *arr, int len, int percentile) {
     return index;
 }
 
+//addby
+void addbyCPU_int(int *arr, int x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] += x;
+    }
+    return;
+}
 
+void addbyCPU_flt(float *arr, float x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] += x;
+    }
+    return;
+}
+
+void addbyCPU_dbl(double *arr, double x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] += x;
+    }
+    return;
+}
+
+//subby
+
+void subbyCPU_int(int *arr, int x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] -= x;
+    }
+    return;
+}
+
+void subbyCPU_flt(float *arr, float x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] -= x;
+    }
+    return;
+}
+
+void subbyCPU_dbl(double *arr, double x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] -= x;
+    }
+    return;
+}
+
+//mulby
+
+void mulbyCPU_int(int *arr, int x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] *= x;
+    }
+    return;
+}
+
+void mulbyCPU_flt(float *arr, float x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] *= x;
+    }
+    return;
+}
+
+void mulbyCPU_dbl(double *arr, double x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] *= x;
+    }
+    return;
+}
+
+//divby
+
+void divbyCPU_int(int *arr, int x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] /= x;
+    }
+    return;
+}
+
+void divbyCPU_flt(float *arr, float x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] /= x;
+    }
+    return;
+}
+
+void divbyCPU_dbl(double *arr, double x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] /= x;
+    }
+    return;
+}
+
+//powby
+void powbyCPU_int(int *arr, int x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] = pow(arr[i], x);
+    }
+    return;
+}
+
+void powbyCPU_flt(float *arr, float x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] = pow(arr[i], x);
+    }
+    return;
+}
+
+void powbyCPU_dbl(double *arr, double x, int len) {
+    for (int i = 0; i < len; i++) {
+        arr[i] = pow(arr[i], x);
+    }
+    return;
+}
+
+//gen_rnd_arr
+
+void rnd_rrCPU_int(int *arr, int len) {
+    srand(0x1A2B3C4D);
+    for (int i = 0; i < len; i++) {
+        arr[i] = rand();
+    }
+    return;
+}
+
+void rnd_arrCPU_flt(float *arr, int len) {
+    srand(0x1A2B3C4D);
+    for (int i = 0; i < len; i++) {
+        arr[i] = rand() / 12.34;
+    }
+    return;
+}
+
+void rnd_arrCPU_dbl(double *arr, int len) {
+    srand(0x1A2B3C4D);
+    for (int i = 0; i < len; i++) {
+        arr[i] = rand() / 12.34;
+    }
+    return;
+}
 
 //APIs
 
@@ -1017,5 +1154,160 @@ EXPORT double Product(void *arr, int len, numberType type) {
         default:
             //throw error
             break;
+    }
+}
+
+EXPORT void GenerateRandomArray(void *arr, int len, numberType type, bool useGPU) {
+    if (useGPU) {
+        type2Args args = {arr, len, 0, type};
+
+        LaunchGPU((void*)&args, 19);
+    }
+    else {
+        switch (type) {
+            case TYPE_INT:
+                return product_int((int*)arr, len);
+                break;
+            case TYPE_FLOAT:
+                return product_flt((float*)arr, len);
+                break;
+            case TYPE_DOUBLE:
+                return product_dbl((double*)arr, len);
+                break;
+            default:
+                //throw error
+                break;
+        }
+    }
+    return;
+}
+
+EXPORT void AddBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+    if (useGPU) {
+        type2Args args = {arr1, len, x, type};
+        
+        LaunchGPU((void*)&args, 14);
+        return;
+    }
+    else {
+        switch (type) {
+            case TYPE_INT:
+                addbyCPU_int((int*)arr1, x, len);
+                break;
+            case TYPE_FLOAT:
+                addbyCPU_flt((float*)arr1, x, len);
+                break;
+            case TYPE_DOUBLE:
+                addbyCPU_dbl((double*)arr1, x, len);
+                break;
+            default:
+                //throw error
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void SubtractBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+    if (useGPU) {
+        type2Args args = {arr1, len, x, type};
+        
+        LaunchGPU((void*)&args, 15);
+        return;
+    }
+    else {
+        switch (type) {
+            case TYPE_INT:
+                subbyCPU_int((int*)arr1, x, len);
+                break;
+            case TYPE_FLOAT:
+                subbyCPU_flt((float*)arr1, x, len);
+                break;
+            case TYPE_DOUBLE:
+                subbyCPU_dbl((double*)arr1, x, len);
+                break;
+            default:
+                //throw error
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void MultiplyBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+    if (useGPU) {
+        type2Args args = {arr1, len, x, type};
+        
+        LaunchGPU((void*)&args, 16);
+        return;
+    }
+    else {
+        switch (type) {
+            case TYPE_INT:
+                mulbyCPU_int((int*)arr1, x, len);
+                break;
+            case TYPE_FLOAT:
+                mulbyCPU_flt((float*)arr1, x, len);
+                break;
+            case TYPE_DOUBLE:
+                mulbyCPU_dbl((double*)arr1, x, len);
+                break;
+            default:
+                //throw error
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void DivideBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+    if (useGPU) {
+        type2Args args = {arr1, len, x, type};
+        
+        LaunchGPU((void*)&args, 17);
+        return;
+    }
+    else {
+        switch (type) {
+            case TYPE_INT:
+                divbyCPU_int((int*)arr1, x, len);
+                break;
+            case TYPE_FLOAT:
+                divbyCPU_flt((float*)arr1, x, len);
+                break;
+            case TYPE_DOUBLE:
+                divbyCPU_dbl((double*)arr1, x, len);
+                break;
+            default:
+                //throw error
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void PowerBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+    if (useGPU) {
+        type2Args args = {arr1, len, x, type};
+        
+        LaunchGPU((void*)&args, 18);
+        return;
+    }
+    else {
+        switch (type) {
+            case TYPE_INT:
+                powbyCPU_int((int*)arr1, x, len);
+                break;
+            case TYPE_FLOAT:
+                powbyCPU_flt((float*)arr1, x, len);
+                break;
+            case TYPE_DOUBLE:
+                powbyCPU_dbl((double*)arr1, x, len);
+                break;
+            default:
+                //throw error
+                break;
+        }
+        return;
     }
 }

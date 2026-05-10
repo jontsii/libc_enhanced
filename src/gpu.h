@@ -11,7 +11,7 @@ typedef struct {void *arr1;
 
 typedef struct {void *arr;
                 int len;
-                int base;
+                double base;
                 numberType type;
                 } type2Args;
 
