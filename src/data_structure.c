@@ -62,9 +62,9 @@ void MapAdd(map *m, void *newKey, void *newVal) {
 }
 
 void MapRemove(map *m, void *kv) {
-    char *addr;
+    char *addr = m->keys.data;
     for (int i = 0; i < m->keys.len; i++) {
-        addr = m->keys.data + i * m->keys.elementSize;
+        if (i > 0) addr += m->keys.elementSize;
         if (memcmp(addr, kv, m->keys.elementSize) == 0) {
             ListRemove(&m->keys, i);
             ListRemove(&m->vals, i);
@@ -73,9 +73,9 @@ void MapRemove(map *m, void *kv) {
 }
 
 void MapAccess(map m, void *key, void *dest) {
-    char *addr; //key
+    char *addr = m.keys.data; //key
     for (int i = 0; i < m.keys.len; i++) {
-        addr = m.keys.data + i * m.keys.elementSize;
+        if(i > 0) addr += m.keys.elementSize;
         if (memcmp(addr, key, m.keys.elementSize) == 0) {
             ListAccess(m.vals, i, dest);
         }

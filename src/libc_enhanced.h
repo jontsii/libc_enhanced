@@ -64,15 +64,15 @@ EXPORT int StringSearch(const char *str, const char *s); //for strings
 EXPORT void Split(char *str, char *delimiter, char **dest);
 EXPORT void Lower(char *str);
 EXPORT void Upper(char *str);
-EXPORT void Replace(char *str, char *old, char *new);
+EXPORT void Replace(char *str, char *old, char *newStr);
 EXPORT void GetSubstring(char *str, char *dest, int start, int end);
 
-extern int ascii_upper[26];
-extern int ascii_lower[26];
+extern int ascii_upper[26]; //ascii indexes
+extern int ascii_lower[26]; //ascii indexes
 extern char lower[26];
 extern char upper[26];
 extern char nums[10];
-extern char ascii[100];
+extern char ascii[100]; //letters, numbers, punctuation
 
 
 //array handling
@@ -86,7 +86,38 @@ typedef struct {int year, month, day, hour,
 				char weekDay[9];
 			    } timeStamp;
 
-EXPORT void getTime(timeStamp *t); //returns UTC time
-EXPORT void addTime(timeStamp *a, timeStamp b); 
+EXPORT void GetTime(timeStamp *t); //returns UTC time
+EXPORT void AddTime(timeStamp *a, timeStamp b); 
+
+//numerical computing:
+EXPORT void Add(void *arr1, void *arr2, int len, numberType type, bool useGPU);
+EXPORT void Subtract(void *arr1, void *arr2, int len, numberType type, bool useGPU);
+EXPORT void Multiply(void *arr1, void *arr2, int len, numberType type, bool useGPU);
+EXPORT void Divide(void *arr1, void *arr2, int len, numberType type, bool useGPU);
+EXPORT void Power(void *arr1, void *arr2, int len, numberType type, bool useGPU);
+EXPORT void SquareRoot(void *arr, int len, numberType type, bool useGPU);
+
+EXPORT void Exponential(void *arr, int len, numberType type, bool useGPU);
+EXPORT void Logarithmic(void *arr, int len, numberType type, int base, bool useGPU);
+
+EXPORT void Sine(void *arr, int len, numberType type, bool useGPU);
+EXPORT void Cosine(void *arr, int len, numberType type, bool useGPU);
+EXPORT void Tangent(void *arr, int len, numberType type, bool useGPU);
+
+EXPORT void Floor(void *arr, int len, numberType type, bool useGPU);
+EXPORT void Ceiling(void *arr, int len, numberType type, bool useGPU);
+EXPORT void Round(void *arr, int len, numberType type, bool useGPU);
+
+EXPORT double Mean(void *arr, int len, numberType type);
+EXPORT double Median(void *arr, int len, numberType type);
+EXPORT double Summary(void *arr, int len, numberType type);
+
+EXPORT double Min(void *arr, int len, numberType type);
+EXPORT double Max(void *arr, int len, numberType type);
+EXPORT int SearchMin(void *arr, int len, numberType type);
+EXPORT int SearchMax(void *arr, int len, numberType type);
+EXPORT double StandardDeviation(void *arr, int len, numberType type, bool useGPU); //add gpu functions!!!!!!!!
+EXPORT double Percentile(void *arr, int percent, int len, numberType type);
+EXPORT double Product(void *arr, int len, numberType type);
 
 #endif //LIBC_ENHANCED

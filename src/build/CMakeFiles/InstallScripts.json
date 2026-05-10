@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/code_projects/C/libc_enhanced/src/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

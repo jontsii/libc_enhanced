@@ -5,11 +5,11 @@
 
 EXPORT bool ArrayContains(void *arr, void *val, int len, int elementSize) {
     unsigned char *base = arr;
-    void *elem;
+    void *elem = malloc(elementSize);
     for (int i = 0; i < len; i++) {
         base += i * elementSize;
         memcpy(elem, base, elementSize);
-        if (elem == val) {
+        if (memcmp(elem, val, elementSize) == 0) {
             return true;
         }
     }
@@ -17,10 +17,10 @@ EXPORT bool ArrayContains(void *arr, void *val, int len, int elementSize) {
 }
 
 EXPORT int ArraySearch(void *arr, void *target, int len, int elementSize) {
-    unsigned char *base;
+    unsigned char *base = arr;
     
     for (int i = 0; i < len; i++) {
-        base = arr + i * elementSize;
+        if (i > 0) base += elementSize;
         if(memcmp(base, target, elementSize) == 0) {
             return i;
         }

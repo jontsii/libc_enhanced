@@ -86,7 +86,7 @@ EXPORT void Upper(char *str) {
     return;
 }
 
-EXPORT void Replace(char *str, char *old, char *new) {
+EXPORT void Replace(char *str, char *old, char *newStr) {
     int count = Count(str, old);
     int *indexes = malloc(count * sizeof(int));
     char *temp_str;
@@ -107,7 +107,7 @@ EXPORT void Replace(char *str, char *old, char *new) {
 
     for (int j = 0; j < count; j++) { //replace the old values
         char *elem = str + indexes[j] * sizeof(char);
-        memcpy(elem, new, strlen(new) * sizeof(char));
+        memcpy(elem, newStr, strlen(newStr) * sizeof(char));
     }
     return;
 }
@@ -142,3 +142,5 @@ EXPORT void Remove(char *str, char *s) {
     memcpy(new_str, str, (strlen(str) - count) * sizeof(char));
     return;
 }
+
+//add StringSort
