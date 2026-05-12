@@ -685,7 +685,7 @@ void powbyCPU_dbl(double *arr, double x, int len) {
 
 //gen_rnd_arr
 
-void rnd_rrCPU_int(int *arr, int len) {
+void rnd_arrCPU_int(int *arr, int len) {
     srand(0x1A2B3C4D);
     for (int i = 0; i < len; i++) {
         arr[i] = rand();
@@ -1157,22 +1157,22 @@ EXPORT double Product(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void GenerateRandomArray(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void GenerateRandomArray(void *arr, int len, int multiplier, numberType type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {arr, len, multiplier, type};
 
         LaunchGPU((void*)&args, 19);
     }
     else {
         switch (type) {
             case TYPE_INT:
-                return product_int((int*)arr, len);
+                return rnd_arrCPU_int((int*)arr, len);
                 break;
             case TYPE_FLOAT:
-                return product_flt((float*)arr, len);
+                return rnd_arrCPU_flt((float*)arr, len);
                 break;
             case TYPE_DOUBLE:
-                return product_dbl((double*)arr, len);
+                return rnd_arrCPU_dbl((double*)arr, len);
                 break;
             default:
                 //throw error

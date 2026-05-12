@@ -23,17 +23,14 @@ int main() {
 
         for (int j = 0; j <= test_count; j++) {
 
-            for (int i = 0; i < item_count; i++) {
-                arr1[i] = rand();
-                arr2[i] = rand();
-            }
+            GenerateRandomArray(arr1, item_count, 32678, TYPE_FLOAT, true);
     
             LARGE_INTEGER start, end, frequency;
             QueryPerformanceFrequency(&frequency);
 
             QueryPerformanceCounter(&start);
 
-            Logarithmic(arr1, item_count, TYPE_FLOAT, 10, true);
+            Tangent(arr1, item_count, TYPE_FLOAT, true);
 
             QueryPerformanceCounter(&end);
 

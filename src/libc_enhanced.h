@@ -56,6 +56,15 @@ typedef struct {void *data;
 typedef struct {list keys;
 				list vals;
 				} map; 
+				
+EXPORT list ListCreate(int len, int elementSize);
+EXPORT void ListAdd(list *l, void *element);
+EXPORT void ListRemove(list *l, int index);
+EXPORT void ListAccess(list l, int index, void *var);
+EXPORT map MapCreate(int keyElementSize, int valElementSize);
+EXPORT void MapAdd(map *m, void *newKey, void *newVal);
+EXPORT void MapRemove(map *m, void *kv);
+EXPORT void MapAccess(map m, void *key, void *dest);
 
 
 //STRING HANDLING
@@ -97,6 +106,13 @@ EXPORT void Divide(void *arr1, void *arr2, int len, numberType type, bool useGPU
 EXPORT void Power(void *arr1, void *arr2, int len, numberType type, bool useGPU);
 EXPORT void SquareRoot(void *arr, int len, numberType type, bool useGPU);
 
+EXPORT void GenerateRandomArray(void *arr, int len, int multiplier, numberType type, bool useGPU);
+EXPORT void AddBy(void *arr1, double x, int len, numberType type, bool useGPU);
+EXPORT void SubtractBy(void *arr1, double x, int len, numberType type, bool useGPU);
+EXPORT void MultiplyBy(void *arr1, double x, int len, numberType type, bool useGPU);
+EXPORT void DivideBy(void *arr1, double x, int len, numberType type, bool useGPU);
+EXPORT void PowerBy(void *arr1, double x, int len, numberType type, bool useGPU);
+
 EXPORT void Exponential(void *arr, int len, numberType type, bool useGPU);
 EXPORT void Logarithmic(void *arr, int len, numberType type, int base, bool useGPU);
 
@@ -123,14 +139,14 @@ EXPORT double Product(void *arr, int len, numberType type);
 //OS interaction
 
 //directory / file stuff
-void MakeDirectory(char *path);
-void RemoveDirectory(char *path);
-void RenameFile(char *path, char *newName);
+void MakeDir(char *path);
+void RemoveDir(char *path);
 void Delete(char *path);
-char **ListDirectory(char *path);
+void Write(char *path, char *data);
+void Read(char *path, char *dest);
+list ListDir(char *path);
 bool Exists(char *path);
-char *GetCurrentWorkingDirectory();
-void *LoadFunctionFromSharedLibrary(char *path, char *functionName);
+char *GetCurrentWorkingDir();
 
 typedef enum {PATH, HOME, DEBUG} environmentVariableKind;
 typedef enum {AMD_64, ARM_64, INTEL_86, X86_64, RISC_V} CPUArchitecture;
@@ -141,7 +157,6 @@ void GetEnvironVariables(environmentVariableKind kind);
 void RunShellCommand(char *command);
 char *ReadShell();
 
-char *GetOSName();
 
 typedef struct {char *version; char *name;} OSData;
 typedef struct {int coreCount; int RAM; int freeRAM;

@@ -1,5 +1,6 @@
 #include <cuda_runtime.h>
 #include <math_functions.h>
+#include <curand_kernel.h>
 #include "libc_enhanced.h"
 #include <stdio.h>
 #include "gpu.h"
@@ -200,14 +201,14 @@ __global__ void powbyk(T *arr, T x, int len) {
 
 //generate random array
 template <typename T>
-__global__ void gen_rnd_arrk(T *arr, T seed, int len) {
+__global__ void gen_rnd_arrk(T *arr, int seed, int multiplier, int len) {
     int i = blockIdx.x * blockDim.x + threadIdx.x;
 
     if (i < len) {
-        arr[i] = seed;
-        arr[i] = seed << 13;
-        arr[i] = seed >> 17;
-        arr[i] = seed << 5;
+        curandState state;
+        curand_init(seed, i, 0, &state);
+
+        arr[i] = curand_uniform(&state) * multiplier;
     }
 }
 
@@ -599,16 +600,20 @@ void launchPowby(void *args, int threadsPerBlock) {
 
 void launchRndArr(void *args, int threadsPerBlock) {
     type2Args *arg = (type2Args*)args;
+    unsigned int seed;
 
     switch(arg->type) {
         case TYPE_INT:
-            gen_rnd_arrk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->base, arg->len);
+            seed = 0x1A2B3C4D;
+            gen_rnd_arrk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, seed, arg->base, arg->len);
             break;
         case TYPE_FLOAT:
-            gen_rnd_arrk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->base, arg->len);
+            seed = 0x1A2B3C4D;
+            gen_rnd_arrk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, seed, arg->base, arg->len);
             break;
         case TYPE_DOUBLE:
-            gen_rnd_arrk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->base, arg->len);
+            seed = 0x1A2B3C4D;
+            gen_rnd_arrk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, seed, arg->base, arg->len);
             break;
         default:
             //throw error
@@ -629,12 +634,12 @@ void LaunchGPU(void *args, int id) {
     int threadsPerBlock;
 
     if (id <= 4) {
-        threadsPerBlock = 256;
 
         type1Args *arg = (type1Args*)args;
         void *dest1, *dest2;
         
         if (arg->type == TYPE_DOUBLE) {
+            threadsPerBlock = 128;
             cudaMalloc((void**)&dest1, sizeof(double) * arg->len);
             cudaMalloc((void**)&dest2, sizeof(double) * arg->len);
 
@@ -642,6 +647,7 @@ void LaunchGPU(void *args, int id) {
             cudaMemcpy(dest1, arg->arr1, sizeof(double) * arg->len, cudaMemcpyHostToDevice);
         }
         else {
+            threadsPerBlock = 256;
             cudaMalloc((void**)&dest1, sizeof(int) * arg->len); //int and float are 32 bits
             cudaMalloc((void**)&dest2, sizeof(int) * arg->len); //int and float are 32 bits
 
@@ -673,19 +679,20 @@ void LaunchGPU(void *args, int id) {
     }
 
     else {
-        threadsPerBlock = 512;
 
         type2Args *arg = (type2Args*)args;
 
         void *dest;
 
         if (arg->type == TYPE_DOUBLE) {
+            threadsPerBlock = 256;
             cudaMalloc((void**)&dest, sizeof(double) * arg->len);
             
             cudaMemcpy(dest, arg->arr, sizeof(double) * arg->len, cudaMemcpyHostToDevice);
         }
 
         else {
+            threadsPerBlock = 512;
             cudaMalloc((void**)&dest, sizeof(int) * arg->len); //int and float are 32 bits
 
             cudaMemcpy(dest, arg->arr, sizeof(int) * arg->len, cudaMemcpyHostToDevice);
