@@ -1,0 +1,16 @@
+#ifndef LIBC_ENHANCED_H
+#define LIBC_ENHANCED_H
+
+#include <stdbool.h>
+
+#if defined(_WIN32) || defined(_WIN64)
+#define EXPORT __declspec(dllexport)
+#else
+#define EXPORT
+#endif //_WIN32 _WIN64
+typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE} numberType;
+
+//THREADING:
+void create_error(int code, char *msg, void *info);
+
+#endif //LIBC_ENHANCED

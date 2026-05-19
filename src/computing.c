@@ -1,7 +1,10 @@
 #include "libc_enhanced.h"
-#include "gpu.h"
+#include "int_gpu.h"
+#include "sort_lib.h"
+#include "search_lib.h"
 #include <math.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 
 void addCPU_int(int *arr1, int *arr2, int len) {
@@ -341,7 +344,7 @@ int median_int(int *arr, int len) {
     int *copy = malloc(len * sizeof(int));
     memcpy(copy, arr, sizeof(int) * len);
     
-    Sort(copy, len, TYPE_INT);
+    sort(copy, len, TYPE_INT);
     
     if (len % 2 == 0) { //even
         int val1 = arr[len / 2];
@@ -355,7 +358,7 @@ int median_flt(float *arr, int len) {
     int *copy = malloc(len * sizeof(int));
     memcpy(copy, arr, sizeof(float) * len);
     
-    Sort(copy, len, TYPE_INT);
+    sort(copy, len, TYPE_INT);
     
     if (len % 2 == 0) { //even
         int val1 = arr[len / 2];
@@ -369,7 +372,7 @@ int median_dbl(double *arr, int len) {
     int *copy = malloc(len * sizeof(int));
     memcpy(copy, arr, sizeof(double) * len);
     
-    Sort(copy, len, TYPE_INT);
+    sort(copy, len, TYPE_INT);
     
     if (len % 2 == 0) { //even
         int val1 = arr[len / 2];
@@ -451,7 +454,7 @@ double sum_dbl(double *arr, int len) {
 
 //min
 
-double Min(void *arr, int len, numberType type) {
+double cmpt_min(void *arr, int len, numberType type) {
     void *arr_copy;
     if (type == TYPE_DOUBLE) {
         arr_copy = malloc(sizeof(double) * len);
@@ -462,7 +465,7 @@ double Min(void *arr, int len, numberType type) {
         memcpy(arr_copy, arr, sizeof(double) * len);
     }
 
-    Sort(arr_copy, len, type);
+    sort(arr_copy, len, type);
     double min;
     if (type == TYPE_DOUBLE) memcpy(&min, arr_copy, sizeof(double));
     else memcpy(&min, arr_copy, sizeof(float));
@@ -473,7 +476,7 @@ double Min(void *arr, int len, numberType type) {
 
 //max
 
-double Max(void *arr, int len, numberType type) {
+double cmpt_max(void *arr, int len, numberType type) {
     void *arr_copy;
     if (type == TYPE_DOUBLE) {
         arr_copy = malloc(sizeof(double) * len);
@@ -484,7 +487,7 @@ double Max(void *arr, int len, numberType type) {
         memcpy(arr_copy, arr, sizeof(double) * len);
     }
 
-    Sort(arr_copy, len, type);
+    sort(arr_copy, len, type);
     double min;
     if (type == TYPE_DOUBLE) memcpy(&min, (double*)arr_copy + (len - 1), sizeof(double));
     else memcpy(&min, (int*)arr_copy + (len - 1), sizeof(float));
@@ -495,17 +498,17 @@ double Max(void *arr, int len, numberType type) {
 
 //search min
 
-int SearchMin(void *arr, int len, numberType type) {
-    double min_val = Min(arr, len, type);
-    int index = LinearSearch(arr, len, &min_val, type);
+int search_min(void *arr, int len, numberType type) {
+    double min_val = cmpt_min(arr, len, type);
+    int index = linear_search(arr, len, &min_val, type);
     return index;
 }
 
 //search max
 
-int SearchMax(void *arr, int len, numberType type) {
+int search_max(void *arr, int len, numberType type) {
     double max_val = Max(arr, len, type);
-    int index = LinearSearch(arr, len, &max_val, type);
+    int index = linear_search(arr, len, &max_val, type);
     return index;
 }
 
@@ -541,7 +544,7 @@ int percentile_int(int *arr, int len, int percentile) {
     int *copy = malloc(sizeof(int) * len);
     memcpy(copy, arr, sizeof(int) * len);
 
-    Sort(copy, len, TYPE_INT);
+    sort(copy, len, TYPE_INT);
 
     int index = percentile / 100 * (len - 1);
     free(copy);
@@ -552,7 +555,7 @@ float percentile_flt(float *arr, int len, int percentile) {
     int *copy = malloc(sizeof(float) * len);
     memcpy(copy, arr, sizeof(float) * len);
 
-    Sort(copy, len, TYPE_FLOAT);
+    sort(copy, len, TYPE_FLOAT);
 
     int index = percentile / 100 * (len - 1);
     free(copy);
@@ -563,7 +566,7 @@ double percentile_dbl(double *arr, int len, int percentile) {
     int *copy = malloc(sizeof(double) * len);
     memcpy(copy, arr, sizeof(double) * len);
 
-    Sort(copy, len, TYPE_DOUBLE);
+    sort(copy, len, TYPE_DOUBLE);
 
     int index = percentile / 100 * (len - 1);
     free(copy);
@@ -711,7 +714,7 @@ void rnd_arrCPU_dbl(double *arr, int len) {
 
 //APIs
 
-EXPORT void Add(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void add(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -737,7 +740,7 @@ EXPORT void Add(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Subtract(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void sub(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -763,7 +766,7 @@ EXPORT void Subtract(void *arr1, void *arr2, int len, numberType type, bool useG
     }
 }
 
-EXPORT void Multiply(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void mul(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -789,7 +792,7 @@ EXPORT void Multiply(void *arr1, void *arr2, int len, numberType type, bool useG
     }
 }
 
-EXPORT void Divide(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void div(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -815,7 +818,7 @@ EXPORT void Divide(void *arr1, void *arr2, int len, numberType type, bool useGPU
     }
 }
 
-EXPORT void Power(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void pow(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -841,7 +844,7 @@ EXPORT void Power(void *arr1, void *arr2, int len, numberType type, bool useGPU)
     }
 }
 
-EXPORT void SquareRoot(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void sqrt(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -867,7 +870,7 @@ EXPORT void SquareRoot(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Exponential(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void exp(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -893,7 +896,7 @@ EXPORT void Exponential(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Logarithmic(void *arr, int len, numberType type, int base, bool useGPU) {
+EXPORT void log(void *arr, int len, numberType type, int base, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, base, type};
         
@@ -919,7 +922,7 @@ EXPORT void Logarithmic(void *arr, int len, numberType type, int base, bool useG
     }
 }
 
-EXPORT void Sine(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void sine(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -945,7 +948,7 @@ EXPORT void Sine(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Cosine(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void cos(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -971,7 +974,7 @@ EXPORT void Cosine(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Tangent(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void tan(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -997,7 +1000,7 @@ EXPORT void Tangent(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Floor(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void floor(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1022,7 +1025,7 @@ EXPORT void Floor(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Ceiling(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void ceil(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1047,7 +1050,7 @@ EXPORT void Ceiling(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void Round(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void round(void *arr, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1072,7 +1075,7 @@ EXPORT void Round(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT double Mean(void *arr, int len, numberType type) {
+EXPORT double mean(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             return mean_int((int*)arr, len);
@@ -1089,7 +1092,7 @@ EXPORT double Mean(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT double Median(void *arr, int len, numberType type) {
+EXPORT double median(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             return median_int((int*)arr, len);
@@ -1106,7 +1109,7 @@ EXPORT double Median(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT double Summary(void *arr, int len, numberType type) {
+EXPORT double sum(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             return sum_int((int*)arr, len);
@@ -1123,7 +1126,7 @@ EXPORT double Summary(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT double Percentile(void *arr, int percent, int len, numberType type) {
+EXPORT double percentile(void *arr, int percent, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             return percentile_int((int*)arr, percent, len);
@@ -1140,7 +1143,7 @@ EXPORT double Percentile(void *arr, int percent, int len, numberType type) {
     }
 }
 
-EXPORT double Product(void *arr, int len, numberType type) {
+EXPORT double product(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             return product_int((int*)arr, len);
@@ -1157,7 +1160,7 @@ EXPORT double Product(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void GenerateRandomArray(void *arr, int len, int multiplier, numberType type, bool useGPU) {
+EXPORT void generate_random_array(void *arr, int len, int multiplier, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, multiplier, type};
 
@@ -1182,7 +1185,7 @@ EXPORT void GenerateRandomArray(void *arr, int len, int multiplier, numberType t
     return;
 }
 
-EXPORT void AddBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void addby(void *arr1, double x, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1208,7 +1211,7 @@ EXPORT void AddBy(void *arr1, double x, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void SubtractBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void subby(void *arr1, double x, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1234,7 +1237,7 @@ EXPORT void SubtractBy(void *arr1, double x, int len, numberType type, bool useG
     }
 }
 
-EXPORT void MultiplyBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void mulby(void *arr1, double x, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1260,7 +1263,7 @@ EXPORT void MultiplyBy(void *arr1, double x, int len, numberType type, bool useG
     }
 }
 
-EXPORT void DivideBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void cmptdivby(void *arr1, double x, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1286,7 +1289,7 @@ EXPORT void DivideBy(void *arr1, double x, int len, numberType type, bool useGPU
     }
 }
 
-EXPORT void PowerBy(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void powby(void *arr1, double x, int len, numberType type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1309,5 +1312,72 @@ EXPORT void PowerBy(void *arr1, double x, int len, numberType type, bool useGPU)
                 break;
         }
         return;
+    }
+}
+
+FILE *stream_fptr;
+int file_len;
+int file_index;
+
+EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void *data, numberType type) {
+    if (ends_with(path, ".txt")) {
+        FILE *f;
+        if (stream_fptr == NULL) f = fopen(path, "r");
+        else f = stream_fptr;
+
+        char *buff = malloc(sizeof(char) * size);
+        fread(buff, sizeof(char), size, f);
+
+        int c = count(buff, delimiter);
+
+        char **splits = malloc(c * sizeof(char*));
+
+        Split(buff, delimiter, splits);
+
+        if (type == TYPE_FLOAT) {
+            float *x = (float*)data;
+            for (int i = 0; i < c; i++) {
+                x[i] = (float)atof(splits[i]);
+            }
+        }
+        if (type == TYPE_INT) {
+            int *x = (float*)data;
+            for (int i = 0; i < c; i++) {
+                x[i] = (int)atoi(splits[i]);
+            }
+        }
+        if (type == TYPE_DOUBLE) {
+            double *x = (double*)data;
+            for (int i = 0; i < c; i++) {
+                x[i] = (double)atof(splits[i]);
+            }
+        }
+
+        if (strlen(buff) < size) { //means file has reached end
+            free(stream_fptr);   
+        }
+        else stream_fptr = f;
+        free(f);
+        return;
+    }
+
+    else if (ends_with(path, ".dat")) {
+        int s;
+        FILE *f;
+        if (stream_fptr == NULL) f = fopen(path, "r");
+        else f = stream_fptr;
+
+        if (type == TYPE_DOUBLE) s = fread(data, 8, size / 8, f);
+        else s = fread(data, 4, size / 4, f);
+
+        if (s < size) { //means file has reached end
+            free(stream_fptr);   
+        }
+        else stream_fptr = f;
+        free(f);
+        return;
+    }
+    else { //means format is not supported
+        return; 
     }
 }

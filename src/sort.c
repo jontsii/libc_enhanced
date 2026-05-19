@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include "libc_enhanced.h"
+#include "threading_lib.h"
 #include <string.h>
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)

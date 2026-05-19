@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "libc_enhanced.h"
+#include "data_structure.h"
 
 //LIST:
 EXPORT list ListCreate(int len, int elementSize) {
@@ -22,7 +23,7 @@ EXPORT void ListRemove(list *l, int index) {
 
     unsigned char *base = (char*)l->data;
 
-    unsigned char *addr = base + index * l->elementSize; //set value at index t0 0x00 
+    unsigned char *addr = base + index * l->elementSize; //set value at index to 0x00 
     for (int i = 0; i < l->elementSize; i++) {
         addr[i] = 0x00;
     }

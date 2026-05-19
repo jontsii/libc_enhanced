@@ -13,7 +13,7 @@ extern char nums[10] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 extern int ascii_lower[26] = {97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122};
 extern int ascii_upper[26] = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90};
 
-EXPORT int Count(const char *str, const char *s) {
+EXPORT int count(const char *str, const char *s) {
     int count;
     for (int i = 0; i < strlen(str); i++) {
         if (str[i] == s[0]) {
@@ -32,7 +32,7 @@ EXPORT int Count(const char *str, const char *s) {
     return count;
 }
 
-EXPORT int StringSearch(const char *str, const char *s) {
+EXPORT int string_search(const char *str, const char *s) {
     for (int i = 0; i < strlen(str); i++) {
         if (str[i] == s[0]) {
             unsigned char *base = str + i * sizeof(char); //for pointer arithmetic 
@@ -49,7 +49,7 @@ EXPORT int StringSearch(const char *str, const char *s) {
     return -1; //if code reaches here, s was not in str
 }
 
-EXPORT void Split(char *str, char *delimiter, char **dest) {
+EXPORT void split(char *str, char *delimiter, char **dest) {
     char *str_copy = malloc(sizeof(char) * strlen(str));
     memcpy(str_copy, str, sizeof(char) * strlen(str));
 
@@ -64,7 +64,7 @@ EXPORT void Split(char *str, char *delimiter, char **dest) {
     return;
 }
 
-EXPORT void Lower(char *str) {
+EXPORT void _lower(char *str) {
     int temp;
     for (int i = 0; i < strlen(str); i++) {
         temp = BinarySearch(ascii_lower, 26, (int*)&str[i], TYPE_INT) - 97; //do binary search on number indexes
@@ -75,7 +75,7 @@ EXPORT void Lower(char *str) {
     return;
 }
 
-EXPORT void Upper(char *str) {
+EXPORT void _upper(char *str) {
     int temp;
     for (int i = 0; i < strlen(str); i++) {
         temp = BinarySearch(ascii_upper, 26, (int*)&str[i], TYPE_INT) - 65; //do binary search on number indexes
@@ -86,7 +86,7 @@ EXPORT void Upper(char *str) {
     return;
 }
 
-EXPORT void Replace(char *str, char *old, char *newStr) {
+EXPORT void replace(char *str, char *old, char *new_str) {
     int count = Count(str, old);
     int *indexes = malloc(count * sizeof(int));
     char *temp_str;
@@ -107,18 +107,18 @@ EXPORT void Replace(char *str, char *old, char *newStr) {
 
     for (int j = 0; j < count; j++) { //replace the old values
         char *elem = str + indexes[j] * sizeof(char);
-        memcpy(elem, newStr, strlen(newStr) * sizeof(char));
+        memcpy(elem, new_str, strlen(new_str) * sizeof(char));
     }
     return;
 }
 
-EXPORT void GetSubstring(char *str, char *dest, int start, int end) {
+EXPORT void get_substring(char *str, char *dest, int start, int end) {
     char *base = str + start * sizeof(char);
     memcpy(dest, base, (end - start) * sizeof(char));
     return;
 }
 
-EXPORT void Remove(char *str, char *s) {
+EXPORT void remove(char *str, char *s) {
     int count = Count(str, s);
     int *indexes = malloc(count * sizeof(int));
     char *buff = malloc(strlen(str) * sizeof(char));
