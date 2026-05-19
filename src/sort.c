@@ -220,14 +220,14 @@ void qcksrt_dbl_wrapper(void *args) {
 
 //int:
 
-void paraller_sort_merge_int(int *arr, int len) {
-    int *new_arr = malloc(sizeof(int) * len);
-    int mid = len / 2;
-    int i = 0;
+void merge_int(int *arr, int left, int right) {
+    int *new_arr = malloc(sizeof(int) * (right - left));
+    int mid = (left + right) / 2;
+    int i = left;
     int j = mid;
     int k = 0;
 
-    while (i < mid && j < len) {
+    while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
             i++;
@@ -243,11 +243,11 @@ void paraller_sort_merge_int(int *arr, int len) {
         new_arr[k++] = arr[i++];
     }
     
-    while (j < len) {
+    while (j < right) {
         new_arr[k++] = arr[j++];
     }
     
-    memcpy(arr, new_arr, sizeof(int) * len);
+    memcpy(arr + left, new_arr, sizeof(int) * (right - left));
     free(new_arr);
     return;
 }
@@ -263,19 +263,20 @@ void paraller_sort_int(int *arr, int len) {
     ThreadJoin(t1);
     ThreadJoin(t2);
 
-    paraller_sort_merge_int(arr, len);
+    merge_int(arr, 0, len, len);
     return;
 }
 
 //float:
-void paraller_sort_merge_flt(float *arr, int len) {
-    float *new_arr = malloc(sizeof(int) * len);
-    int mid = len / 2;
-    int i = 0;
+void merge_flt(float *arr, int left, int right) {
+    float *new_arr = malloc(sizeof(float) * (right - left));
+    int mid = (left + right) / 2;
+    int i = left;
     int j = mid;
+    int k = 0;
 
-    for (int k = 0; k < len / 2; k++) {
-        if (arr[i] < arr[j]) {
+    while (i < mid && j < right) {
+        if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
             i++;
         }
@@ -283,8 +284,19 @@ void paraller_sort_merge_flt(float *arr, int len) {
             new_arr[k] = arr[j];
             j++;
         }
+        k++;
     }
-    *arr = *new_arr;
+
+    while (i < mid) {
+        new_arr[k++] = arr[i++];
+    }
+    
+    while (j < right) {
+        new_arr[k++] = arr[j++];
+    }
+    
+    memcpy(arr + left, new_arr, sizeof(float) * (right - left));
+    free(new_arr);
     return;
 }
 
@@ -299,20 +311,21 @@ void paraller_sort_flt(float *arr, int len) {
     ThreadJoin(t1);
     ThreadJoin(t2);
 
-    paraller_sort_merge_flt(arr, len);
+    merge_flt(arr, 0, len);
     return;
 }
 
 //double:
 
-void paraller_sort_merge_dbl(double *arr, int len) {
-    double *new_arr = malloc(sizeof(int) * len);
-    int mid = len / 2;
-    int i = 0;
+void merge_dbl(double *arr, int left, int right) {
+    double *new_arr = malloc(sizeof(double) * (right - left));
+    int mid = (left + right) / 2;
+    int i = left;
     int j = mid;
+    int k = 0;
 
-    for (int k = 0; k < len / 2; k++) {
-        if (arr[i] < arr[j]) {
+    while (i < mid && j < right) {
+        if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
             i++;
         }
@@ -320,8 +333,19 @@ void paraller_sort_merge_dbl(double *arr, int len) {
             new_arr[k] = arr[j];
             j++;
         }
+        k++;
     }
-    *arr = *new_arr;
+
+    while (i < mid) {
+        new_arr[k++] = arr[i++];
+    }
+    
+    while (j < right) {
+        new_arr[k++] = arr[j++];
+    }
+    
+    memcpy(arr + left, new_arr, sizeof(double) * (right - left));
+    free(new_arr);
     return;
 }
 
@@ -336,15 +360,45 @@ void paraller_sort_dbl(double *arr, int len) {
     ThreadJoin(t1);
     ThreadJoin(t2);
 
-    paraller_sort_merge_dbl(arr, len);
+    merge_dbl(arr, 0, len, len);
     return;
 }
 
 //MERGESORT:
 
+void merge_sort_int(int *arr1, int left, int right) {
+    int mid;
+    if (left < right) mid = (left + right / 2);
+    
+    merge_sort_int(arr1, left, mid, (left + right) / 2);
+    merge_sort_int(arr1, right, (left + right) / 2);
+    merge_int(arr1, left, right);
+    return;
+}
+
+void merge_sort_flt(float *arr1, int left, int right) {
+    int mid;
+    if (left < right) mid = (left + right / 2);
+    
+    merge_sort_flt(arr1, left, (left + right) / 2);
+    merge_sort_flt(arr1, right, (left + right) / 2);
+    merge_flt(arr1, left, right);
+    return;
+}
+
+void merge_sort_dbl(double *arr1, int left, int right) {
+    int mid;
+    if (left < right) mid = (left + right / 2);
+    
+    merge_sort_dbl(arr1, left, mid, (left + right) / 2);
+    merge_sort_dbl(arr1, right, (left + right) / 2);
+    merge_dbl(arr1, left, right);
+    return;
+}
+
 //APIs
 
-EXPORT void QuickSort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
+EXPORT void quick_sort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
     switch (type) {
         case TYPE_INT:
             qcksrt_int((int*)arr, 0, len);
@@ -361,7 +415,7 @@ EXPORT void QuickSort(void *arr, int len, numberType type) { //assumes array is 
     }
 }
 
-EXPORT void ParallelSort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
+EXPORT void parallel_sort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
     switch (type) {
         case TYPE_INT:
             paraller_sort_int((int*)arr, len);
@@ -378,7 +432,7 @@ EXPORT void ParallelSort(void *arr, int len, numberType type) { //assumes array 
     }
 }
 
-EXPORT void SelectionSort(void *arr, int len, numberType type) {
+EXPORT void selection_sort(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             slctnsrt_int((int*)arr, len);
@@ -395,7 +449,7 @@ EXPORT void SelectionSort(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void InsertionSort(void *arr, int len, numberType type) {
+EXPORT void insertion_sort(void *arr, int len, numberType type) {
     switch (type) {
         case TYPE_INT:
             insrtnsrt_int((int*)arr, len);
@@ -412,9 +466,28 @@ EXPORT void InsertionSort(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void Sort(void *arr, int len, numberType type) {
-    if (len < 128) InsertionSort(arr, len, type);
-    else if (len > 128 && len < 32768) QuickSort(arr, len, type);
-    else ParallelSort(arr, len, type);
+EXPORT void merge_sort(void *arr, int len, numberType type) {
+    switch (type) {
+        case TYPE_INT:
+            merge_sort_int((int*)arr, 0, len);
+            break;
+        case TYPE_FLOAT:
+            merge_sort_flt((float*)arr, 0, len);
+            break;
+        case TYPE_DOUBLE:
+            merge_sort_dbl((double*)arr, 0, len);
+            break;
+        default:
+            //make error
+            break;
+    }
+}
+
+
+EXPORT void sort(void *arr, int len, numberType type) {
+    if (len < 128) insertion_sort(arr, len, type);
+    else if (len > 128 && len < 32768) merge_sort(arr, len, type);
+    else parallel_sort(arr, len, type);
     return;
 }
+
