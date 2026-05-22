@@ -7,7 +7,7 @@ EXPORT void lower_(char *str);
 EXPORT void upper_(char *str);
 EXPORT void replace(char *str, char *old, char *newStr);
 EXPORT void get_substring(char *str, char *dest, int start, int end);
-EXPORT void remove(char *str, char *s);
+EXPORT void _remove(char *str, char *s);
 EXPORT bool starts_with(char *str, char *s);
 EXPORT bool ends_with(char *str, char *s);
 

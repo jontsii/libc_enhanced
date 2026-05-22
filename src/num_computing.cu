@@ -3,7 +3,7 @@
 #include <curand_kernel.h>
 #include "libc_enhanced.h"
 #include <stdio.h>
-#include "gpu.h"
+#include "int_gpu.h"
 
 typedef void (*launcher)(void*, int);
 
@@ -198,6 +198,75 @@ __global__ void powbyk(T *arr, T x, int len) {
         arr[i] = powf(arr[i], x);
     }
 }
+
+template <typename T>
+__global__ void asinek(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = asinf(arr[i]);
+    }
+}
+
+template <typename T>
+__global__ void acosk(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = acosf(arr[i]);
+    }
+}
+
+template <typename T>
+__global__ void atank(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = atanf(arr[i]);
+    }
+}
+
+template <typename T>
+__global__ void sinehk(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = sinhf(arr[i]);
+    }
+}
+
+template <typename T>
+__global__ void coshk(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = coshf(arr[i]);
+    }
+}
+
+template <typename T>
+__global__ void tanhk(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = tanhf(arr[i]);
+    }
+}
+
+/*
+template for kernels
+template <typename T>
+__global__ void acosk(T *arr, int len) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (i < len) {
+        arr[i] = 
+    }
+}
+
+*/
+
+
 
 //generate random array
 template <typename T>
@@ -622,12 +691,132 @@ void launchRndArr(void *args, int threadsPerBlock) {
     return;
 }
 
+void launchAsine(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case TYPE_INT:
+            asinek<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case TYPE_FLOAT:
+            asinek<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case TYPE_DOUBLE:
+            asinek<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            //throw error
+            break;
+    }
+    return;
+}
+
+void launchAcos(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case TYPE_INT:
+            acosk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case TYPE_FLOAT:
+            acosk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case TYPE_DOUBLE:
+            acosk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            //throw error
+            break;
+    }
+    return;
+}
+
+void launchAtan(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case TYPE_INT:
+            atank<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case TYPE_FLOAT:
+            atank<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case TYPE_DOUBLE:
+            atank<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            //throw error
+            break;
+    }
+    return;
+}
+
+void launchSineh(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case TYPE_INT:
+            sinehk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case TYPE_FLOAT:
+            sinehk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case TYPE_DOUBLE:
+            sinehk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            //throw error
+            break;
+    }
+    return;
+}
+
+void launchCosh(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case TYPE_INT:
+            coshk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case TYPE_FLOAT:
+            coshk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case TYPE_DOUBLE:
+            coshk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            //throw error
+            break;
+    }
+    return;
+}
+
+void launchTanh(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case TYPE_INT:
+            tanhk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case TYPE_FLOAT:
+            tanhk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case TYPE_DOUBLE:
+            tanhk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            //throw error
+            break;
+    }
+    return;
+}
 
 //dispatcher
 
 launcher l_table[] = {launchAdd, launchSub, launchMul, launchDiv, launchPow, launchSqrt, launchExp, launchLog, 
                       launchFloor, launchCeil, launchRound, launchSine, launchCos, launchTan, launchAddby, 
-                      launchSubby, launchMulby, launchDivby, launchPowby, launchRndArr};
+                      launchSubby, launchMulby, launchDivby, launchPowby, launchRndArr, launchAsine, launchAcos, launchAtan,
+                      launchSineh, launchCosh, launchTanh};
 
 void LaunchGPU(void *args, int id) {
     //allocate and copy memory

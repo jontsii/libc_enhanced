@@ -1,4 +1,4 @@
-#include "libc_enhanced.h"
+#include "include/libc_enhanced.h"
 
 //LINEAR SEARCHES
 int lnrsrch_dbl(double *arr, double *target, int len) { //linear search

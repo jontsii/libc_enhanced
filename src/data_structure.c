@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
-#include "libc_enhanced.h"
-#include "data_structure.h"
+#include "include/libc_enhanced.h"
+#include "include/data_structure.h"
 
 //LIST:
 EXPORT list ListCreate(int len, int elementSize) {

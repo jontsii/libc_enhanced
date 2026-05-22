@@ -1,7 +1,8 @@
 #if defined(_WIN32) || defined(_WIN64)
 #include <windows.h>
 #include <stdio.h>
-#include "libc_enhanced.h"
+#include "include/libc_enhanced.h"
+#include "include/os_lib.h"
 #include <string.h>
 
 #pragma comment(lib, "dxgi.lib")

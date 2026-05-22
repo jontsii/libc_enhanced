@@ -1,6 +1,6 @@
 #include <stdlib.h>
-#include "libc_enhanced.h"
-#include "threading_lib.h"
+#include "include/libc_enhanced.h"
+#include "include/threading_lib.h"
 #include <string.h>
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)
@@ -486,7 +486,7 @@ EXPORT void merge_sort(void *arr, int len, numberType type) {
 
 EXPORT void sort(void *arr, int len, numberType type) {
     if (len < 128) insertion_sort(arr, len, type);
-    else if (len > 128 && len < 32768) merge_sort(arr, len, type);
+    else if (len > 128 && len < 32768) quick_sort(arr, len, type);
     else parallel_sort(arr, len, type);
     return;
 }

@@ -1,7 +1,8 @@
 #include <time.h>
 #include <stdlib.h>
 #include <string.h>
-#include "libc_enhanced.h"
+#include "include/libc_enhanced.h"
+#include "include/time_lib.h"
 
 char week_day[7][9] = {"sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"};
 

@@ -8,7 +8,8 @@
 #else
 #define EXPORT
 #endif //_WIN32 _WIN64
-typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE} numberType;
+typedef enum {TYPE_INT, TYPE_FLOAT, TYPE_DOUBLE } numberType;
+typedef enum {DT_VECTOR, DT_INT, DT_FLOAT, DT_DOUBLE, DT_INT8, DT_INT16, DT_UINT, DT_CHAR, DT_STRING, DT_POINTER, DT_NUMERICAL} datatype;
 
 //THREADING:
 void create_error(int code, char *msg, void *info);
