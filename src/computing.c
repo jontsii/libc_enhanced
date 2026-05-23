@@ -8,6 +8,8 @@
 #include <stdio.h>
 #include <string.h>
 
+// use -fopenmp flag when compiling
+
 void addCPU_int(int *arr1, int *arr2, int len) {
     #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
     for (int i = 0; i < len; i++) {
