@@ -398,15 +398,15 @@ void merge_sort_dbl(double *arr1, int left, int right) {
 
 //APIs
 
-EXPORT void quick_sort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
+EXPORT void quick_sort(void *arr, int len, datatype_t type) { //assumes array is verified and not NULL
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             qcksrt_int((int*)arr, 0, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             qcksrt_flt((float*)arr, 0, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             qcksrt_dbl((double*)arr, 0, len);
             break;
         default:
@@ -415,15 +415,15 @@ EXPORT void quick_sort(void *arr, int len, numberType type) { //assumes array is
     }
 }
 
-EXPORT void parallel_sort(void *arr, int len, numberType type) { //assumes array is verified and not NULL
+EXPORT void parallel_sort(void *arr, int len, datatype_t type) { //assumes array is verified and not NULL
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             paraller_sort_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             paraller_sort_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             paraller_sort_dbl((double*)arr, len);
             break;
         default:
@@ -432,15 +432,15 @@ EXPORT void parallel_sort(void *arr, int len, numberType type) { //assumes array
     }
 }
 
-EXPORT void selection_sort(void *arr, int len, numberType type) {
+EXPORT void selection_sort(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             slctnsrt_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             slctnsrt_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             slctnsrt_dbl((double*)arr, len);
             break;
         default:
@@ -449,15 +449,15 @@ EXPORT void selection_sort(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void insertion_sort(void *arr, int len, numberType type) {
+EXPORT void insertion_sort(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             insrtnsrt_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             insrtnsrt_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             insrtnsrt_dbl((double*)arr, len);
             break;
         default:
@@ -466,15 +466,15 @@ EXPORT void insertion_sort(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void merge_sort(void *arr, int len, numberType type) {
+EXPORT void merge_sort(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             merge_sort_int((int*)arr, 0, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             merge_sort_flt((float*)arr, 0, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             merge_sort_dbl((double*)arr, 0, len);
             break;
         default:
@@ -484,7 +484,7 @@ EXPORT void merge_sort(void *arr, int len, numberType type) {
 }
 
 
-EXPORT void sort(void *arr, int len, numberType type) {
+EXPORT void sort(void *arr, int len, datatype_t type) {
     if (len < 128) insertion_sort(arr, len, type);
     else if (len > 128 && len < 32768) quick_sort(arr, len, type);
     else parallel_sort(arr, len, type);

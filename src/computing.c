@@ -779,7 +779,7 @@ void rnd_arrCPU_dbl(double *arr, int len) {
 
 //APIs
 
-EXPORT void add(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -788,13 +788,13 @@ EXPORT void add(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 addCPU_int((int*)arr1, (int*)arr2, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 addCPU_flt((float*)arr1, (float*)arr2, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 addCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
@@ -805,7 +805,7 @@ EXPORT void add(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void subtract(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void subtract(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -814,13 +814,13 @@ EXPORT void subtract(void *arr1, void *arr2, int len, numberType type, bool useG
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 subCPU_int((int*)arr1, (int*)arr2, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 subCPU_flt((float*)arr1, (float*)arr2, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 subCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
@@ -831,7 +831,7 @@ EXPORT void subtract(void *arr1, void *arr2, int len, numberType type, bool useG
     }
 }
 
-EXPORT void multiply(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void multiply(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -840,13 +840,13 @@ EXPORT void multiply(void *arr1, void *arr2, int len, numberType type, bool useG
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 mulCPU_int((int*)arr1, (int*)arr2, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 mulCPU_flt((float*)arr1, (float*)arr2, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 mulCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
@@ -857,7 +857,7 @@ EXPORT void multiply(void *arr1, void *arr2, int len, numberType type, bool useG
     }
 }
 
-EXPORT void divide(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void divide(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -866,13 +866,13 @@ EXPORT void divide(void *arr1, void *arr2, int len, numberType type, bool useGPU
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 divCPU_int((int*)arr1, (int*)arr2, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 divCPU_flt((float*)arr1, (float*)arr2, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 divCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
@@ -883,7 +883,7 @@ EXPORT void divide(void *arr1, void *arr2, int len, numberType type, bool useGPU
     }
 }
 
-EXPORT void power(void *arr1, void *arr2, int len, numberType type, bool useGPU) {
+EXPORT void power(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type1Args args = {arr1, arr2, len, type};
         
@@ -892,13 +892,13 @@ EXPORT void power(void *arr1, void *arr2, int len, numberType type, bool useGPU)
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 powCPU_int((int*)arr1, (int*)arr2, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 powCPU_flt((float*)arr1, (float*)arr2, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 powCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
@@ -909,7 +909,7 @@ EXPORT void power(void *arr1, void *arr2, int len, numberType type, bool useGPU)
     }
 }
 
-EXPORT void square_root(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void square_root(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -918,13 +918,13 @@ EXPORT void square_root(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 sqrtCPU_int((int*)arr, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 sqrtCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 sqrtCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -935,7 +935,7 @@ EXPORT void square_root(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void expontential(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void expontential(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -944,13 +944,13 @@ EXPORT void expontential(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 expCPU_int((int*)arr, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 expCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 expCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -961,7 +961,7 @@ EXPORT void expontential(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void logarithmic(void *arr, int len, numberType type, int base, bool useGPU) {
+EXPORT void logarithmic(void *arr, int len, datatype_t type, int base, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, base, type};
         
@@ -970,13 +970,13 @@ EXPORT void logarithmic(void *arr, int len, numberType type, int base, bool useG
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 logCPU_int((int*)arr, base, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 logCPU_flt((float*)arr, base, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 logCPU_dbl((double*)arr, base, len);
                 break;
             default:
@@ -987,7 +987,7 @@ EXPORT void logarithmic(void *arr, int len, numberType type, int base, bool useG
     }
 }
 
-EXPORT void sine(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void sine(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -996,13 +996,13 @@ EXPORT void sine(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 sinCPU_int((int*)arr, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 sinCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 sinCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1013,7 +1013,7 @@ EXPORT void sine(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void cosine(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void cosine(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1022,13 +1022,13 @@ EXPORT void cosine(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 cosCPU_int((int*)arr, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 cosCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 cosCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1039,7 +1039,7 @@ EXPORT void cosine(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void tangent(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void tangent(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1048,13 +1048,13 @@ EXPORT void tangent(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 tanCPU_int((int*)arr, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 tanCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 tanCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1065,7 +1065,7 @@ EXPORT void tangent(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void cmpt_floor(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void cmpt_floor(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1074,12 +1074,12 @@ EXPORT void cmpt_floor(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 floorCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 floorCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1090,7 +1090,7 @@ EXPORT void cmpt_floor(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void ceiling(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void ceiling(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1099,12 +1099,12 @@ EXPORT void ceiling(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 ceilCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 ceilCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1115,7 +1115,7 @@ EXPORT void ceiling(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void cmpt_round(void *arr, int len, numberType type, bool useGPU) {
+EXPORT void cmpt_round(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1124,12 +1124,12 @@ EXPORT void cmpt_round(void *arr, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 roundCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 roundCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1140,15 +1140,15 @@ EXPORT void cmpt_round(void *arr, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT double mean(void *arr, int len, numberType type) {
+EXPORT double mean(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             return mean_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             return mean_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             return mean_dbl((double*)arr, len);
             break;
         default:
@@ -1157,15 +1157,15 @@ EXPORT double mean(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT double median(void *arr, int len, numberType type) {
+EXPORT double median(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             return median_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             return median_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             return median_dbl((double*)arr, len);
             break;
         default:
@@ -1174,15 +1174,15 @@ EXPORT double median(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT double summary(void *arr, int len, numberType type) {
+EXPORT double summary(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             return sum_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             return sum_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             return sum_dbl((double*)arr, len);
             break;
         default:
@@ -1191,15 +1191,15 @@ EXPORT double summary(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT double percentile(void *arr, int percent, int len, numberType type) {
+EXPORT double percentile(void *arr, int percent, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             return percentile_int((int*)arr, percent, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             return percentile_flt((float*)arr, percent, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             return percentile_dbl((double*)arr, percent, len);
             break;
         default:
@@ -1208,15 +1208,15 @@ EXPORT double percentile(void *arr, int percent, int len, numberType type) {
     }
 }
 
-EXPORT double product(void *arr, int len, numberType type) {
+EXPORT double product(void *arr, int len, datatype_t type) {
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             return product_int((int*)arr, len);
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             return product_flt((float*)arr, len);
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             return product_dbl((double*)arr, len);
             break;
         default:
@@ -1225,7 +1225,7 @@ EXPORT double product(void *arr, int len, numberType type) {
     }
 }
 
-EXPORT void generate_random_array(void *arr, int len, int multiplier, numberType type, bool useGPU) {
+EXPORT void generate_random_array(void *arr, int len, int multiplier, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, multiplier, type};
 
@@ -1233,13 +1233,13 @@ EXPORT void generate_random_array(void *arr, int len, int multiplier, numberType
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 return rnd_arrCPU_int((int*)arr, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 return rnd_arrCPU_flt((float*)arr, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 return rnd_arrCPU_dbl((double*)arr, len);
                 break;
             default:
@@ -1250,7 +1250,7 @@ EXPORT void generate_random_array(void *arr, int len, int multiplier, numberType
     return;
 }
 
-EXPORT void addby(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void addby(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1259,13 +1259,13 @@ EXPORT void addby(void *arr1, double x, int len, numberType type, bool useGPU) {
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 addbyCPU_int((int*)arr1, x, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 addbyCPU_flt((float*)arr1, x, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 addbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
@@ -1276,7 +1276,7 @@ EXPORT void addby(void *arr1, double x, int len, numberType type, bool useGPU) {
     }
 }
 
-EXPORT void subtract_by(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void subtract_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1285,13 +1285,13 @@ EXPORT void subtract_by(void *arr1, double x, int len, numberType type, bool use
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 subbyCPU_int((int*)arr1, x, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 subbyCPU_flt((float*)arr1, x, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 subbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
@@ -1302,7 +1302,7 @@ EXPORT void subtract_by(void *arr1, double x, int len, numberType type, bool use
     }
 }
 
-EXPORT void multiply_by(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void multiply_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1311,13 +1311,13 @@ EXPORT void multiply_by(void *arr1, double x, int len, numberType type, bool use
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 mulbyCPU_int((int*)arr1, x, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 mulbyCPU_flt((float*)arr1, x, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 mulbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
@@ -1328,7 +1328,7 @@ EXPORT void multiply_by(void *arr1, double x, int len, numberType type, bool use
     }
 }
 
-EXPORT void divide_by(void *arr1, double x, int len, numberType type, bool useGPU) {
+EXPORT void divide_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1337,13 +1337,13 @@ EXPORT void divide_by(void *arr1, double x, int len, numberType type, bool useGP
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 divbyCPU_int((int*)arr1, x, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 divbyCPU_flt((float*)arr1, x, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 divbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
@@ -1363,13 +1363,13 @@ EXPORT void powerby(void *arr1, double x, int len, numberType type, bool useGPU)
     }
     else {
         switch (type) {
-            case TYPE_INT:
+            case DT_INT:
                 powbyCPU_int((int*)arr1, x, len);
                 break;
-            case TYPE_FLOAT:
+            case DT_FLOAT:
                 powbyCPU_flt((float*)arr1, x, len);
                 break;
-            case TYPE_DOUBLE:
+            case DT_DOUBLE:
                 powbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
@@ -1384,7 +1384,7 @@ FILE *stream_fptr;
 int file_len;
 int file_index;
 
-EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void *data, numberType type) {
+EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void *data, datatype_t type) {
     if (ends_with(path, ".txt")) {
         FILE *f;
         if (stream_fptr == NULL) f = fopen(path, "r");
@@ -1399,19 +1399,19 @@ EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void 
 
         split(buff, delimiter, splits);
 
-        if (type == TYPE_FLOAT) {
+        if (type == DT_FLOAT) {
             float *x = (float*)data;
             for (int i = 0; i < c; i++) {
                 x[i] = (float)atof(splits[i]);
             }
         }
-        if (type == TYPE_INT) {
+        if (type == DT_INT) {
             int *x = (int*)data;
             for (int i = 0; i < c; i++) {
                 x[i] = (int)atoi(splits[i]);
             }
         }
-        if (type == TYPE_DOUBLE) {
+        if (type == DT_DOUBLE) {
             double *x = (double*)data;
             for (int i = 0; i < c; i++) {
                 x[i] = (double)atof(splits[i]);
@@ -1432,8 +1432,7 @@ EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void 
         if (stream_fptr == NULL) f = fopen(path, "r");
         else f = stream_fptr;
 
-        if (type == TYPE_DOUBLE) s = fread(data, 8, size / 8, f);
-        else s = fread(data, 4, size / 4, f);
+        s = fread(data, sizes[type], size / sizes[type], f);
 
         if (s < size) { //means file has reached end
             free(stream_fptr);   
@@ -1447,8 +1446,8 @@ EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void 
     }
 }
 
-EXPORT bool use_gpu(datatype type, int n) {
-    if (type == DT_VECTOR) {
+EXPORT bool use_gpu(datatype_t type, int n) {
+    if (type == DT_NDVECTOR) {
         if (n >= 4096) return true;
         else return false;
     }

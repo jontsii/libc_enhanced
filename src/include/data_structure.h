@@ -24,6 +24,6 @@ EXPORT void map_access(map m, void *key, void *dest);
 typedef struct {list data;
                 int dimensions;
                 int len;
-                numberType type;} ndvector_t; // n dimensional vector
+                datatype_t type;} ndvector_t; // n dimensional vector
 
 EXPORT ndvector_t create_vector(int size, int dimensions, numberType type);

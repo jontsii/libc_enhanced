@@ -28,7 +28,7 @@ EXPORT int ArraySearch(void *arr, void *target, int len, int elementSize) {
     return -1; //if code reaches here, target does not exist in array
 }
 
-EXPORT void ArrayConversion(void *arr, void *dest, numberType type, int len, int elementSize) {
+EXPORT void ArrayConversion(void *arr, void *dest, datatype_t type, int len, int elementSize) {
     unsigned char *dest_addr = dest;
     unsigned char *addr = arr;
     switch (type) {

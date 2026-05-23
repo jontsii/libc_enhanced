@@ -18,6 +18,8 @@ add_executable(main
     threading.c
     tester.c
     time.c
+    vector_math.c
+    os.c
 )
 
 find_package(CUDAToolkit REQUIRED)

@@ -99,7 +99,7 @@ EXPORT void Read(char *path, char *dest) {
 }
 
 EXPORT list ListDir(char *path) {
-    list files = ListCreate(64, sizeof(char*));
+    list files = list_create(64, sizeof(char*));
 
     WIN32_FIND_DATA findData;
 
@@ -133,7 +133,7 @@ EXPORT char *GetCurrentWorkingDir(char *path) {
     return buffer;
 }
 
-EXPORT char *GetEnvironVariable(environmentVariableKind kind) {
+EXPORT char *GetEnvironVariable(environvarkind_t kind) {
     char *buffer[1024];
     switch (kind) {
         case PATH:
@@ -185,7 +185,7 @@ EXPORT void Delete(char *path) {
 }
 
 EXPORT list ListDir(char *path) {
-    list files = CreateList(64, sizeof(char));
+    list files = list_create(64, sizeof(char));
 
     DIR *d = opendir(path);
 

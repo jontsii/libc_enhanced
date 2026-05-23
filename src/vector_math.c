@@ -11,22 +11,12 @@
 int flatten_arr(const ndvector_t *arr, void *flat_arr, int len) {
     int dimensions = arr[0].dimensions;
 
-    int element_size;
+    int element_size = sizes[arr[0].type];
 
-    if (arr[0].type == TYPE_DOUBLE) {
-        flat_arr = malloc(sizeof(double) * dimensions * len);
-        element_size = 8;
-    }
-    else {
-        flat_arr = malloc(sizeof(int) * dimensions * len);
-        element_size = 4;
-    }
+    flat_arr = malloc(dimensions * len * sizes[arr[0].type]);
 
     //flatten data to 1 dimensional array
     char *base1 = flat_arr;
-
-    if (arr[0].type == TYPE_DOUBLE) element_size = 8;
-    else element_size = 4;
 
     for (int i = 0; i < len; i++) {
         memcpy(base1, arr[i].data.data, element_size * dimensions);
@@ -75,8 +65,7 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
     res.len = arr_cpy.len;
     res.type = arr_cpy.type;
 
-    if (res.type == TYPE_DOUBLE) res.data = list_create(res.dimensions, sizeof(double));
-    else res.data = list_create(res.dimensions, sizeof(int));
+    res.data = list_create(res.dimensions, sizes[arr[0].type]);
 
     if (res.type == TYPE_DOUBLE) {
         double *data2;
@@ -124,15 +113,9 @@ EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
     int element_size = flatten_arr(arr1, flat_arr1, len);
     flatten_arr(arr2, flat_arr2, len);
     
-    if (arr1[0].type == TYPE_DOUBLE) {
-        flat_arr3 = malloc(flat_arr_len * sizeof(double));
-        memcpy(flat_arr3, flat_arr1, flat_arr_len * sizeof(double));
-    }
+    flat_arr3 = malloc(flat_arr_len * sizes[arr1[0].type]);
+    memcpy(flat_arr3, flat_arr1, flat_arr_len * sizes[arr1[0].type]);
     
-    else {
-        flat_arr3 = malloc(flat_arr_len * sizeof(int));
-        memcpy(flat_arr3, flat_arr1, flat_arr_len * sizeof(int));
-    }
 
     subtract(flat_arr3, flat_arr2, flat_arr_len, type, use_gpu);
     power_by(flat_arr3, 2, flat_arr_len, type, use_gpu);
@@ -147,7 +130,7 @@ EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
     }
 
     square_root(sum, len, type, use_gpu);
-    array_conversion(sum, dest, TYPE_FLOAT, len, sizeof(double));
+    array_conversion(sum, dest, DT_FLOAT, len, sizeof(double));
     free(flat_arr2);
     free(flat_arr3);
     return;
@@ -229,7 +212,7 @@ EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
         sum[i] = summary(sub_arr, arr1[0].dimensions, arr1[0].type);        
     }
 
-    array_conversion(flat_arr1, dest, TYPE_FLOAT, len, element_size);
+    array_conversion(flat_arr1, dest, DT_FLOAT, len, element_size);
     free(flat_arr1);
     free(flat_arr2);
     return;
@@ -290,10 +273,7 @@ EXPORT void angle(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gp
     float *mags1 = malloc(len * sizeof(float));
     float *mags2 = malloc(len * sizeof(float));
 
-    int element_size;
-
-    if (arr1[0].type == TYPE_DOUBLE) element_size = 8;
-    else element_size = 4;
+    int element_size = sizes[arr1[0].type];
 
     dot(arr1, arr2, dot_, len, use_gpu);
     magnitude(arr1, len, mags1, use_gpu);
@@ -323,9 +303,9 @@ EXPORT void concat(const ndvector_t *arr1, const ndvector_t *arr2, ndvector_t *d
         dest[i].type = arr1[0].type;
         base = dest[i].data.data;
         
-        memcpy(base, arr1[i].data.data, arr1[0].type * arr1[0].dimensions);
+        memcpy(base, arr1[i].data.data, sizes[arr1[0].type] * arr1[0].dimensions);
         base += arr1[0].type * arr1[0].dimensions;
-        memcpy(base, arr2[i].data.data, arr2[0].type * arr2[0].dimensions);
+        memcpy(base, arr2[i].data.data, sizes[arr2[0].type] * arr2[0].dimensions);
     }
     return;
 }

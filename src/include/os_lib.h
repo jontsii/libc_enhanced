@@ -10,11 +10,11 @@ EXPORT list ListDir(char *path);
 EXPORT bool Exists(char *path);
 EXPORT char *GetCurrentWorkingDir();
 
-typedef enum {PATH, HOME, DEBUG} environmentVariableKind;
-typedef enum {AMD_64, ARM_64, INTEL_86, X86_64, RISC_V} CPUArchitecture;
+typedef enum {PATH, HOME, DEBUG} environvarkind_t;
+typedef enum {AMD_64, ARM_64, INTEL_86, X86_64, RISC_V} cpuarch_t;
 
-EXPORT void AddEnvironVariable(char *name, environmentVariableKind kind);
-EXPORT void GetEnvironVariables(environmentVariableKind kind);
+EXPORT void AddEnvironVariable(char *name, environvarkind_t kind);
+EXPORT void GetEnvironVariables(environvarkind_t kind);
 
 EXPORT void RunShellCommand(char *command);
 EXPORT char *ReadShell();
@@ -22,7 +22,7 @@ EXPORT char *ReadShell();
 
 typedef struct {char *version; char *name;} OSData;
 typedef struct {int coreCount; int RAM; int freeRAM;
-				CPUArchitecture architecture; OSData osData; int pageSize;} machineSpecs;
+				cpuarch_t architecture; OSData osData; int pageSize;} machineSpecs;
 
 EXPORT OSData GetOSInfo();
 EXPORT machineSpecs GetMachineInfo();
