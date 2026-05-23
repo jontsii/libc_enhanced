@@ -227,6 +227,7 @@ void merge_int(int *arr, int left, int right) {
     int j = mid;
     int k = 0;
 
+    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
     while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
@@ -275,6 +276,7 @@ void merge_flt(float *arr, int left, int right) {
     int j = mid;
     int k = 0;
 
+    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
     while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
@@ -324,6 +326,7 @@ void merge_dbl(double *arr, int left, int right) {
     int j = mid;
     int k = 0;
 
+    #pragma omp simd simdlen(16) aligned(arr1,arr2:64)
     while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];

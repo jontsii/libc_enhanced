@@ -2,6 +2,7 @@
 
 //LINEAR SEARCHES
 int lnrsrch_dbl(double *arr, double *target, int len) { //linear search
+    #pragma omp simd simdlen(16) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         if (arr[i] == *target) {
             return i;
@@ -12,6 +13,7 @@ int lnrsrch_dbl(double *arr, double *target, int len) { //linear search
 }
 
 int lnrsrch_flt(float* arr, float *target, int len) { //linear search
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         if (arr[i] == *target) {
             return i;
@@ -22,6 +24,7 @@ int lnrsrch_flt(float* arr, float *target, int len) { //linear search
 }
 
 int lnrsrch_int(int *arr, int *target, int len) { //linear search
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         if (arr[i] == *target) {
             return i;
@@ -99,7 +102,7 @@ int binsrch_dbl(double *arr, double *target, int len) { //binary search
     return -1;
 }
 
-EXPORT int BinarySearch(void *arr, int len, void *target, numberType type) {
+EXPORT int binary_search(void *arr, int len, void *target, numberType type) {
     switch (type) {
         case TYPE_INT:
             return binsrch_int((int*)arr, (int*)target, len);
@@ -116,7 +119,7 @@ EXPORT int BinarySearch(void *arr, int len, void *target, numberType type) {
     }
 }
 
-EXPORT int LinearSearch(void *arr, int len, void *target, numberType type) {
+EXPORT int linear_search(void *arr, int len, void *target, numberType type) {
     switch (type) {
         case TYPE_INT:
             return lnrsrch_int((int*)arr, target, len);
