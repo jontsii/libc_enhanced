@@ -9,8 +9,8 @@
 
 typedef LONG (WINAPI *RtlGetVersionPtr)(PRTL_OSVERSIONINFOW);
 
-EXPORT machineSpecs GetMachineInfo() {
-    machineSpecs specs;
+EXPORT machinespecs_t GetMachineInfo() {
+    machinespecs_t specs;
     specs.osData.name = malloc(16 * sizeof(char*)); specs.osData.name = "windows";
     //               |
     //get OS version v
@@ -22,12 +22,12 @@ EXPORT machineSpecs GetMachineInfo() {
     rovi.dwOSVersionInfoSize = sizeof(rovi);
     
     if (rtl_get_version && RtlGetVersion(&rovi) == 0) { 
-        strcat(rovi.dwMajorVersion, ".");
-        strcat(rovi.dwMajorVersion, rovi.dwMinorVersion);
+        strcat((char*)rovi.dwMajorVersion, ".");
+        strcat((char*)rovi.dwMajorVersion, (char*)rovi.dwMinorVersion);
 
         FreeLibrary(hMod);
         free(rtl_get_version);
-        specs.osData.version = rovi.dwMajorVersion;
+        specs.osData.version = (char*)rovi.dwMajorVersion;
         
     }
 
@@ -109,7 +109,7 @@ EXPORT list ListDir(char *path) {
     HANDLE hFind = FindFirstFile(s, &findData);
 
     do {
-        ListAdd(&files, findData.cFileName);
+        list_add(&files, findData.cFileName);
     } while (FindNextFile(hFind, &findData));
 
     free(s);
@@ -134,7 +134,7 @@ EXPORT char *GetCurrentWorkingDir(char *path) {
 }
 
 EXPORT char *GetEnvironVariable(environvarkind_t kind) {
-    char *buffer[1024];
+    char buffer[1024];
     switch (kind) {
         case PATH:
             GetEnvironmentVariable("PATH", buffer, sizeof(buffer));
@@ -149,7 +149,7 @@ EXPORT char *GetEnvironVariable(environvarkind_t kind) {
             return buffer;
             break;
         default:
-            return;
+            return NULL;
             break;
     }
 }

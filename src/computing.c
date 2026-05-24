@@ -3,6 +3,7 @@
 #include "include/sort_lib.h"
 #include "include/search_lib.h"
 #include "include/string_lib.h"
+#include "include/error_lib.h"
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -141,7 +142,7 @@ void powCPU_dbl(double *arr1, double *arr2, int len) {
 //square root
 
 void sqrtCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = sqrt(arr1[i]);
     }
@@ -149,7 +150,7 @@ void sqrtCPU_int(int *arr1, int len) {
 }
 
 void sqrtCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = sqrt(arr1[i]);
     }
@@ -157,7 +158,7 @@ void sqrtCPU_flt(float *arr1, int len) {
 }
 
 void sqrtCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] += sqrt(arr1[i]);
     }
@@ -168,7 +169,7 @@ void sqrtCPU_dbl(double *arr1, int len) {
 
 void logCPU_int(int *arr1, int base, int len) {
     int temp;
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         temp = arr1[i];
         arr1[i] = log10(temp) / log10(base);
@@ -178,7 +179,7 @@ void logCPU_int(int *arr1, int base, int len) {
 
 void logCPU_flt(float *arr1, int base, int len) {
     int temp;
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         temp = arr1[i];
         arr1[i] = log10(temp) / log10(base);
@@ -188,7 +189,7 @@ void logCPU_flt(float *arr1, int base, int len) {
 
 void logCPU_dbl(double *arr1, int base, int len) {
     int temp;
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         temp = arr1[i];
         arr1[i] = log10(temp) / log10(base);
@@ -199,7 +200,7 @@ void logCPU_dbl(double *arr1, int base, int len) {
 //exponential
 
 void expCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = exp(arr1[i]);
     }
@@ -207,7 +208,7 @@ void expCPU_int(int *arr1, int len) {
 }
 
 void expCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = exp(arr1[i]);
     }
@@ -215,7 +216,7 @@ void expCPU_flt(float *arr1, int len) {
 }
 
 void expCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = exp(arr1[i]);
     }
@@ -225,7 +226,7 @@ void expCPU_dbl(double *arr1, int len) {
 //sine
 
 void sinCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -233,7 +234,7 @@ void sinCPU_int(int *arr1, int len) {
 }
 
 void sinCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -241,7 +242,7 @@ void sinCPU_flt(float *arr1, int len) {
 }
 
 void sinCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -251,7 +252,7 @@ void sinCPU_dbl(double *arr1, int len) {
 //cosine
 
 void cosCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -259,7 +260,7 @@ void cosCPU_int(int *arr1, int len) {
 }
 
 void cosCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -267,7 +268,7 @@ void cosCPU_flt(float *arr1, int len) {
 }
 
 void cosCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -277,7 +278,7 @@ void cosCPU_dbl(double *arr1, int len) {
 //tangent
 
 void tanCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = tan(arr1[i]);
     }
@@ -285,7 +286,7 @@ void tanCPU_int(int *arr1, int len) {
 }
 
 void tanCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = tan(arr1[i]);
     }
@@ -293,7 +294,7 @@ void tanCPU_flt(float *arr1, int len) {
 }
 
 void tanCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = tan(arr1[i]);
     }
@@ -303,7 +304,7 @@ void tanCPU_dbl(double *arr1, int len) {
 //floor
 
 void floorCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = floor(arr1[i]);
     }
@@ -311,7 +312,7 @@ void floorCPU_flt(float *arr1, int len) {
 }
 
 void floorCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = floor(arr1[i]);
     }
@@ -321,7 +322,7 @@ void floorCPU_dbl(double *arr1, int len) {
 //ceiling
 
 void ceilCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = ceil(arr1[i]);
     }
@@ -329,7 +330,7 @@ void ceilCPU_flt(float *arr1, int len) {
 }
 
 void ceilCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = ceil(arr1[i]);
     }
@@ -339,7 +340,7 @@ void ceilCPU_dbl(double *arr1, int len) {
 //round
 
 void roundCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr1:32)
     for (int i = 0; i < len; i++) {
         arr1[i] = round(arr1[i]);
     }
@@ -347,7 +348,7 @@ void roundCPU_flt(float *arr1, int len) {
 }
 
 void roundCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr1:64)
     for (int i = 0; i < len; i++) {
         arr1[i] = round(arr1[i]);
     }
@@ -358,7 +359,7 @@ void roundCPU_dbl(double *arr1, int len) {
 
 double mean_int(int *arr, int len) {
     int total;
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         total += arr[i];
     }
@@ -367,7 +368,7 @@ double mean_int(int *arr, int len) {
 
 double mean_flt(float *arr, int len) {
     int total;
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         total += arr[i];
     }
@@ -375,8 +376,8 @@ double mean_flt(float *arr, int len) {
 }
 
 double mean_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
     int total;
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         total += arr[i];
     }
@@ -389,7 +390,7 @@ int median_int(int *arr, int len) {
     int *copy = malloc(len * sizeof(int));
     memcpy(copy, arr, sizeof(int) * len);
     
-    merge_sort(copy, len, TYPE_INT);
+    merge_sort(copy, len, DT_INT);
     
     if (len % 2 == 0) { //even
         int val1 = arr[len / 2];
@@ -403,7 +404,7 @@ int median_flt(float *arr, int len) {
     int *copy = malloc(len * sizeof(int));
     memcpy(copy, arr, sizeof(float) * len);
     
-    merge_sort(copy, len, TYPE_INT);
+    merge_sort(copy, len, DT_FLOAT);
     
     if (len % 2 == 0) { //even
         int val1 = arr[len / 2];
@@ -417,7 +418,7 @@ int median_dbl(double *arr, int len) {
     int *copy = malloc(len * sizeof(int));
     memcpy(copy, arr, sizeof(double) * len);
     
-    merge_sort(copy, len, TYPE_INT);
+    merge_sort(copy, len, DT_DOUBLE);
     
     if (len % 2 == 0) { //even
         int val1 = arr[len / 2];
@@ -429,41 +430,48 @@ int median_dbl(double *arr, int len) {
 
 //standard deviation
 
-double stdev_int(int *arr, int len, bool useGPU) {
+EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool useGPU);
+
+double stdev_int(int *arr, int len, bool use_gpu) {
     double mean = mean_int(arr, len);
     double *deviations = malloc(sizeof(double) * len);
     double *deviations_squared = malloc(sizeof(double) * len);
 
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    power_by(arr, 2, len, DT_INT, use_gpu);
+
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         deviations[i] = arr[i] - mean;
-        deviations_squared[i] = pow(deviations[i], 2);
     }
 
     double dev_sqrd_mean = mean_dbl(deviations_squared, len);
     return sqrt(dev_sqrd_mean);
 }
 
-double stdev_flt(float *arr, int len, bool useGPU) {
+double stdev_flt(float *arr, int len, bool use_gpu) {
     double mean = mean_flt(arr, len);
     double *deviations = malloc(sizeof(double) * len);
     double *deviations_squared = malloc(sizeof(double) * len);
 
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    power_by(arr, 2, len, DT_FLOAT, use_gpu);
+
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         deviations[i] = arr[i] - mean;
-        deviations_squared[i] = pow(deviations[i], 2);
     }
 
     double dev_sqrd_mean = mean_dbl(deviations_squared, len);
     return sqrt(dev_sqrd_mean);
 }
 
-double stdev_dbl(double *arr, int len, bool useGPU) {
+double stdev_dbl(double *arr, int len, bool use_gpu) {
     double mean = mean_dbl(arr, len);
     double *deviations = malloc(sizeof(double) * len);
     double *deviations_squared = malloc(sizeof(double) * len);
 
+    power_by(arr, 2, len, DT_DOUBLE, use_gpu);
+
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         deviations[i] = arr[i] - mean;
         deviations_squared[i] = pow(deviations[i], 2);
@@ -501,21 +509,15 @@ double sum_dbl(double *arr, int len) {
 
 //min
 
-double cmpt_min(void *arr, int len, numberType type) {
+double cmpt_min(void *arr, int len, datatype_t type) {
     void *arr_copy;
-    if (type == TYPE_DOUBLE) {
-        arr_copy = malloc(sizeof(double) * len);
-        memcpy(arr_copy, arr, sizeof(double) * len);
-    }
-    else {
-        arr_copy = malloc(sizeof(float) * len);
-        memcpy(arr_copy, arr, sizeof(double) * len);
-    }
+    
+    arr_copy = malloc(sizes[type] * len);
+    memcpy(arr_copy, arr, sizes[type] * len);
 
     merge_sort(arr_copy, len, type);
     double min;
-    if (type == TYPE_DOUBLE) memcpy(&min, arr_copy, sizeof(double));
-    else memcpy(&min, arr_copy, sizeof(float));
+    memcpy(&min, arr_copy, sizes[type]);
     
     free(arr_copy);
     return min;
@@ -523,21 +525,16 @@ double cmpt_min(void *arr, int len, numberType type) {
 
 //max
 
-double cmpt_max(void *arr, int len, numberType type) {
+double cmpt_max(void *arr, int len, datatype_t type) {
     void *arr_copy;
-    if (type == TYPE_DOUBLE) {
-        arr_copy = malloc(sizeof(double) * len);
-        memcpy(arr_copy, arr, sizeof(double) * len);
-    }
-    else {
-        arr_copy = malloc(sizeof(float) * len);
-        memcpy(arr_copy, arr, sizeof(double) * len);
-    }
+    
+    arr_copy = malloc(sizes[type] * len);
+    memcpy(arr_copy, arr, sizes[type] * len);
 
     merge_sort(arr_copy, len, type);
     double min;
-    if (type == TYPE_DOUBLE) memcpy(&min, (double*)arr_copy + (len - 1), sizeof(double));
-    else memcpy(&min, (int*)arr_copy + (len - 1), sizeof(float));
+
+    memcpy(&min, (char*)arr_copy + (len  * sizes[type]), sizes[type]);
     
     free(arr_copy);
     return min;
@@ -545,7 +542,7 @@ double cmpt_max(void *arr, int len, numberType type) {
 
 //search min
 
-int search_min(void *arr, int len, numberType type) {
+int search_min(void *arr, int len, datatype_t type) {
     double min_val = cmpt_min(arr, len, type);
     int index = linear_search(arr, len, &min_val, type);
     return index;
@@ -553,7 +550,7 @@ int search_min(void *arr, int len, numberType type) {
 
 //search max
 
-int search_max(void *arr, int len, numberType type) {
+int search_max(void *arr, int len, datatype_t type) {
     double max_val = cmpt_max(arr, len, type);
     int index = linear_search(arr, len, &max_val, type);
     return index;
@@ -591,7 +588,7 @@ int percentile_int(int *arr, int len, int percentile) {
     int *copy = malloc(sizeof(int) * len);
     memcpy(copy, arr, sizeof(int) * len);
 
-    merge_sort(copy, len, TYPE_INT);
+    merge_sort(copy, len, DT_INT);
 
     int index = percentile / 100 * (len - 1);
     free(copy);
@@ -602,7 +599,7 @@ float percentile_flt(float *arr, int len, int percentile) {
     int *copy = malloc(sizeof(float) * len);
     memcpy(copy, arr, sizeof(float) * len);
 
-    merge_sort(copy, len, TYPE_FLOAT);
+    merge_sort(copy, len, DT_FLOAT);
 
     int index = percentile / 100 * (len - 1);
     free(copy);
@@ -613,7 +610,7 @@ double percentile_dbl(double *arr, int len, int percentile) {
     int *copy = malloc(sizeof(double) * len);
     memcpy(copy, arr, sizeof(double) * len);
 
-    merge_sort(copy, len, TYPE_DOUBLE);
+    merge_sort(copy, len, DT_DOUBLE);
 
     int index = percentile / 100 * (len - 1);
     free(copy);
@@ -622,7 +619,7 @@ double percentile_dbl(double *arr, int len, int percentile) {
 
 //addby
 void addbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] += x;
     }
@@ -630,7 +627,7 @@ void addbyCPU_int(int *arr, int x, int len) {
 }
 
 void addbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] += x;
     }
@@ -638,7 +635,7 @@ void addbyCPU_flt(float *arr, float x, int len) {
 }
 
 void addbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         arr[i] += x;
     }
@@ -648,7 +645,7 @@ void addbyCPU_dbl(double *arr, double x, int len) {
 //subby
 
 void subbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] -= x;
     }
@@ -656,7 +653,7 @@ void subbyCPU_int(int *arr, int x, int len) {
 }
 
 void subbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] -= x;
     }
@@ -664,7 +661,7 @@ void subbyCPU_flt(float *arr, float x, int len) {
 }
 
 void subbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         arr[i] -= x;
     }
@@ -674,7 +671,7 @@ void subbyCPU_dbl(double *arr, double x, int len) {
 //mulby
 
 void mulbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] *= x;
     }
@@ -682,7 +679,7 @@ void mulbyCPU_int(int *arr, int x, int len) {
 }
 
 void mulbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] *= x;
     }
@@ -690,7 +687,7 @@ void mulbyCPU_flt(float *arr, float x, int len) {
 }
 
 void mulbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         arr[i] *= x;
     }
@@ -700,7 +697,7 @@ void mulbyCPU_dbl(double *arr, double x, int len) {
 //divby
 
 void divbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] /= x;
     }
@@ -708,7 +705,7 @@ void divbyCPU_int(int *arr, int x, int len) {
 }
 
 void divbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] /= x;
     }
@@ -716,7 +713,7 @@ void divbyCPU_flt(float *arr, float x, int len) {
 }
 
 void divbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         arr[i] /= x;
     }
@@ -725,7 +722,7 @@ void divbyCPU_dbl(double *arr, double x, int len) {
 
 //powby
 void powbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] = pow(arr[i], x);
     }
@@ -733,7 +730,7 @@ void powbyCPU_int(int *arr, int x, int len) {
 }
 
 void powbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] = pow(arr[i], x);
     }
@@ -741,9 +738,160 @@ void powbyCPU_flt(float *arr, float x, int len) {
 }
 
 void powbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         arr[i] = pow(arr[i], x);
+    }
+    return;
+}
+
+//sineh
+void sinehCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = sinh(arr[i]);
+    }
+    return;
+}
+
+void sinehCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = sinh(arr[i]);
+    }
+    return;
+}
+
+void sinehCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = sinh(arr[i]);
+    }
+    return;
+}
+
+//cosh
+void coshCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = cosh(arr[i]);
+    }
+    return;
+}
+
+void coshCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = cosh(arr[i]);
+    }
+    return;
+}
+
+void coshCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = cosh(arr[i]);
+    }
+    return;
+}
+
+//tanh
+void tanhCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = tanh(arr[i]);
+    }
+    return;
+}
+
+void tanhCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = tanh(arr[i]);
+    }
+    return;
+}
+
+void tanhCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = tanh(arr[i]);
+    }
+    return;
+}
+
+//asin
+void asinCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = asin(arr[i]);
+    }
+    return;
+}
+
+void asinCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = asin(arr[i]);
+    }
+    return;
+}
+
+void asinCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = asin(arr[i]);
+    }
+    return;
+}    
+//acos
+
+void acosCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = acos(arr[i]);
+    }
+    return;
+}
+
+void acosCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = acos(arr[i]);
+    }
+    return;
+}
+
+void acosCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = acos(arr[i]);
+    }
+    return;
+}
+
+//atan
+
+void atanCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = atan(arr[i]);
+    }
+    return;
+}
+
+void atanCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = atan(arr[i]);
+    }
+    return;
+}
+
+void atanCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = atan(arr[i]);
     }
     return;
 }
@@ -752,7 +900,7 @@ void powbyCPU_dbl(double *arr, double x, int len) {
 
 void rnd_arrCPU_int(int *arr, int len) {
     srand(0x1A2B3C4D);
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] = rand();
     }
@@ -761,7 +909,7 @@ void rnd_arrCPU_int(int *arr, int len) {
 
 void rnd_arrCPU_flt(float *arr, int len) {
     srand(0x1A2B3C4D);
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    #pragma omp simd simdlen(16) aligned(arr:32)
     for (int i = 0; i < len; i++) {
         arr[i] = rand() / 12.34;
     }
@@ -769,12 +917,43 @@ void rnd_arrCPU_flt(float *arr, int len) {
 }
 
 void rnd_arrCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
     srand(0x1A2B3C4D);
+    #pragma omp simd simdlen(8) aligned(arr:64)
     for (int i = 0; i < len; i++) {
         arr[i] = rand() / 12.34;
     }
     return;
+}
+
+//sigmoid
+void sgmdCPU_int(int *arr, int len) {
+    int x;
+    #pragma omp simd simdlen(8) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        x = pow(2.71828, (arr[i] * -1));
+        x++;
+        arr[i] = 1 / x;
+    }
+}
+
+void sgmdCPU_flt(float *arr, int len) {
+    float x;
+    #pragma omp simd simdlen(8) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        x = pow(2.71828, (arr[i] * -1));
+        x++;
+        arr[i] = 1 / x;
+    }
+}
+
+void sgmdCPU_int(double *arr, int len) {
+    double x;
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        x = pow(2.71828, (arr[i] * -1));
+        x++;
+        arr[i] = 1 / x;
+    }
 }
 
 //APIs
@@ -798,7 +977,7 @@ EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
                 addCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function add, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -824,7 +1003,7 @@ EXPORT void subtract(void *arr1, void *arr2, int len, datatype_t type, bool useG
                 subCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function subtract, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -850,7 +1029,7 @@ EXPORT void multiply(void *arr1, void *arr2, int len, datatype_t type, bool useG
                 mulCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function multiply, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -876,7 +1055,7 @@ EXPORT void divide(void *arr1, void *arr2, int len, datatype_t type, bool useGPU
                 divCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function divide, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -902,7 +1081,7 @@ EXPORT void power(void *arr1, void *arr2, int len, datatype_t type, bool useGPU)
                 powCPU_dbl((double*)arr1, (double*)arr2, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function power, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -928,7 +1107,7 @@ EXPORT void square_root(void *arr, int len, datatype_t type, bool useGPU) {
                 sqrtCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function square_root, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -954,7 +1133,7 @@ EXPORT void expontential(void *arr, int len, datatype_t type, bool useGPU) {
                 expCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function expoenetial, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -980,7 +1159,7 @@ EXPORT void logarithmic(void *arr, int len, datatype_t type, int base, bool useG
                 logCPU_dbl((double*)arr, base, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function logarithmic, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1006,7 +1185,7 @@ EXPORT void sine(void *arr, int len, datatype_t type, bool useGPU) {
                 sinCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function sine, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1032,7 +1211,7 @@ EXPORT void cosine(void *arr, int len, datatype_t type, bool useGPU) {
                 cosCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function cosine, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1058,7 +1237,7 @@ EXPORT void tangent(void *arr, int len, datatype_t type, bool useGPU) {
                 tanCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function tangent, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1083,7 +1262,7 @@ EXPORT void cmpt_floor(void *arr, int len, datatype_t type, bool useGPU) {
                 floorCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function cmpt_floor, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1108,7 +1287,7 @@ EXPORT void ceiling(void *arr, int len, datatype_t type, bool useGPU) {
                 ceilCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function ceiling, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1133,7 +1312,7 @@ EXPORT void cmpt_round(void *arr, int len, datatype_t type, bool useGPU) {
                 roundCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function cmpt_round, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1152,9 +1331,10 @@ EXPORT double mean(void *arr, int len, datatype_t type) {
             return mean_dbl((double*)arr, len);
             break;
         default:
-            //throw error
+            create_error(WRONG_DATATYPE, "function mean, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
             break;
     }
+    return 0;
 }
 
 EXPORT double median(void *arr, int len, datatype_t type) {
@@ -1169,9 +1349,10 @@ EXPORT double median(void *arr, int len, datatype_t type) {
             return median_dbl((double*)arr, len);
             break;
         default:
-            //throw error
+            create_error(WRONG_DATATYPE, "function median, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
             break;
     }
+    return 0;
 }
 
 EXPORT double summary(void *arr, int len, datatype_t type) {
@@ -1186,9 +1367,10 @@ EXPORT double summary(void *arr, int len, datatype_t type) {
             return sum_dbl((double*)arr, len);
             break;
         default:
-            //throw error
+            create_error(WRONG_DATATYPE, "function summary, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
             break;
     }
+    return 0;
 }
 
 EXPORT double percentile(void *arr, int percent, int len, datatype_t type) {
@@ -1203,9 +1385,10 @@ EXPORT double percentile(void *arr, int percent, int len, datatype_t type) {
             return percentile_dbl((double*)arr, percent, len);
             break;
         default:
-            //throw error
+            create_error(WRONG_DATATYPE, "function percentile, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
             break;
     }
+    return 0;
 }
 
 EXPORT double product(void *arr, int len, datatype_t type) {
@@ -1220,9 +1403,10 @@ EXPORT double product(void *arr, int len, datatype_t type) {
             return product_dbl((double*)arr, len);
             break;
         default:
-            //throw error
+            create_error(WRONG_DATATYPE, "function product, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
             break;
     }
+    return 0;
 }
 
 EXPORT void generate_random_array(void *arr, int len, int multiplier, datatype_t type, bool useGPU) {
@@ -1243,14 +1427,14 @@ EXPORT void generate_random_array(void *arr, int len, int multiplier, datatype_t
                 return rnd_arrCPU_dbl((double*)arr, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function generate_random_array, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
     }
     return;
 }
 
-EXPORT void addby(void *arr1, double x, int len, datatype_t type, bool useGPU) {
+EXPORT void add_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr1, len, x, type};
         
@@ -1269,7 +1453,7 @@ EXPORT void addby(void *arr1, double x, int len, datatype_t type, bool useGPU) {
                 addbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function add_by, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1295,7 +1479,7 @@ EXPORT void subtract_by(void *arr1, double x, int len, datatype_t type, bool use
                 subbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function subtract_by, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1321,7 +1505,7 @@ EXPORT void multiply_by(void *arr1, double x, int len, datatype_t type, bool use
                 mulbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function multiply_by, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1347,15 +1531,15 @@ EXPORT void divide_by(void *arr1, double x, int len, datatype_t type, bool useGP
                 divbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function divide_by, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
     }
 }
 
-EXPORT void powerby(void *arr1, double x, int len, numberType type, bool useGPU) {
-    if (useGPU) {
+EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
         type2Args args = {arr1, len, x, type};
         
         LaunchGPU((void*)&args, 18);
@@ -1373,7 +1557,189 @@ EXPORT void powerby(void *arr1, double x, int len, numberType type, bool useGPU)
                 powbyCPU_dbl((double*)arr1, x, len);
                 break;
             default:
-                //throw error
+                create_error(WRONG_DATATYPE, "function power_by, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void arcsine(void *arr1, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
+        type2Args args = {arr1, len, 0, type};
+        
+        LaunchGPU((void*)&args, 20);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                asinCPU_int((int*)arr1, len);
+                break;
+            case DT_FLOAT:
+                asinCPU_flt((float*)arr1, len);
+                break;
+            case DT_DOUBLE:
+                asinCPU_dbl((double*)arr1, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function arcsine, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void arccosine(void *arr1, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
+        type2Args args = {arr1, len, 0, type};
+        
+        LaunchGPU((void*)&args, 21);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                acosCPU_int((int*)arr1, len);
+                break;
+            case DT_FLOAT:
+                acosCPU_flt((float*)arr1, len);
+                break;
+            case DT_DOUBLE:
+                acosCPU_dbl((double*)arr1, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function arccosine, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void arctangent(void *arr1, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
+        type2Args args = {arr1, len, 0, type};
+        
+        LaunchGPU((void*)&args, 22);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                atanCPU_int((int*)arr1, len);
+                break;
+            case DT_FLOAT:
+                atanCPU_flt((float*)arr1, len);
+                break;
+            case DT_DOUBLE:
+                atanCPU_dbl((double*)arr1, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function arctangent, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void sineh(void *arr1, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
+        type2Args args = {arr1, len, 0, type};
+        
+        LaunchGPU((void*)&args, 23);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                sinehCPU_int((int*)arr1, len);
+                break;
+            case DT_FLOAT:
+                sinehCPU_flt((float*)arr1, len);
+                break;
+            case DT_DOUBLE:
+                sinehCPU_dbl((double*)arr1, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function sineh, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void cosineh(void *arr1, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
+        type2Args args = {arr1, len, 0, type};
+        
+        LaunchGPU((void*)&args, 24);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                coshCPU_int((int*)arr1, len);
+                break;
+            case DT_FLOAT:
+                coshCPU_flt((float*)arr1, len);
+                break;
+            case DT_DOUBLE:
+                coshCPU_dbl((double*)arr1, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function cosineh, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void tangenth(void *arr1, int len, datatype_t type, bool use_gpu) {
+    if (use_gpu) {
+        type2Args args = {arr1, len, 0, type};
+        
+        LaunchGPU((void*)&args, 25);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                atanCPU_int((int*)arr1, len);
+                break;
+            case DT_FLOAT:
+                atanCPU_flt((float*)arr1, len);
+                break;
+            case DT_DOUBLE:
+                atanCPU_dbl((double*)arr1, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function tangenth, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void sigmoid(void *arr, int len, datatype_t type) {
+    if (use_gpu) {
+        type2Args args = {arr, len, 0, type};
+        
+        LaunchGPU((void*)&args, 26);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                sgmdCPU_int((int*)arr, len);
+                break;
+            case DT_FLOAT:
+                sgmdCPU_flt((float*)arr, len);
+                break;
+            case DT_DOUBLE:
+                sgmdCPU_dbl((double*)arr, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function sigmoid, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
                 break;
         }
         return;
@@ -1418,7 +1784,9 @@ EXPORT void stream_file(char *path, char *dest, int size, char *delimiter, void 
             }
         }
 
-        if (strlen(buff) < size) { //means file has reached end
+        memcpy(dest, buff, strlen(buff) * sizeof(char));        
+
+        if (strlen(buff) < (size_t)size) { //means file has reached end
             free(stream_fptr);   
         }
         else stream_fptr = f;

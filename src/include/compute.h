@@ -13,7 +13,7 @@ EXPORT void addby(void *arr1, double x, int len, datatype_t type, bool useGPU);
 EXPORT void subtract_by(void *arr1, double x, int len, datatype_t type, bool useGPU);
 EXPORT void multiply_by(void *arr1, double x, int len, datatype_t type, bool useGPU);
 EXPORT void divide_by(void *arr1, double x, int len, datatype_t type, bool useGPU);
-EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool useGPU);
+EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool use_gpu);
 
 EXPORT void exponential(void *arr, int len, datatype_t type, bool useGPU);
 EXPORT void logarithmic(void *arr, int len, datatype_t type, int base, bool useGPU);

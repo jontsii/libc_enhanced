@@ -6,13 +6,13 @@ typedef void (*launcher)(void*, int);
 typedef struct {void *arr1;
                 void *arr2;
                 int len;
-                numberType type;
+                datatype_t type;
             } type1Args;
 
 typedef struct {void *arr;
                 int len;
                 double base;
-                numberType type;
+                datatype_t type;
                 } type2Args;
 
 #ifdef __cplusplus

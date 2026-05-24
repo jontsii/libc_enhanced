@@ -22,7 +22,7 @@ EXPORT char *ReadShell();
 
 typedef struct {char *version; char *name;} OSData;
 typedef struct {int coreCount; int RAM; int freeRAM;
-				cpuarch_t architecture; OSData osData; int pageSize;} machineSpecs;
+				cpuarch_t architecture; OSData osData; int pageSize;} machinespecs_t;
 
 EXPORT OSData GetOSInfo();
-EXPORT machineSpecs GetMachineInfo();
+EXPORT machinespecs_t GetMachineInfo();

@@ -12,7 +12,7 @@ typedef struct {list keys;
 EXPORT list list_create(int len, int elementSize);
 EXPORT void list_add(list *l, void *element);
 EXPORT void list_remove(list *l, int index);
-EXPORT void list_access(list l, int index, void *var);
+EXPORT void list_access(list *l, int index, void *var);
 EXPORT void delete_list(list *l);
 EXPORT void *list_get(list l, int index);
 

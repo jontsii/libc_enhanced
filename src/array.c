@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdbool.h>
 
-EXPORT bool ArrayContains(void *arr, void *val, int len, int elementSize) {
+EXPORT bool array_contains(void *arr, void *val, int len, int elementSize) {
     unsigned char *base = arr;
     void *elem = malloc(elementSize);
     for (int i = 0; i < len; i++) {
@@ -16,7 +16,7 @@ EXPORT bool ArrayContains(void *arr, void *val, int len, int elementSize) {
     return false; //if code reaches here, val does not exist in arr
 }
 
-EXPORT int ArraySearch(void *arr, void *target, int len, int elementSize) {
+EXPORT int array_search(void *arr, void *target, int len, int elementSize) {
     unsigned char *base = arr;
     
     for (int i = 0; i < len; i++) {
@@ -28,7 +28,7 @@ EXPORT int ArraySearch(void *arr, void *target, int len, int elementSize) {
     return -1; //if code reaches here, target does not exist in array
 }
 
-EXPORT void ArrayConversion(void *arr, void *dest, datatype_t type, int len, int elementSize) {
+EXPORT void array_conversion(void *arr, void *dest, datatype_t type, int len, int elementSize) {
     unsigned char *dest_addr = dest;
     unsigned char *addr = arr;
     switch (type) {
@@ -37,7 +37,6 @@ EXPORT void ArrayConversion(void *arr, void *dest, datatype_t type, int len, int
                 addr += i * elementSize;
                 dest_addr += i * elementSize;
 
-                int temp = (int)*addr;
                 memcpy(dest_addr, addr, sizeof(int));
             }
             break;
@@ -46,7 +45,6 @@ EXPORT void ArrayConversion(void *arr, void *dest, datatype_t type, int len, int
                 addr += i * elementSize;
                 dest_addr += i * elementSize;
 
-                int temp = (float)*addr;
                 memcpy(dest_addr, addr, sizeof(int));
             }
             break;
@@ -55,7 +53,6 @@ EXPORT void ArrayConversion(void *arr, void *dest, datatype_t type, int len, int
                 addr += i * elementSize;
                 dest_addr += i * elementSize;
 
-                int temp = (int)*addr;
                 memcpy(dest_addr, addr, sizeof(int));
             }
             break;
@@ -63,4 +60,12 @@ EXPORT void ArrayConversion(void *arr, void *dest, datatype_t type, int len, int
         //make error
         break;
     }
+}
+
+EXPORT void *get_sub_array(void *arr, int element_size, int start, int end) {
+    char *base = arr;
+    base += element_size * start;
+    void *sub_arr = malloc((end - start) * element_size);
+    memcpy(sub_arr, base, (end - start) * element_size);
+    return sub_arr;
 }

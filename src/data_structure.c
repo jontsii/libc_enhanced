@@ -4,26 +4,26 @@
 #include "include/data_structure.h"
 
 //LIST:
-EXPORT list ListCreate(int len, int elementSize) {
+EXPORT list list_create(int len, int elementSize) {
     list l = (list){malloc(elementSize * len), len, elementSize};
     return l;
 }
 
-EXPORT void ListAdd(list *l, void *element) {
+EXPORT void List_add(list *l, void *element) {
     l->len++;
     l->data = realloc(l->data, l->elementSize * l->len);
     int i = l->len-1;
-    unsigned char *base = (char*)l->data;
+    char *base = (char*)l->data;
 
     memcpy(base + i * l->elementSize, element, l->elementSize);
     return;
 }
 
-EXPORT void ListRemove(list *l, int index) {
+EXPORT void list_remove(list *l, int index) {
 
-    unsigned char *base = (char*)l->data;
+    char *base = (char*)l->data;
 
-    unsigned char *addr = base + index * l->elementSize; //set value at index to 0x00 
+    char *addr = base + index * l->elementSize; //set value at index to 0x00 
     for (int i = 0; i < l->elementSize; i++) {
         addr[i] = 0x00;
     }
@@ -40,45 +40,53 @@ EXPORT void ListRemove(list *l, int index) {
     return;
 }
 
-EXPORT void ListAccess(list l, int index, void *var) {
-    unsigned char *base = (char*)l.data;
+EXPORT void list_access(list *l, int index, void *var) {
+    char *base = (char*)l->data;
 
-    unsigned char *addr = base + index * l.elementSize;
+    char *addr = base + index * l->elementSize;
 
-    memcpy(var, addr, l.elementSize);
+    memcpy(var, addr, l->elementSize);
     return;
+}
+
+EXPORT void *list_get(list l, int index) {
+    char *base = l.data;
+    void *d = malloc(l.elementSize);
+    base += l.elementSize * index;
+    memcpy(d, base, l.elementSize);
+    return d;
 }
 
 //MAP:
 
-EXPORT map MapCreate(int keyElementSize, int valElementSize) {
-    map m = (map){ListCreate(1, keyElementSize), ListCreate(1, valElementSize)};
+EXPORT map map_create(int keyElementSize, int valElementSize) {
+    map m = (map){list_create(1, keyElementSize), list_create(1, valElementSize)};
     return m;
 }
 
 EXPORT void MapAdd(map *m, void *newKey, void *newVal) {
-    ListAdd(&m->keys, newKey);
-    ListAdd(&m->vals, newVal);
+    list_add(&m->keys, newKey);
+    list_add(&m->vals, newVal);
     return;
 }
 
-EXPORT void MapRemove(map *m, void *kv) {
+EXPORT void map_remove(map *m, void *kv) {
     char *addr = m->keys.data;
     for (int i = 0; i < m->keys.len; i++) {
         if (i > 0) addr += m->keys.elementSize;
         if (memcmp(addr, kv, m->keys.elementSize) == 0) {
-            ListRemove(&m->keys, i);
-            ListRemove(&m->vals, i);
+            list_remove(&m->keys, i);
+            list_remove(&m->vals, i);
         }
     }
 }
 
-EXPORT void MapAccess(map m, void *key, void *dest) {
+EXPORT void map_access(map m, void *key, void *dest) {
     char *addr = m.keys.data; //key
     for (int i = 0; i < m.keys.len; i++) {
         if(i > 0) addr += m.keys.elementSize;
         if (memcmp(addr, key, m.keys.elementSize) == 0) {
-            ListAccess(m.vals, i, dest);
+            list_access(&m.vals, i, dest);
         }
     }
 }
