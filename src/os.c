@@ -1,11 +1,10 @@
+#include <stdlib.h>
 #if defined(_WIN32) || defined(_WIN64)
 #include <windows.h>
 #include <stdio.h>
 #include "include/libc_enhanced.h"
 #include "include/os_lib.h"
 #include <string.h>
-
-#pragma comment(lib, "dxgi.lib")
 
 typedef LONG (WINAPI *RtlGetVersionPtr)(PRTL_OSVERSIONINFOW);
 
@@ -21,14 +20,11 @@ EXPORT machinespecs_t GetMachineInfo() {
     RTL_OSVERSIONINFOW rovi = {0};
     rovi.dwOSVersionInfoSize = sizeof(rovi);
     
-    if (rtl_get_version && RtlGetVersion(&rovi) == 0) { 
-        strcat((char*)rovi.dwMajorVersion, ".");
-        strcat((char*)rovi.dwMajorVersion, (char*)rovi.dwMinorVersion);
+    if (rtl_get_version(&rovi) == 0) { 
+        specs.osData.version = malloc(sizeof(char) * 64);
+        sprintf(specs.osData.version, "%lu.%lu.%lu.", rovi.dwMajorVersion, rovi.dwMinorVersion, rovi.dwBuildNumber);
 
-        FreeLibrary(hMod);
         free(rtl_get_version);
-        specs.osData.version = (char*)rovi.dwMajorVersion;
-        
     }
 
     SYSTEM_INFO si;
@@ -54,37 +50,37 @@ EXPORT machinespecs_t GetMachineInfo() {
     return specs;
 }
 
-EXPORT void MakeDir(char *path) {
+EXPORT void make_dir(char *path) {
     LPCSTR name = path;
 
     CreateDirectory(name, NULL);
     return;
 }
 
-EXPORT void RemoveDir(char *path) {
+EXPORT void remove_dir(char *path) {
     LPCSTR name = path;
 
     RemoveDirectory(name);
     return;
 }
 
-EXPORT void Delete(char *path) {
+EXPORT void delete(char *path) {
     LPCSTR name = path;
 
     DeleteFile(name);
     return;
 }
 
-EXPORT void MakeFile(char *path) {
-    HANDLE hFile = CreateFile(path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+EXPORT void make_file(char *path) {
+    CreateFile(path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
 }
 
-EXPORT void Write(char *path, char *text) {
+EXPORT void write(char *path, char *text) {
     FILE *f = fopen(path, "w");
     fprintf(f, text);
 }
 
-EXPORT void Read(char *path, char *dest) {
+EXPORT void read(char *path, char *dest) {
     FILE *f = fopen(path, "r");
     
     fseek(f, 0, SEEK_END);
@@ -98,7 +94,7 @@ EXPORT void Read(char *path, char *dest) {
     return;
 }
 
-EXPORT list ListDir(char *path) {
+EXPORT list list_dir(char *path) {
     list files = list_create(64, sizeof(char*));
 
     WIN32_FIND_DATA findData;
@@ -119,13 +115,13 @@ EXPORT list ListDir(char *path) {
     return files;
 }
 
-EXPORT bool Exists(char *path) {
+EXPORT bool exists(char *path) {
     DWORD attr = GetFileAttributes(path);
     if (attr == INVALID_FILE_ATTRIBUTES) return false;
     else return true;
 }
 
-EXPORT char *GetCurrentWorkingDir(char *path) {
+EXPORT char *get_current_working_dir(char *path) {
     char buffer[MAX_PATH];
 
     GetCurrentDirectory(MAX_PATH, buffer);
@@ -133,7 +129,7 @@ EXPORT char *GetCurrentWorkingDir(char *path) {
     return buffer;
 }
 
-EXPORT char *GetEnvironVariable(environvarkind_t kind) {
+EXPORT char *get_environ_variable(environvarkind_t kind) {
     char buffer[1024];
     switch (kind) {
         case PATH:
@@ -154,37 +150,36 @@ EXPORT char *GetEnvironVariable(environvarkind_t kind) {
     }
 }
 
-EXPORT void SetEnvironVariable(char *name, char *val) {
+EXPORT void set_environ_variable(char *name, char *val) {
     SetEnvironmentVariable(name, val);
 }
 
 #elif defined(__linux__)
 #include <sys/stat.h>
 #include <string.h>
-#include <stdlib.h>
 #include <dirent.h>
 #include <unistd.h>
 #include <sys/sysinfo.h>
 #include <limits.h>
 #include <fcntl.h>
-#include "libc_enhanced.h"
+#include "include/libc_enhanced.h"
 
-EXPORT void MakeDir(char *path) {
+EXPORT void make_dir(char *path) {
     mkdir(path, 0775);
     return;
 }
 
-EXPORT void RemoveDir(char *path) {
+EXPORT void remove_dir(char *path) {
     rmdir(path);
     return;
 }
 
-EXPORT void Delete(char *path) {
+EXPORT void delete(char *path) {
     remove(path);
     return;
 }
 
-EXPORT list ListDir(char *path) {
+EXPORT list list_dir(char *path) {
     list files = list_create(64, sizeof(char));
 
     DIR *d = opendir(path);
@@ -196,18 +191,18 @@ EXPORT list ListDir(char *path) {
     closedir(d);
 }
 
-EXPORT bool Exists() {
+EXPORT bool exists() {
     if (access(path, F_OK) == 0) return true;
     else return false;
 }
 
-EXPORT char *GetCurrentWorkingDir() {
+EXPORT char *get_current_working_dir() {
     char cwd[PATH_MAX];
     getcwd(cwd, sizeof(cwd));
     return cwd;
 }
 
-EXPORT machineSpecs GetMachineInfo() {
+EXPORT machineSpecs get_machine_info() {
     machineSpecs specs;
     struct utsname buff;
     uname(&buff);
@@ -229,12 +224,12 @@ EXPORT machineSpecs GetMachineInfo() {
     return specs;
 }
 
-EXPORT void Write(char *path, char *text) {
+EXPORT void write(char *path, char *text) {
     FILE *f = fopen(path, "w");
     fprintf(f, text);
 }
 
-EXPORT void Read(char *path, char *dest) {
+EXPORT void read(char *path, char *dest) {
     FILE *f = fopen(path, "r");
     
     fseek(f, 0, SEEK_END);
@@ -255,9 +250,7 @@ EXPORT void MakeFile(char *path) {
 
 #endif
 
-#include <stdlib.h>
-
-void RunShell(char *command) {
+void run_shell(char *command) {
     system(command);
     return;
 }

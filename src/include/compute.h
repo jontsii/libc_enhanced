@@ -1,5 +1,6 @@
 #include "libc_enhanced.h"
 #include "data_structure.h"
+#include <stdint.h>
 
 EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU);
 EXPORT void subtract(void *arr1, void *arr2, int len, datatype_t type, bool useGPU);
@@ -54,10 +55,10 @@ EXPORT bool use_gpu(datatype_t type, int n);
 
 //vector math
 
-EXPORT void magnitude(const ndvector_t *arr1, const ndvector_t *arr2, int len, float *dest, bool use_gpu);
+EXPORT void magnitude(const ndvector_t *arr1, int len, float *dest, bool use_gpu);
 EXPORT void scale(const ndvector_t *arr, ndvector_t *dest, int len, float scalar, bool use_gpu);
 EXPORT void normalize(ndvector_t *arr, int len);
-EXPORT void dot(ndvector_t* arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu);
+EXPORT void dot(const ndvector_t* arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu);
 EXPORT void cosine_similarity(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu);
 EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu);
 EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu);
@@ -69,8 +70,8 @@ EXPORT void concat(const ndvector_t *arr1, const ndvector_t *arr2, ndvector_t *d
 
 EXPORT void gaussian_rbf(const ndvector_t *arr1, const ndvector_t *arr2, float *result, float sigma, int len, bool use_gpu);
 
-EXPORT void generate_random_vector(ndvector_t *arr, int dimensions, int len);
-EXPORT void relu(ndvector_t *arr, int len);
+EXPORT void generate_random_vector(ndvector_t *arr, int dimensions, int len, bool use_gpu);
+EXPORT void relu(ndvector_t *arr, int8_t *dest, int len);
 
 EXPORT void vctr_add(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu);
 EXPORT void vctr_subtract(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu);

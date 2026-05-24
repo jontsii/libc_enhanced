@@ -855,12 +855,32 @@ void launchSigmoid(void *args, int threadsPerBlock) {
     return;
 }
 
+void launchAbs(void *args, int threadsPerBlock) {
+    type2Args *arg = (type2Args*)args;
+
+    switch(arg->type) {
+        case DT_INT:
+            absk<int><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((int*)arg->arr, arg->len);
+            break;
+        case DT_FLOAT:
+            absk<float><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((float*)arg->arr, arg->len);
+            break;
+        case DT_DOUBLE:
+            absk<double><<<ceil(arg->len / threadsPerBlock), threadsPerBlock>>>((double*)arg->arr, arg->len);
+            break;
+        default:
+            create_error(WRONG_DATATYPE, "function launchSigmoid, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+            break;
+    }
+    return;
+}
+
 //dispatcher
 
 launcher l_table[] = {launchAdd, launchSub, launchMul, launchDiv, launchPow, launchSqrt, launchExp, launchLog, 
                       launchFloor, launchCeil, launchRound, launchSine, launchCos, launchTan, launchAddby, 
                       launchSubby, launchMulby, launchDivby, launchPowby, launchRndArr, launchAsine, launchAcos, launchAtan,
-                      launchSineh, launchCosh, launchTanh, launchSigmoid};
+                      launchSineh, launchCosh, launchTanh, launchSigmoid, launchAbs};
 
 void LaunchGPU(void *args, int id) {
     //allocate and copy memory

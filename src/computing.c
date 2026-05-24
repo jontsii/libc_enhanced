@@ -956,6 +956,31 @@ void sgmdCPU_int(double *arr, int len) {
     }
 }
 
+//absolute value
+void absCPU_int(int *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = abs(arr[i]);
+    }
+    return;
+}
+
+void absCPU_flt(float *arr, int len) {
+    #pragma omp simd simdlen(16) aligned(arr:32)
+    for (int i = 0; i < len; i++) {
+        arr[i] = abs(arr[i]);
+    }
+    return;
+}
+
+void absCPU_dbl(double *arr, int len) {
+    #pragma omp simd simdlen(8) aligned(arr:64)
+    for (int i = 0; i < len; i++) {
+        arr[i] = abs(arr[i]);
+    }
+    return;
+}
+
 //APIs
 
 EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
@@ -1731,6 +1756,32 @@ EXPORT void sigmoid(void *arr, int len, datatype_t type) {
         switch (type) {
             case DT_INT:
                 sgmdCPU_int((int*)arr, len);
+                break;
+            case DT_FLOAT:
+                sgmdCPU_flt((float*)arr, len);
+                break;
+            case DT_DOUBLE:
+                sgmdCPU_dbl((double*)arr, len);
+                break;
+            default:
+                create_error(WRONG_DATATYPE, "function sigmoid, expected DT_INT, DT_FLOAT, or DT_DOUBLE, instead got something else. Check all times you called any compute function and set argument use_gpu to true", NULL);
+                break;
+        }
+        return;
+    }
+}
+
+EXPORT void absolute_val(void *arr, int len, datatype_t type) {
+    if (use_gpu) {
+        type2Args args = {arr, len, 0, type};
+        
+        LaunchGPU((void*)&args, 27);
+        return;
+    }
+    else {
+        switch (type) {
+            case DT_INT:
+                absCPU_int((int*)arr, len);
                 break;
             case DT_FLOAT:
                 sgmdCPU_flt((float*)arr, len);

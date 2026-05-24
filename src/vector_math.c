@@ -1,6 +1,5 @@
 #include "include/compute.h"
 #include "include/libc_enhanced.h"
-#include "include/data_structure.h"
 #include "include/array_lib.h"
 #include <stdlib.h>
 #include <string.h>
@@ -8,15 +7,15 @@
 #include <stdint.h>
 
 
-int flatten_arr(const ndvector_t *arr, void *flat_arr, int len) {
+int flatten_arr(const ndvector_t *arr, void **flat_arr, int len) {
     int dimensions = arr[0].dimensions;
 
     int element_size = sizes[arr[0].type];
 
-    flat_arr = malloc(dimensions * len * sizes[arr[0].type]);
+    *flat_arr = malloc(dimensions * len * sizes[arr[0].type]);
 
     //flatten data to 1 dimensional array
-    char *base1 = flat_arr;
+    char *base1 = *flat_arr;
 
     for (int i = 0; i < len; i++) {
         memcpy(base1, arr[i].data.data, element_size * dimensions);
@@ -38,8 +37,8 @@ EXPORT void dot(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int
     void *flat_arr1, *flat_arr2;
     int dimensions = arr1[0].dimensions;
 
-    int element_size = flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    int element_size = flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
 
     if (use_gpu) multiply(flat_arr1, flat_arr2, dimensions * len, arr1[0].type, true);
@@ -67,7 +66,7 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
 
     res.data = list_create(res.dimensions, sizes[arr[0].type]);
 
-    if (res.type == TYPE_DOUBLE) {
+    if (res.type == DT_DOUBLE) {
         double *data2;
         double *data = (double*)res.data.data;
         for (int i = 0; i < res.dimensions; i++) { // i is for every dimension
@@ -78,7 +77,7 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
         }
     }
 
-    if (res.type == TYPE_FLOAT) {
+    if (res.type == DT_FLOAT) {
         float *data2;
         float *data = (float*)res.data.data;
         for (int i = 0; i < res.dimensions; i++) { // i is for every dimension
@@ -89,7 +88,7 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
         }
     }
 
-    if (res.type == TYPE_INT) {
+    if (res.type == DT_INT) {
         int *data2;
         int *data = (int*)res.data.data;
         for (int i = 0; i < res.dimensions; i++) { // i is for every dimension
@@ -104,14 +103,14 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
 }
 
 EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
-    numberType type = arr1[0].type;
+    datatype_t type = arr1[0].type;
 
     int flat_arr_len = len * arr1[0].dimensions;
 
     void *flat_arr1, *flat_arr2, *flat_arr3;
     
-    int element_size = flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    int element_size = flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
     
     flat_arr3 = malloc(flat_arr_len * sizes[arr1[0].type]);
     memcpy(flat_arr3, flat_arr1, flat_arr_len * sizes[arr1[0].type]);
@@ -138,9 +137,9 @@ EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
 
 EXPORT void scale(const ndvector_t *arr, ndvector_t *dest, int len, float scalar, bool use_gpu) {
     void *flat_arr;
-    flatten_arr(arr, flat_arr, len);
+    flatten_arr(arr, &flat_arr, len);
 
-    multply_by(flat_arr, scalar, len * arr[0].dimensions, arr[0].type, use_gpu);
+    multiply_by(flat_arr, scalar, len * arr[0].dimensions, arr[0].type, use_gpu);
     
     memcpy(dest, arr, len * sizeof(ndvector_t));
 
@@ -155,7 +154,7 @@ EXPORT void scale(const ndvector_t *arr, ndvector_t *dest, int len, float scalar
 
 EXPORT void magnitude(const ndvector_t *arr1, int len, float *dest, bool use_gpu) {
     void *flat_arr1;
-    int element_size = flatten_arr(arr1, flat_arr1, len * arr1[0].dimensions);
+    int element_size = flatten_arr(arr1, &flat_arr1, len * arr1[0].dimensions);
 
     power_by(flat_arr1, 2, len * arr1[0].dimensions, arr1[0].type, use_gpu);
 
@@ -197,8 +196,8 @@ EXPORT void cosine_similarity(const ndvector_t *arr1, const ndvector_t *arr2, fl
 
 EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *flat_arr1, *flat_arr2;
-    int element_size = flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    int element_size = flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
     subtract(flat_arr1, flat_arr2, len, arr1[0].type, use_gpu);
     absolute_val(flat_arr1, len, arr1[0].type, use_gpu);
@@ -221,14 +220,14 @@ EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
 EXPORT void project(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
     int flat_arr_len = arr1[0].dimensions * len;
     void *flat_arr;
-    int element_size = flatten_arr(arr1, flat_arr, len);
+    int element_size = flatten_arr(arr1, &flat_arr, len);
 
     float *dot_ = malloc(len * sizeof(float));
     float *mags = malloc(len * sizeof(float));
     
     dot(arr1, arr2, dot_, len, use_gpu);
     magnitude(arr2, len, mags, use_gpu);
-    power_by(mags, 2, len, TYPE_FLOAT, use_gpu);
+    power_by(mags, 2, len, DT_FLOAT, use_gpu);
     
     void *sub_arr = malloc(arr1[0].dimensions * element_size);
 
@@ -321,8 +320,8 @@ EXPORT void gaussian_rbf(const ndvector_t *arr1, const ndvector_t *arr2, float *
         copy[i].data.data = malloc(arr1[0].data.elementSize * arr1[0].dimensions); //can be safely done because pointer can be freed by accessing arr1
     }
 
-    int element_size = flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
 
 
@@ -363,10 +362,10 @@ EXPORT void generate_random_vector(ndvector_t *arr, int dimensions, int len, boo
     return;
 }
 
-EXPORT void relu(ndvector_t *arr, int8_t *dest, int len, bool use_gpu) {
+EXPORT void relu(ndvector_t *arr, int8_t *dest, int len) {
     void *empty = calloc(arr[0].dimensions, arr[0].data.elementSize);
     void *flat_arr;
-    flatten_arr(arr, flat_arr, len);
+    flatten_arr(arr, &flat_arr, len);
 
     for (int i = 0; i < len; i++) {
         if (memcmp(empty, arr[i].data.data, arr[0].dimensions * arr[0].data.elementSize)) {
@@ -390,8 +389,8 @@ EXPORT void relu(ndvector_t *arr, int8_t *dest, int len, bool use_gpu) {
 
 EXPORT void vctr_add(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
     void *flat_arr1, *flat_arr2;
-    flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
     add(flat_arr1, flat_arr2, len, arr1[0].type, use_gpu);
 
@@ -403,8 +402,8 @@ EXPORT void vctr_add(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use
 
 EXPORT void vctr_subtract(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
     void *flat_arr1, *flat_arr2;
-    flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
     subtract(flat_arr1, flat_arr2, len, arr1[0].type, use_gpu);
 
@@ -416,8 +415,8 @@ EXPORT void vctr_subtract(ndvector_t *arr1, const ndvector_t *arr2, int len, boo
 
 EXPORT void vctr_multiply(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
     void *flat_arr1, *flat_arr2;
-    flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
     multiply(flat_arr1, flat_arr2, len, arr1[0].type, use_gpu);
 
@@ -429,8 +428,8 @@ EXPORT void vctr_multiply(ndvector_t *arr1, const ndvector_t *arr2, int len, boo
 
 EXPORT void vctr_divide(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
     void *flat_arr1, *flat_arr2;
-    flatten_arr(arr1, flat_arr1, len);
-    flatten_arr(arr2, flat_arr2, len);
+    flatten_arr(arr1, &flat_arr1, len);
+    flatten_arr(arr2, &flat_arr2, len);
 
     divide(flat_arr1, flat_arr2, len, arr1[0].type, use_gpu);
 
