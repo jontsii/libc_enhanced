@@ -4,7 +4,7 @@ int index_;
 
 //LINEAR SEARCHES
 void lnrsrch_dbl(double *arr, double *target, int len) { //linear search
-    #pragma omp simd simdlen(16) aligned(arr:64)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         if (arr[i] == *target) {
             index_ = i;
@@ -15,7 +15,7 @@ void lnrsrch_dbl(double *arr, double *target, int len) { //linear search
 }
 
 void lnrsrch_flt(float* arr, float *target, int len) { //linear search
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         if (arr[i] == *target) {
             index_ = i;
@@ -26,7 +26,7 @@ void lnrsrch_flt(float* arr, float *target, int len) { //linear search
 }
 
 void lnrsrch_int(int *arr, int *target, int len) { //linear search
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         if (arr[i] == *target) {
             index_ = i;

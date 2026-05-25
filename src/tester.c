@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include "libc_enhanced.h"
+#include "include/libc_enhanced.h"
 #include <windows.h>
 #include <time.h>
 
@@ -23,14 +23,14 @@ int main() {
 
         for (int j = 0; j <= test_count; j++) {
 
-            GenerateRandomArray(arr1, item_count, 32678, TYPE_FLOAT, true);
+            generate_random_array(arr1, item_count, 32678, DT_FLOAT, true);
     
             LARGE_INTEGER start, end, frequency;
             QueryPerformanceFrequency(&frequency);
 
             QueryPerformanceCounter(&start);
 
-            Tangent(arr1, item_count, TYPE_FLOAT, true);
+            tangent(arr1, item_count, DT_FLOAT, true);
 
             QueryPerformanceCounter(&end);
 

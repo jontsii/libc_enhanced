@@ -8,8 +8,8 @@ EXPORT void upper_(char *str);
 EXPORT void replace(char *str, char *old, char *newStr);
 EXPORT void get_substring(char *str, char *dest, int start, int end);
 EXPORT void _remove(char *str, char *s);
-EXPORT bool starts_with(char *str, char *s);
-EXPORT bool ends_with(char *str, char *s);
+EXPORT bool starts_with(const char *str, char *s);
+EXPORT bool ends_with(const char *str, char *s);
 
 extern int ascii_upper[26]; //ascii indexes
 extern int ascii_lower[26]; //ascii indexes

@@ -8,6 +8,8 @@
 #define EXPORT
 #endif
 
+int sizes[] = {28, 4, 4, 8, 1, 2, 4, 1, 8, 8, 4};
+
 //Selection sort:
 
 EXPORT void slctnsrt_int(int *arr, int len) { //selection sort
@@ -227,7 +229,7 @@ void merge_int(int *arr, int left, int right) {
     int j = mid;
     int k = 0;
 
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
@@ -264,7 +266,7 @@ void paraller_sort_int(int *arr, int len) {
     ThreadJoin(t1);
     ThreadJoin(t2);
 
-    merge_int(arr, 0, len, len);
+    merge_int(arr, 0, len);
     return;
 }
 
@@ -276,7 +278,7 @@ void merge_flt(float *arr, int left, int right) {
     int j = mid;
     int k = 0;
 
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
@@ -326,7 +328,7 @@ void merge_dbl(double *arr, int left, int right) {
     int j = mid;
     int k = 0;
 
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:64)
+    SIMD_LOOP_64
     while (i < mid && j < right) {
         if (arr[i] <= arr[j]) {
             new_arr[k] = arr[i];
@@ -363,7 +365,7 @@ void paraller_sort_dbl(double *arr, int len) {
     ThreadJoin(t1);
     ThreadJoin(t2);
 
-    merge_dbl(arr, 0, len, len);
+    merge_dbl(arr, 0, len);
     return;
 }
 
@@ -371,31 +373,37 @@ void paraller_sort_dbl(double *arr, int len) {
 
 void merge_sort_int(int *arr1, int left, int right) {
     int mid;
-    if (left < right) mid = (left + right / 2);
+    if (left < right) {
+    mid = (left + right / 2);
     
-    merge_sort_int(arr1, left, mid, (left + right) / 2);
+    merge_sort_int(arr1, left, (left + right) / 2);
     merge_sort_int(arr1, right, (left + right) / 2);
     merge_int(arr1, left, right);
+    }
     return;
 }
 
 void merge_sort_flt(float *arr1, int left, int right) {
     int mid;
-    if (left < right) mid = (left + right / 2);
+    if (left < right) { 
+        mid = (left + right / 2);
     
-    merge_sort_flt(arr1, left, (left + right) / 2);
-    merge_sort_flt(arr1, right, (left + right) / 2);
-    merge_flt(arr1, left, right);
+        merge_sort_flt(arr1, left, (left + right) / 2);
+        merge_sort_flt(arr1, right, (left + right) / 2);
+        merge_flt(arr1, left, right);
+    }
     return;
 }
 
 void merge_sort_dbl(double *arr1, int left, int right) {
     int mid;
-    if (left < right) mid = (left + right / 2);
+    if (left < right) {   
+        mid = (left + right / 2);
     
-    merge_sort_dbl(arr1, left, mid, (left + right) / 2);
-    merge_sort_dbl(arr1, right, (left + right) / 2);
-    merge_dbl(arr1, left, right);
+        merge_sort_dbl(arr1, left, (left + right) / 2);
+        merge_sort_dbl(arr1, right, (left + right) / 2);
+        merge_dbl(arr1, left, right);
+    }
     return;
 }
 

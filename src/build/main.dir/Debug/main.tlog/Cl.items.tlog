@@ -7,3 +7,6 @@ D:\code_projects\C\libc_enhanced\src\string.c;D:\code_projects\C\libc_enhanced\s
 D:\code_projects\C\libc_enhanced\src\threading.c;D:\code_projects\C\libc_enhanced\src\build\main.dir\Debug\threading.obj
 D:\code_projects\C\libc_enhanced\src\tester.c;D:\code_projects\C\libc_enhanced\src\build\main.dir\Debug\tester.obj
 D:\code_projects\C\libc_enhanced\src\time.c;D:\code_projects\C\libc_enhanced\src\build\main.dir\Debug\time.obj
+D:\code_projects\C\libc_enhanced\src\vector_math.c;D:\code_projects\C\libc_enhanced\src\build\main.dir\Debug\vector_math.obj
+D:\code_projects\C\libc_enhanced\src\os.c;D:\code_projects\C\libc_enhanced\src\build\main.dir\Debug\os.obj
+D:\code_projects\C\libc_enhanced\src\error.c;D:\code_projects\C\libc_enhanced\src\build\main.dir\Debug\error.obj

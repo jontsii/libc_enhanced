@@ -9,7 +9,7 @@ EXPORT list list_create(int len, int elementSize) {
     return l;
 }
 
-EXPORT void List_add(list *l, void *element) {
+EXPORT void list_add(list *l, void *element) {
     l->len++;
     l->data = realloc(l->data, l->elementSize * l->len);
     int i = l->len-1;
@@ -57,6 +57,11 @@ EXPORT void *list_get(list l, int index) {
     return d;
 }
 
+EXPORT void delete_list(list *l) {
+    free(l->data);
+    return;
+}
+
 //MAP:
 
 EXPORT map map_create(int keyElementSize, int valElementSize) {
@@ -64,7 +69,7 @@ EXPORT map map_create(int keyElementSize, int valElementSize) {
     return m;
 }
 
-EXPORT void MapAdd(map *m, void *newKey, void *newVal) {
+EXPORT void map_add(map *m, void *newKey, void *newVal) {
     list_add(&m->keys, newKey);
     list_add(&m->vals, newVal);
     return;

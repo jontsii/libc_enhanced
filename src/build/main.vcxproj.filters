@@ -28,6 +28,15 @@
     <ClCompile Include="D:\code_projects\C\libc_enhanced\src\time.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\code_projects\C\libc_enhanced\src\vector_math.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\code_projects\C\libc_enhanced\src\os.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\code_projects\C\libc_enhanced\src\error.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CudaCompile Include="..\num_computing.cu">

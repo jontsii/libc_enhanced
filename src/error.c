@@ -3,13 +3,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+const char *error_type_strs[] = {"PATH_NONEXISTENT", "BAD_INPUT", "PROCESS_NONEXISTENT", 
+                                 "SYSCALL_FAILURE", "IO_FAILURE", "DEVICE_NONEXISTENT", "RAM_OVERFLOW",
+                                 "WRONG_FORMAT", "WRONG_DATATYPE"};
+
 error_t last_error;
 
 error_t get_last_error() {
     return last_error;
 }
 
-void create_error(int code, char *msg, void *info) {
+void create_error(errortype_t code, char *msg, void *info) {
     last_error.code = code;
     last_error.msg = msg;
     last_error.additional_info = info;

@@ -1,10 +1,10 @@
 #include <cuda_runtime.h>
 #include <math_functions.h>
 #include <curand_kernel.h>
-#include "libc_enhanced.h"
+#include "include/libc_enhanced.h"
 #include "include/error_lib.h"
 #include <stdio.h>
-#include "int_gpu.h"
+#include "include/int_gpu.h"
 
 typedef void (*launcher)(void*, int);
 
@@ -273,7 +273,7 @@ __global__ void sigmoidk(T *arr, int len) {
     if (i < len) {
         T x = powf(2.71828, arr[i] * -1);
         x++;
-        arr[i] = 1 / x
+        arr[i] = 1 / x;
     }
 }
 

@@ -44,8 +44,9 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xtr1common
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\yvals.h
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\yvals_core.h
-D:\code_projects\C\libc_enhanced\src\gpu.h
-D:\code_projects\C\libc_enhanced\src\libc_enhanced.h
+D:\code_projects\C\libc_enhanced\src\include\error_lib.h
+D:\code_projects\C\libc_enhanced\src\include\int_gpu.h
+D:\code_projects\C\libc_enhanced\src\include\libc_enhanced.h
 D:\CUDAKIT\include\builtin_types.h
 D:\CUDAKIT\include\channel_descriptor.h
 D:\CUDAKIT\include\crt\common_functions.h

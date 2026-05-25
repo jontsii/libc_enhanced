@@ -1,14 +1,24 @@
 cmake_minimum_required(VERSION 3.20)
 
+#command: cmake --build build
+
 project(libc_enhanced LANGUAGES C CXX CUDA)
 
 set(CMAKE_CUDA_STANDARD 14)
 set(CMAKE_C_STANDARD 11)
-set(CMAKE_CUDA_HOST_COMPILER gcc)
-set(CMAKE_C_COMPILER gcc)
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march_native -O3 -Wall -Wextra")
-set(CMAKE_CUDA_SEPARABLE_COMPILATION ON)
+# the 3 below commands are here for possible future use
+# set(CMAKE_CUDA_HOST_COMPILER gcc)
+# set(CMAKE_C_COMPILER gcc)
+# set(CMAKE_CUDA_SEPARABLE_COMPILATION ON)
+
+if(MSVC)
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} /W4 /O2 /openmp:experimental")
+else()
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fopenmp -march=native -O3 -Wall -Wextra")
+endif()
+
+find_package(CUDAToolkit REQUIRED)
 
 add_executable(main
     array.c
@@ -23,7 +33,7 @@ add_executable(main
     time.c
     vector_math.c
     os.c
+    error.c
 )
 
-find_package(CUDAToolkit REQUIRED)
 target_link_libraries(main PRIVATE CUDA::cudart)

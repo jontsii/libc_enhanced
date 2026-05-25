@@ -130,19 +130,19 @@ EXPORT char *get_current_working_dir(char *path) {
 }
 
 EXPORT char *get_environ_variable(environvarkind_t kind) {
-    char buffer[1024];
+    char *buff = malloc(sizeof(char) * 1024);
     switch (kind) {
         case PATH:
-            GetEnvironmentVariable("PATH", buffer, sizeof(buffer));
-            return buffer;
+            GetEnvironmentVariable("PATH", buff, 1024);
+            return buff;
             break;
         case HOME:
-            GetEnvironmentVariable("HOME", buffer, sizeof(buffer));
-            return buffer;
+            GetEnvironmentVariable("HOME", buff, 1024);
+            return buff;
             break;
         case DEBUG:
-            GetEnvironmentVariable("DEBUG", buffer, sizeof(buffer));
-            return buffer;
+            GetEnvironmentVariable("DEBUG", buff, 1024);
+            return buff;
             break;
         default:
             return NULL;

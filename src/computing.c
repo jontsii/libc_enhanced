@@ -11,8 +11,9 @@
 
 // use -fopenmp flag when compiling
 
+
 void addCPU_int(int *arr1, int *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] += arr2[i];
     }
@@ -20,7 +21,7 @@ void addCPU_int(int *arr1, int *arr2, int len) {
 }
 
 void addCPU_flt(float *arr1, float *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] += arr2[i];
     }
@@ -28,7 +29,7 @@ void addCPU_flt(float *arr1, float *arr2, int len) {
 }
 
 void addCPU_dbl(double *arr1, double *arr2, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] += arr2[i];
     }
@@ -38,7 +39,7 @@ void addCPU_dbl(double *arr1, double *arr2, int len) {
 //subtract
 
 void subCPU_int(int *arr1, int *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] -= arr2[i];
     }
@@ -46,7 +47,7 @@ void subCPU_int(int *arr1, int *arr2, int len) {
 }
 
 void subCPU_flt(float *arr1, float *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] -= arr2[i];
     }
@@ -54,7 +55,7 @@ void subCPU_flt(float *arr1, float *arr2, int len) {
 }
 
 void subCPU_dbl(double *arr1, double *arr2, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] -= arr2[i];
     }
@@ -64,7 +65,7 @@ void subCPU_dbl(double *arr1, double *arr2, int len) {
 //multiply
 
 void mulCPU_int(int *arr1, int *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] *= arr2[i];
     }
@@ -72,7 +73,7 @@ void mulCPU_int(int *arr1, int *arr2, int len) {
 }
 
 void mulCPU_flt(float *arr1, float *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] *= arr2[i];
     }
@@ -80,7 +81,7 @@ void mulCPU_flt(float *arr1, float *arr2, int len) {
 }
 
 void mulCPU_dbl(double *arr1, double *arr2, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] *= arr2[i];
     }
@@ -90,7 +91,7 @@ void mulCPU_dbl(double *arr1, double *arr2, int len) {
 //divide
 
 void divCPU_int(int *arr1, int *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] /= arr2[i];
     }
@@ -98,7 +99,7 @@ void divCPU_int(int *arr1, int *arr2, int len) {
 }
 
 void divCPU_flt(float *arr1, float *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] /= arr2[i];
     }
@@ -106,7 +107,7 @@ void divCPU_flt(float *arr1, float *arr2, int len) {
 }
 
 void divCPU_dbl(double *arr1, double *arr2, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] /= arr2[i];
     }
@@ -116,7 +117,7 @@ void divCPU_dbl(double *arr1, double *arr2, int len) {
 //power
 
 void powCPU_int(int *arr1, int *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] ^= arr2[i];
     }
@@ -124,7 +125,7 @@ void powCPU_int(int *arr1, int *arr2, int len) {
 }
 
 void powCPU_flt(float *arr1, float *arr2, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1,arr2:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = pow(arr1[i], arr2[i]);
     }
@@ -132,7 +133,7 @@ void powCPU_flt(float *arr1, float *arr2, int len) {
 }
 
 void powCPU_dbl(double *arr1, double *arr2, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1,arr2:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = pow(arr1[i], arr2[i]);
     }
@@ -142,7 +143,7 @@ void powCPU_dbl(double *arr1, double *arr2, int len) {
 //square root
 
 void sqrtCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = sqrt(arr1[i]);
     }
@@ -150,7 +151,7 @@ void sqrtCPU_int(int *arr1, int len) {
 }
 
 void sqrtCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = sqrt(arr1[i]);
     }
@@ -158,7 +159,7 @@ void sqrtCPU_flt(float *arr1, int len) {
 }
 
 void sqrtCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] += sqrt(arr1[i]);
     }
@@ -169,7 +170,7 @@ void sqrtCPU_dbl(double *arr1, int len) {
 
 void logCPU_int(int *arr1, int base, int len) {
     int temp;
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         temp = arr1[i];
         arr1[i] = log10(temp) / log10(base);
@@ -179,7 +180,7 @@ void logCPU_int(int *arr1, int base, int len) {
 
 void logCPU_flt(float *arr1, int base, int len) {
     int temp;
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         temp = arr1[i];
         arr1[i] = log10(temp) / log10(base);
@@ -189,7 +190,7 @@ void logCPU_flt(float *arr1, int base, int len) {
 
 void logCPU_dbl(double *arr1, int base, int len) {
     int temp;
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         temp = arr1[i];
         arr1[i] = log10(temp) / log10(base);
@@ -200,7 +201,7 @@ void logCPU_dbl(double *arr1, int base, int len) {
 //exponential
 
 void expCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = exp(arr1[i]);
     }
@@ -208,7 +209,7 @@ void expCPU_int(int *arr1, int len) {
 }
 
 void expCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = exp(arr1[i]);
     }
@@ -216,7 +217,7 @@ void expCPU_flt(float *arr1, int len) {
 }
 
 void expCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = exp(arr1[i]);
     }
@@ -226,7 +227,7 @@ void expCPU_dbl(double *arr1, int len) {
 //sine
 
 void sinCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -234,7 +235,7 @@ void sinCPU_int(int *arr1, int len) {
 }
 
 void sinCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -242,7 +243,7 @@ void sinCPU_flt(float *arr1, int len) {
 }
 
 void sinCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -252,7 +253,7 @@ void sinCPU_dbl(double *arr1, int len) {
 //cosine
 
 void cosCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -260,7 +261,7 @@ void cosCPU_int(int *arr1, int len) {
 }
 
 void cosCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -268,7 +269,7 @@ void cosCPU_flt(float *arr1, int len) {
 }
 
 void cosCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = cos(arr1[i]);
     }
@@ -278,7 +279,7 @@ void cosCPU_dbl(double *arr1, int len) {
 //tangent
 
 void tanCPU_int(int *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = tan(arr1[i]);
     }
@@ -286,7 +287,7 @@ void tanCPU_int(int *arr1, int len) {
 }
 
 void tanCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = tan(arr1[i]);
     }
@@ -294,7 +295,7 @@ void tanCPU_flt(float *arr1, int len) {
 }
 
 void tanCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = tan(arr1[i]);
     }
@@ -304,7 +305,7 @@ void tanCPU_dbl(double *arr1, int len) {
 //floor
 
 void floorCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = floor(arr1[i]);
     }
@@ -312,7 +313,7 @@ void floorCPU_flt(float *arr1, int len) {
 }
 
 void floorCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = floor(arr1[i]);
     }
@@ -322,7 +323,7 @@ void floorCPU_dbl(double *arr1, int len) {
 //ceiling
 
 void ceilCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = ceil(arr1[i]);
     }
@@ -330,7 +331,7 @@ void ceilCPU_flt(float *arr1, int len) {
 }
 
 void ceilCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = ceil(arr1[i]);
     }
@@ -340,7 +341,7 @@ void ceilCPU_dbl(double *arr1, int len) {
 //round
 
 void roundCPU_flt(float *arr1, int len) {
-    #pragma omp simd simdlen(16) aligned(arr1:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr1[i] = round(arr1[i]);
     }
@@ -348,7 +349,7 @@ void roundCPU_flt(float *arr1, int len) {
 }
 
 void roundCPU_dbl(double *arr1, int len) {
-    #pragma omp simd simdlen(8) aligned(arr1:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr1[i] = round(arr1[i]);
     }
@@ -359,7 +360,7 @@ void roundCPU_dbl(double *arr1, int len) {
 
 double mean_int(int *arr, int len) {
     int total;
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         total += arr[i];
     }
@@ -368,7 +369,7 @@ double mean_int(int *arr, int len) {
 
 double mean_flt(float *arr, int len) {
     int total;
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         total += arr[i];
     }
@@ -377,7 +378,7 @@ double mean_flt(float *arr, int len) {
 
 double mean_dbl(double *arr, int len) {
     int total;
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         total += arr[i];
     }
@@ -430,7 +431,7 @@ int median_dbl(double *arr, int len) {
 
 //standard deviation
 
-EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool useGPU);
+EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool use_gpu);
 
 double stdev_int(int *arr, int len, bool use_gpu) {
     double mean = mean_int(arr, len);
@@ -439,7 +440,7 @@ double stdev_int(int *arr, int len, bool use_gpu) {
 
     power_by(arr, 2, len, DT_INT, use_gpu);
 
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         deviations[i] = arr[i] - mean;
     }
@@ -455,7 +456,7 @@ double stdev_flt(float *arr, int len, bool use_gpu) {
 
     power_by(arr, 2, len, DT_FLOAT, use_gpu);
 
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         deviations[i] = arr[i] - mean;
     }
@@ -471,7 +472,7 @@ double stdev_dbl(double *arr, int len, bool use_gpu) {
 
     power_by(arr, 2, len, DT_DOUBLE, use_gpu);
 
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         deviations[i] = arr[i] - mean;
         deviations_squared[i] = pow(deviations[i], 2);
@@ -619,7 +620,7 @@ double percentile_dbl(double *arr, int len, int percentile) {
 
 //addby
 void addbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] += x;
     }
@@ -627,7 +628,7 @@ void addbyCPU_int(int *arr, int x, int len) {
 }
 
 void addbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] += x;
     }
@@ -635,7 +636,7 @@ void addbyCPU_flt(float *arr, float x, int len) {
 }
 
 void addbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] += x;
     }
@@ -645,7 +646,7 @@ void addbyCPU_dbl(double *arr, double x, int len) {
 //subby
 
 void subbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] -= x;
     }
@@ -653,7 +654,7 @@ void subbyCPU_int(int *arr, int x, int len) {
 }
 
 void subbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] -= x;
     }
@@ -661,7 +662,7 @@ void subbyCPU_flt(float *arr, float x, int len) {
 }
 
 void subbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] -= x;
     }
@@ -671,7 +672,7 @@ void subbyCPU_dbl(double *arr, double x, int len) {
 //mulby
 
 void mulbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] *= x;
     }
@@ -679,7 +680,7 @@ void mulbyCPU_int(int *arr, int x, int len) {
 }
 
 void mulbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] *= x;
     }
@@ -687,7 +688,7 @@ void mulbyCPU_flt(float *arr, float x, int len) {
 }
 
 void mulbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] *= x;
     }
@@ -697,7 +698,7 @@ void mulbyCPU_dbl(double *arr, double x, int len) {
 //divby
 
 void divbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] /= x;
     }
@@ -705,7 +706,7 @@ void divbyCPU_int(int *arr, int x, int len) {
 }
 
 void divbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] /= x;
     }
@@ -713,7 +714,7 @@ void divbyCPU_flt(float *arr, float x, int len) {
 }
 
 void divbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] /= x;
     }
@@ -722,7 +723,7 @@ void divbyCPU_dbl(double *arr, double x, int len) {
 
 //powby
 void powbyCPU_int(int *arr, int x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = pow(arr[i], x);
     }
@@ -730,7 +731,7 @@ void powbyCPU_int(int *arr, int x, int len) {
 }
 
 void powbyCPU_flt(float *arr, float x, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = pow(arr[i], x);
     }
@@ -738,7 +739,7 @@ void powbyCPU_flt(float *arr, float x, int len) {
 }
 
 void powbyCPU_dbl(double *arr, double x, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = pow(arr[i], x);
     }
@@ -747,7 +748,7 @@ void powbyCPU_dbl(double *arr, double x, int len) {
 
 //sineh
 void sinehCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = sinh(arr[i]);
     }
@@ -755,7 +756,7 @@ void sinehCPU_int(int *arr, int len) {
 }
 
 void sinehCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = sinh(arr[i]);
     }
@@ -763,7 +764,7 @@ void sinehCPU_flt(float *arr, int len) {
 }
 
 void sinehCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = sinh(arr[i]);
     }
@@ -772,7 +773,7 @@ void sinehCPU_dbl(double *arr, int len) {
 
 //cosh
 void coshCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = cosh(arr[i]);
     }
@@ -780,7 +781,7 @@ void coshCPU_int(int *arr, int len) {
 }
 
 void coshCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = cosh(arr[i]);
     }
@@ -788,7 +789,7 @@ void coshCPU_flt(float *arr, int len) {
 }
 
 void coshCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = cosh(arr[i]);
     }
@@ -797,7 +798,7 @@ void coshCPU_dbl(double *arr, int len) {
 
 //tanh
 void tanhCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = tanh(arr[i]);
     }
@@ -805,7 +806,7 @@ void tanhCPU_int(int *arr, int len) {
 }
 
 void tanhCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = tanh(arr[i]);
     }
@@ -813,7 +814,7 @@ void tanhCPU_flt(float *arr, int len) {
 }
 
 void tanhCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = tanh(arr[i]);
     }
@@ -822,7 +823,7 @@ void tanhCPU_dbl(double *arr, int len) {
 
 //asin
 void asinCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = asin(arr[i]);
     }
@@ -830,7 +831,7 @@ void asinCPU_int(int *arr, int len) {
 }
 
 void asinCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = asin(arr[i]);
     }
@@ -838,7 +839,7 @@ void asinCPU_flt(float *arr, int len) {
 }
 
 void asinCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = asin(arr[i]);
     }
@@ -847,7 +848,7 @@ void asinCPU_dbl(double *arr, int len) {
 //acos
 
 void acosCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = acos(arr[i]);
     }
@@ -855,7 +856,7 @@ void acosCPU_int(int *arr, int len) {
 }
 
 void acosCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = acos(arr[i]);
     }
@@ -863,7 +864,7 @@ void acosCPU_flt(float *arr, int len) {
 }
 
 void acosCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = acos(arr[i]);
     }
@@ -873,7 +874,7 @@ void acosCPU_dbl(double *arr, int len) {
 //atan
 
 void atanCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = atan(arr[i]);
     }
@@ -881,7 +882,7 @@ void atanCPU_int(int *arr, int len) {
 }
 
 void atanCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = atan(arr[i]);
     }
@@ -889,7 +890,7 @@ void atanCPU_flt(float *arr, int len) {
 }
 
 void atanCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = atan(arr[i]);
     }
@@ -900,7 +901,7 @@ void atanCPU_dbl(double *arr, int len) {
 
 void rnd_arrCPU_int(int *arr, int len) {
     srand(0x1A2B3C4D);
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = rand();
     }
@@ -909,7 +910,7 @@ void rnd_arrCPU_int(int *arr, int len) {
 
 void rnd_arrCPU_flt(float *arr, int len) {
     srand(0x1A2B3C4D);
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = rand() / 12.34;
     }
@@ -918,7 +919,7 @@ void rnd_arrCPU_flt(float *arr, int len) {
 
 void rnd_arrCPU_dbl(double *arr, int len) {
     srand(0x1A2B3C4D);
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = rand() / 12.34;
     }
@@ -928,7 +929,7 @@ void rnd_arrCPU_dbl(double *arr, int len) {
 //sigmoid
 void sgmdCPU_int(int *arr, int len) {
     int x;
-    #pragma omp simd simdlen(8) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         x = pow(2.71828, (arr[i] * -1));
         x++;
@@ -938,7 +939,7 @@ void sgmdCPU_int(int *arr, int len) {
 
 void sgmdCPU_flt(float *arr, int len) {
     float x;
-    #pragma omp simd simdlen(8) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         x = pow(2.71828, (arr[i] * -1));
         x++;
@@ -946,9 +947,9 @@ void sgmdCPU_flt(float *arr, int len) {
     }
 }
 
-void sgmdCPU_int(double *arr, int len) {
+void sgmdCPU_dbl(double *arr, int len) {
     double x;
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         x = pow(2.71828, (arr[i] * -1));
         x++;
@@ -958,7 +959,7 @@ void sgmdCPU_int(double *arr, int len) {
 
 //absolute value
 void absCPU_int(int *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = abs(arr[i]);
     }
@@ -966,7 +967,7 @@ void absCPU_int(int *arr, int len) {
 }
 
 void absCPU_flt(float *arr, int len) {
-    #pragma omp simd simdlen(16) aligned(arr:32)
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         arr[i] = abs(arr[i]);
     }
@@ -974,7 +975,7 @@ void absCPU_flt(float *arr, int len) {
 }
 
 void absCPU_dbl(double *arr, int len) {
-    #pragma omp simd simdlen(8) aligned(arr:64)
+    SIMD_LOOP_64
     for (int i = 0; i < len; i++) {
         arr[i] = abs(arr[i]);
     }
@@ -1139,7 +1140,7 @@ EXPORT void square_root(void *arr, int len, datatype_t type, bool useGPU) {
     }
 }
 
-EXPORT void expontential(void *arr, int len, datatype_t type, bool useGPU) {
+EXPORT void exponential(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
         type2Args args = {arr, len, 0, type};
         
@@ -1745,7 +1746,7 @@ EXPORT void tangenth(void *arr1, int len, datatype_t type, bool use_gpu) {
     }
 }
 
-EXPORT void sigmoid(void *arr, int len, datatype_t type) {
+EXPORT void sigmoid(void *arr, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
         type2Args args = {arr, len, 0, type};
         
@@ -1771,7 +1772,7 @@ EXPORT void sigmoid(void *arr, int len, datatype_t type) {
     }
 }
 
-EXPORT void absolute_val(void *arr, int len, datatype_t type) {
+EXPORT void absolute_val(void *arr, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
         type2Args args = {arr, len, 0, type};
         

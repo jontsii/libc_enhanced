@@ -142,4 +142,17 @@ EXPORT void remove(char *str, char *s) {
     return;
 }
 
-//add StringSort
+EXPORT bool ends_with(const char *str, char *s) {
+    int len = strlen(str);
+    char *base = (len - strlen(s)) * sizeof(char);
+    char *sub_str = malloc(strlen(s) * sizeof(char));
+
+    memcpy(sub_str, base, strlen(s) * sizeof(char));
+
+    if (strcmp(sub_str, s) == 0) {
+        free(sub_str);
+        return true;
+    }
+    free(sub_str);
+    return false;
+}
