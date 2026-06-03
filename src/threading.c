@@ -13,7 +13,7 @@ DWORD WINAPI thread_caller(LPVOID param) {
     return 0;
 }
 
-void ThreadCreate(fptr fn, void *args, thread *t) {
+void thread_create(fptr fn, void *args, thread *t) {
     t->fn = fn; //create thread struct
     t->args = args;
     
@@ -25,10 +25,10 @@ void ThreadCreate(fptr fn, void *args, thread *t) {
     return;
 }
 
-void ThreadJoin(thread t) {
+void thread_join(thread t) {
     WaitForSingleObject((HANDLE)t.t, INFINITE);
 }
-void ThreadClose(thread t) {
+void thread_close(thread t) {
     CloseHandle(t.t);
     return;
 }
@@ -40,7 +40,7 @@ void thread_caller(void *param) {
     free(args);
     return 0;
 }
-void ThreadCreate(fptr fn, void *args, thread *t) {
+void thread_create(fptr fn, void *args, thread *t) {
     thread_arg *a = malloc(sizeof(thread_arg)); //build argument struct
     a->args = t->args;
     a->fn = t->.fn;
@@ -51,10 +51,10 @@ void ThreadCreate(fptr fn, void *args, thread *t) {
     return;
 }
 
-void ThreadJoin(thread t) {
+void thread_join(thread t) {
     pthread_join(t.t, NULL);
 }
-void ThreadClose() {
+void thread_close() {
     return;
 }
 #endif

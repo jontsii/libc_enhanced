@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdio.h>
 #include "include/error_lib.h"
+#include <windows.h>
 
 EXPORT void dot(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * sizes[arr1[0].type] * len);
@@ -217,9 +218,10 @@ EXPORT void gaussian_rbf(const ndvector_t *arr1, const ndvector_t center, float 
     ndvector_t *copy = create_vector_array(len, arr1[0].dimensions, arr1[0].type);
     copy_vector_array(copy, arr1);
     
+
     SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
-        memcpy(center_v[i].data, center.data, sizes[arr1[0].type] * arr1[0].dimensions); //WHY ALWAYS THAT FRICKING MEMCP
+        memcpy(center_v[i].data, center.data, sizes[arr1[0].type] * arr1[0].dimensions); //WHY ALWAYS THAT FRICKING MEMCPY
     }
 
     subtract(copy[0].data, center_v[0].data, len * arr1[0].dimensions, arr1[0].type, use_gpu);

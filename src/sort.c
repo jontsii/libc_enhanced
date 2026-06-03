@@ -260,11 +260,11 @@ void parallel_sort_int(int *arr, int len) {
     qcksrt_int_args t1_arg = {arr, 0, (int)len / 2};
     qcksrt_int_args t2_arg = {arr, (int)len / 2, len - 1}; 
 
-    ThreadCreate(qcksrt_int_wrapper, &t1_arg, &t1);
-    ThreadCreate(qcksrt_int_wrapper, &t2_arg, &t2);
+    thread_create(qcksrt_int_wrapper, &t1_arg, &t1);
+    thread_create(qcksrt_int_wrapper, &t2_arg, &t2);
 
-    ThreadJoin(t1);
-    ThreadJoin(t2);
+    thread_join(t1);
+    thread_join(t2);
 
     merge_int(arr, 0, len);
     return;
@@ -310,7 +310,7 @@ void parallel_sort_flt(float *arr, int len) {
     qcksrt_flt_args t2_arg = {arr, (int)len / 2, len - 1}; 
 
     thread_create(qcksrt_int_wrapper, &t1_arg, &t1);
-    yhread_create(qcksrt_int_wrapper, &t2_arg, &t2);
+    thread_create(qcksrt_int_wrapper, &t2_arg, &t2);
 
     thread_join(t1);
     thread_join(t2);
@@ -359,11 +359,12 @@ void parallel_sort_dbl(double *arr, int len) {
     qcksrt_dbl_args t1_arg = {arr, 0, (int)len / 2};
     qcksrt_dbl_args t2_arg = {arr, (int)len / 2, len - 1}; 
 
-    ThreadCreate(qcksrt_int_wrapper, &t1_arg, &t1);
-    ThreadCreate(qcksrt_int_wrapper, &t2_arg, &t2);
+    thread_create(qcksrt_int_wrapper, &t1_arg, &t1);
+    thread_create(qcksrt_int_wrapper, &t2_arg, &t2);
 
-    ThreadJoin(t1);
-    ThreadJoin(t2);
+    
+    thread_join(t1);
+    thread_join(t2);
 
     merge_dbl(arr, 0, len);
     return;

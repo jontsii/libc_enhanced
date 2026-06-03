@@ -73,7 +73,7 @@ EXPORT void concat(const ndvector_t *arr1, const ndvector_t *arr2, ndvector_t *d
 EXPORT void gaussian_rbf(const ndvector_t *arr1, const ndvector_t center, float *result, float sigma, int len, bool use_gpu);
 
 EXPORT void generate_random_vector(ndvector_t *arr, int dimensions, int len, bool use_gpu);
-//EXPORT void vctr_relu(const ndvector_t *arr, bool *dest, int len);
+//EXPORT void vctr_relu(const ndvector_t *arr, bool *dest, int len); missing implementation so I commented it so it compiles
 
 EXPORT void vctr_add(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu);
 EXPORT void vctr_subtract(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu);

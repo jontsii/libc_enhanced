@@ -32,6 +32,9 @@ typedef struct {void *data;
                 int dimensions;
                 datatype_t type;} ndvector_t; // n dimensional vector
 
+typedef struct {float x, y;} vector2_t;
+typedef struct {float x, y, z;} vector3_t;
+
 EXPORT ndvector_t create_vector(int dimensions, datatype_t type);
 EXPORT ndvector_t *create_vector_array(int amount, int dimensions, datatype_t type);
 EXPORT void copy_vector_array(ndvector_t *dest, const ndvector_t *src);
