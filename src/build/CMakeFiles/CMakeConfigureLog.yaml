@@ -87,7 +87,7 @@ events:
       The output was:
       0
       MSBuild version 17.14.40+3e7442088 for .NET Framework
-      Build started 5/24/2026 2:48:02 PM.
+      Build started 5/25/2026 6:45:31 PM.
       
       Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
       PrepareForBuild:
@@ -116,7 +116,7 @@ events:
           0 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:00.69
+      Time Elapsed 00:00:00.45
       
       
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
@@ -809,7 +809,7 @@ events:
       The output was:
       0
       MSBuild version 17.14.40+3e7442088 for .NET Framework
-      Build started 5/24/2026 2:48:03 PM.
+      Build started 5/25/2026 6:45:31 PM.
       
       Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
       PrepareForBuild:
@@ -838,7 +838,7 @@ events:
           0 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:00.48
+      Time Elapsed 00:00:00.46
       
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
@@ -1097,7 +1097,7 @@ events:
       The output was:
       0
       MSBuild version 17.14.40+3e7442088 for .NET Framework
-      Build started 5/24/2026 2:48:04 PM.
+      Build started 5/25/2026 6:45:32 PM.
       
       Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" on node 1 (default targets).
       PrepareForBuild:
@@ -1113,7 +1113,7 @@ events:
       CudaBuildCore:
         Compiling CUDA source file CMakeCUDACompilerId.cu...
         Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug".
-        cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpfe67cc1da8c04afa89475a86ad40425f.cmd"
+        cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp10d3466186fd4afbabbea4e8e020357a.cmd"
         "D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu"
         
         D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA>"D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" 
@@ -1136,23 +1136,23 @@ events:
         #$ CUDAFE_FLAGS=--sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"
         #$ PTXAS_FLAGS=
         CMakeCUDACompilerId.cu
-        #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
-        #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
+        #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
+        #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
         CMakeCUDACompilerId.cu
-        #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res
-        #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
-        #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
-        #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" 
+        #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res
+        #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
+        #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
+        #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" 
         CMakeCUDACompilerId.cu
-        #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res
-        #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx""
-        #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" 
-        #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" 
-        #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin
-        #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]
-        #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" 
-        tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp
-        #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res
+        #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res
+        #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx""
+        #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" 
+        #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" 
+        #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin
+        #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]
+        #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" 
+        tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp
+        #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res
       Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" (CudaBuildCore target(s)).
       Link:
         C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCUDA.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCUDA.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCUDA.lib" /MACHINE:X64 "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj"
@@ -1183,7 +1183,7 @@ events:
           2 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:01.94
+      Time Elapsed 00:00:01.67
       
       
       Compilation of the CUDA compiler identification source "CMakeCUDACompilerId.cu" produced "CompilerIdCUDA.exe"
@@ -1381,7 +1381,7 @@ events:
         found 'INCLUDES=' string: ["-ID:\\CUDAKIT\\bin/../include"  ]
         no 'SYSTEM_INCLUDES=' string found in nvcc output:
           MSBuild version 17.14.40+3e7442088 for .NET Framework
-          Build started 5/24/2026 2:48:04 PM.
+          Build started 5/25/2026 6:45:32 PM.
           
           Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" on node 1 (default targets).
           PrepareForBuild:
@@ -1397,7 +1397,7 @@ events:
           CudaBuildCore:
             Compiling CUDA source file CMakeCUDACompilerId.cu...
             Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug".
-            cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpfe67cc1da8c04afa89475a86ad40425f.cmd"
+            cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp10d3466186fd4afbabbea4e8e020357a.cmd"
             "D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu"
             
             D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA>"D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" 
@@ -1420,23 +1420,23 @@ events:
             #$ CUDAFE_FLAGS=--sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"
             #$ PTXAS_FLAGS=
             CMakeCUDACompilerId.cu
-            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
-            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
+            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
+            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
             CMakeCUDACompilerId.cu
-            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res
-            #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
-            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
-            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" 
+            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res
+            #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
+            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
+            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" 
             CMakeCUDACompilerId.cu
-            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res
-            #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx""
-            #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" 
-            #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" 
-            #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin
-            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]
-            #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" 
-            tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp
-            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res
+            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res
+            #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx""
+            #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" 
+            #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" 
+            #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin
+            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]
+            #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" 
+            tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp
+            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res
           Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" (CudaBuildCore target(s)).
           Link:
             C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCUDA.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCUDA.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCUDA.lib" /MACHINE:X64 "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj"
@@ -1467,10 +1467,10 @@ events:
               2 Warning(s)
               0 Error(s)
           
-          Time Elapsed 00:00:01.94
+          Time Elapsed 00:00:01.67
           
         considering line: [MSBuild version 17.14.40+3e7442088 for .NET Framework]
-        considering line: [Build started 5/24/2026 2:48:04 PM.]
+        considering line: [Build started 5/25/2026 6:45:32 PM.]
         considering line: [Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" on node 1 (default targets).]
         considering line: [PrepareForBuild:]
         considering line: [  Creating directory "Debug\\".]
@@ -1485,29 +1485,29 @@ events:
         considering line: [CudaBuildCore:]
         considering line: [  Compiling CUDA source file CMakeCUDACompilerId.cu...]
         considering line: [  Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug".]
-        considering line: [  cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpfe67cc1da8c04afa89475a86ad40425f.cmd"]
+        considering line: [  cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp10d3466186fd4afbabbea4e8e020357a.cmd"]
         considering line: [  "D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu"]
         considering line: [  ]
         considering line: [  D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA>"D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
         considering line: [CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj]]
         considering line: [                                    CMakeCUDACompilerId.cu]
-        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
-        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
+        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
         considering line: [  CMakeCUDACompilerId.cu]
-        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res]
-        considering line: [  #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
-        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
-        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" ]
+        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res]
+        considering line: [  #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
+        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" ]
         considering line: [  CMakeCUDACompilerId.cu]
-        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res]
-        considering line: [  #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx""]
-        considering line: [  #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" ]
-        considering line: [  #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" ]
-        considering line: [  #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin]
-        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]]
-        considering line: [  #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" ]
-        considering line: [  tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp]
-        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res]
+        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res]
+        considering line: [  #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx""]
+        considering line: [  #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" ]
+        considering line: [  #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" ]
+        considering line: [  #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin]
+        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]]
+        considering line: [  #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" ]
+        considering line: [  tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp]
+        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res]
         considering line: [Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" (CudaBuildCore target(s)).]
         considering line: [Link:]
         considering line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCUDA.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCUDA.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCUDA.lib" /MACHINE:X64 "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj"]
@@ -1535,7 +1535,7 @@ events:
         considering line: [ use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj]]
         considering line: [    2 Warning(s)]
         considering line: [    0 Error(s)]
-        considering line: [Time Elapsed 00:00:01.94]
+        considering line: [Time Elapsed 00:00:01.67]
         considering line: []
       
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
@@ -1579,7 +1579,7 @@ events:
         found 'INCLUDES=' string: ["-ID:\\CUDAKIT\\bin/../include"  ]
         no 'SYSTEM_INCLUDES=' string found in nvcc output:
           MSBuild version 17.14.40+3e7442088 for .NET Framework
-          Build started 5/24/2026 2:48:04 PM.
+          Build started 5/25/2026 6:45:32 PM.
           
           Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" on node 1 (default targets).
           PrepareForBuild:
@@ -1595,7 +1595,7 @@ events:
           CudaBuildCore:
             Compiling CUDA source file CMakeCUDACompilerId.cu...
             Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug".
-            cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpfe67cc1da8c04afa89475a86ad40425f.cmd"
+            cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp10d3466186fd4afbabbea4e8e020357a.cmd"
             "D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu"
             
             D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA>"D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" 
@@ -1618,23 +1618,23 @@ events:
             #$ CUDAFE_FLAGS=--sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"
             #$ PTXAS_FLAGS=
             CMakeCUDACompilerId.cu
-            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
-            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
+            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
+            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
             CMakeCUDACompilerId.cu
-            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res
-            #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
-            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
-            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" 
+            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res
+            #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" 
+            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
+            #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" 
             CMakeCUDACompilerId.cu
-            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res
-            #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx""
-            #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" 
-            #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" 
-            #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin
-            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]
-            #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" 
-            tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp
-            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res
+            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res
+            #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx""
+            #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" 
+            #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" 
+            #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin
+            #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]
+            #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" 
+            tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp
+            #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res
           Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" (CudaBuildCore target(s)).
           Link:
             C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCUDA.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCUDA.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCUDA.lib" /MACHINE:X64 "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj"
@@ -1665,10 +1665,10 @@ events:
               2 Warning(s)
               0 Error(s)
           
-          Time Elapsed 00:00:01.94
+          Time Elapsed 00:00:01.67
           
         considering line: [MSBuild version 17.14.40+3e7442088 for .NET Framework]
-        considering line: [Build started 5/24/2026 2:48:04 PM.]
+        considering line: [Build started 5/25/2026 6:45:32 PM.]
         considering line: [Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" on node 1 (default targets).]
         considering line: [PrepareForBuild:]
         considering line: [  Creating directory "Debug\\".]
@@ -1683,29 +1683,29 @@ events:
         considering line: [CudaBuildCore:]
         considering line: [  Compiling CUDA source file CMakeCUDACompilerId.cu...]
         considering line: [  Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug".]
-        considering line: [  cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpfe67cc1da8c04afa89475a86ad40425f.cmd"]
+        considering line: [  cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp10d3466186fd4afbabbea4e8e020357a.cmd"]
         considering line: [  "D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu"]
         considering line: [  ]
         considering line: [  D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA>"D:\\CUDAKIT\\bin\\nvcc.exe" -gencode=arch=compute_52,code=\\"sm_52,compute_52\\" --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu   -ID:\\CUDAKIT\\include -ID:\\CUDAKIT\\include  -G   --keep-dir CompilerIdCUDA\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static -v -allow-unsupported-compiler -g  -D_MBCS -Xcompiler "/EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdDebug\\vc143.pdb" -o D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]
         considering line: [CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj]]
         considering line: [                                    CMakeCUDACompilerId.cu]
-        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
-        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res: [-D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
+        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
         considering line: [  CMakeCUDACompilerId.cu]
-        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-8.res]
-        considering line: [  #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
-        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
-        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" ]
+        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-8.res]
+        considering line: [  #$ cudafe++ --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10" --m64 --parse_templates --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-6_CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -E -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc -D__CUDACC__ -D__NVCC__ -D__CUDACC_DEBUG__  /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"    -D "_MBCS" -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=9 -D__CUDACC_VER_BUILD__=41 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=9 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -FI "cuda_runtime.h" -Zi "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" ]]
+        considering line: [  #$ cl.exe -D__NV_NO_HOST_COMPILER_CHECK=1 @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res" > "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" ]
         considering line: [  CMakeCUDACompilerId.cu]
-        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-10.res]
-        considering line: [  #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx""]
-        considering line: [  #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" ]
-        considering line: [  #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin.c" ]
-        considering line: [  #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_00005d2c_00000000-4_CMakeCUDACompilerId.fatbin]
-        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]]
-        considering line: [  #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" ]
-        considering line: [  tmpxft_00005d2c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp]
-        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_00005d2c_00000000-12.res]
+        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-10.res]
+        considering line: [  #$ ""%CICC_PATH%\\cicc" --ms_c++14 --microsoft_version=1944 --msvc_target_version=1944 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/../../../../../../.." --display_error_number --orig_src_file_name "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --orig_src_path_name "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CMakeCUDACompilerId.cu" --allow_managed --debug_mode --sdk_dir "C:\\Program Files (x86)\\Windows Kits\\10"  -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" -g -O0 -tused --module_id_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-5_CMakeCUDACompilerId.module_id" --gen_c_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.c" --stub_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.gpu"  "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-9_CMakeCUDACompilerId.cpp1.ii" -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx""]
+        considering line: [  #$ ptxas -arch=sm_52 -m64 -g --dont-merge-basicblocks --return-at-end "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx"  -o "C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" ]
+        considering line: [  #$ fatbinary -64 --ident="D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CMakeCUDACompilerId.cu" --cmdline="-g --dont-merge-basicblocks --return-at-end " --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -g "--image3=kind=elf,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-11_CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.ptx" --embedded-fatbin="C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin.c" ]
+        considering line: [  #$ erase C:/Users/joona/AppData/Local/Temp/tmpxft_0000164c_00000000-4_CMakeCUDACompilerId.fatbin]
+        considering line: [  #$ resource file C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res: [-D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -nologo -c -TP  -DCUDA_DOUBLE_MATH_FUNCTIONS -EHsc /EHsc /W0 /nologo /Od /FS /Zi /RTC1 /MDd /FdDebug\\vc143.pdb -I"D:/CUDAKIT/include" -I"D:/CUDAKIT/include" "-ID:\\CUDAKIT\\bin/../include"   -Zi "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp" ]]
+        considering line: [  #$ cl.exe @"C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res" -Fo"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/4.1.0-rc3/CompilerIdCUDA/CompilerIdCUDA/x64/Debug/CMakeCUDACompilerId.cu.obj" ]
+        considering line: [  tmpxft_0000164c_00000000-7_CMakeCUDACompilerId.cudafe1.cpp]
+        considering line: [  #$ erase C:\\Users\\joona\\AppData\\Local\\Temp/tmpxft_0000164c_00000000-12.res]
         considering line: [Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj" (CudaBuildCore target(s)).]
         considering line: [Link:]
         considering line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCUDA.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCUDA.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCUDA.lib" /MACHINE:X64 "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA\\x64\\Debug\\CMakeCUDACompilerId.cu.obj"]
@@ -1733,7 +1733,7 @@ events:
         considering line: [ use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\4.1.0-rc3\\CompilerIdCUDA\\CompilerIdCUDA.vcxproj]]
         considering line: [    2 Warning(s)]
         considering line: [    0 Error(s)]
-        considering line: [Time Elapsed 00:00:01.94]
+        considering line: [Time Elapsed 00:00:01.67]
         considering line: []
       
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
@@ -1994,8 +1994,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-6xub3m"
-      binary: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-6xub3m"
+      source: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-2fj5p7"
+      binary: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-2fj5p7"
     cmakeVariables:
       CMAKE_CUDA_ARCHITECTURES: "52"
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS"
@@ -2005,40 +2005,40 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-6xub3m'
+        Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-2fj5p7'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d973e.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d9669.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 5/24/2026 2:48:06 PM.
+        Build started 5/25/2026 6:45:34 PM.
         
-        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6xub3m\\cmTC_d973e.vcxproj" on node 1 (default targets).
+        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2fj5p7\\cmTC_d9669.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_d973e.dir\\Debug\\".
+          Creating directory "cmTC_d9669.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6xub3m\\Debug\\".
-          Creating directory "cmTC_d973e.dir\\Debug\\cmTC_d973e.tlog\\".
+          Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2fj5p7\\Debug\\".
+          Creating directory "cmTC_d9669.dir\\Debug\\cmTC_d9669.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_d973e.dir\\Debug\\cmTC_d973e.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_d973e.dir\\Debug\\cmTC_d973e.tlog\\unsuccessfulbuild".
+          Creating "cmTC_d9669.dir\\Debug\\cmTC_d9669.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_d9669.dir\\Debug\\cmTC_d9669.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_d973e.dir\\Debug\\\\" /Fd"cmTC_d973e.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_d9669.dir\\Debug\\\\" /Fd"cmTC_d9669.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35222 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_d973e.dir\\Debug\\\\" /Fd"cmTC_d973e.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_d9669.dir\\Debug\\\\" /Fd"cmTC_d9669.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TC /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           CMakeCCompilerABI.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6xub3m\\Debug\\cmTC_d973e.exe" /INCREMENTAL /ILK:"cmTC_d973e.dir\\Debug\\cmTC_d973e.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-6xub3m/Debug/cmTC_d973e.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-6xub3m/Debug/cmTC_d973e.lib" /MACHINE:X64  /machine:x64 cmTC_d973e.dir\\Debug\\CMakeCCompilerABI.obj
-          cmTC_d973e.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6xub3m\\Debug\\cmTC_d973e.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2fj5p7\\Debug\\cmTC_d9669.exe" /INCREMENTAL /ILK:"cmTC_d9669.dir\\Debug\\cmTC_d9669.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-2fj5p7/Debug/cmTC_d9669.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-2fj5p7/Debug/cmTC_d9669.lib" /MACHINE:X64  /machine:x64 cmTC_d9669.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_d9669.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2fj5p7\\Debug\\cmTC_d9669.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_d973e.dir\\Debug\\cmTC_d973e.tlog\\unsuccessfulbuild".
-          Touching "cmTC_d973e.dir\\Debug\\cmTC_d973e.tlog\\cmTC_d973e.lastbuildstate".
-        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-6xub3m\\cmTC_d973e.vcxproj" (default targets).
+          Deleting file "cmTC_d9669.dir\\Debug\\cmTC_d9669.tlog\\unsuccessfulbuild".
+          Touching "cmTC_d9669.dir\\Debug\\cmTC_d9669.tlog\\cmTC_d9669.lastbuildstate".
+        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2fj5p7\\cmTC_d9669.vcxproj" (default targets).
         
         Build succeeded.
             0 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:00.42
+        Time Elapsed 00:00:00.43
         
       exitCode: 0
   -
@@ -2078,8 +2078,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-k6d4ux"
-      binary: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-k6d4ux"
+      source: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-w7aycc"
+      binary: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-w7aycc"
     cmakeVariables:
       CMAKE_CUDA_ARCHITECTURES: "52"
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /EHsc"
@@ -2090,40 +2090,40 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-k6d4ux'
+        Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-w7aycc'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_a2397.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_8dd54.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 5/24/2026 2:48:06 PM.
+        Build started 5/25/2026 6:45:34 PM.
         
-        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-k6d4ux\\cmTC_a2397.vcxproj" on node 1 (default targets).
+        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w7aycc\\cmTC_8dd54.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_a2397.dir\\Debug\\".
+          Creating directory "cmTC_8dd54.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-k6d4ux\\Debug\\".
-          Creating directory "cmTC_a2397.dir\\Debug\\cmTC_a2397.tlog\\".
+          Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w7aycc\\Debug\\".
+          Creating directory "cmTC_8dd54.dir\\Debug\\cmTC_8dd54.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_a2397.dir\\Debug\\cmTC_a2397.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_a2397.dir\\Debug\\cmTC_a2397.tlog\\unsuccessfulbuild".
+          Creating "cmTC_8dd54.dir\\Debug\\cmTC_8dd54.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_8dd54.dir\\Debug\\cmTC_8dd54.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /Fo"cmTC_a2397.dir\\Debug\\\\" /Fd"cmTC_a2397.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TP /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /Fo"cmTC_8dd54.dir\\Debug\\\\" /Fd"cmTC_8dd54.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TP /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35222 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /Fo"cmTC_a2397.dir\\Debug\\\\" /Fd"cmTC_a2397.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TP /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          cl /c /Zi /W1 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /Fo"cmTC_8dd54.dir\\Debug\\\\" /Fd"cmTC_8dd54.dir\\Debug\\vc143.pdb" /external:W1 /Gd /TP /errorReport:queue "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           CMakeCXXCompilerABI.cpp
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-k6d4ux\\Debug\\cmTC_a2397.exe" /INCREMENTAL /ILK:"cmTC_a2397.dir\\Debug\\cmTC_a2397.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-k6d4ux/Debug/cmTC_a2397.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-k6d4ux/Debug/cmTC_a2397.lib" /MACHINE:X64  /machine:x64 cmTC_a2397.dir\\Debug\\CMakeCXXCompilerABI.obj
-          cmTC_a2397.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-k6d4ux\\Debug\\cmTC_a2397.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w7aycc\\Debug\\cmTC_8dd54.exe" /INCREMENTAL /ILK:"cmTC_8dd54.dir\\Debug\\cmTC_8dd54.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-w7aycc/Debug/cmTC_8dd54.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-w7aycc/Debug/cmTC_8dd54.lib" /MACHINE:X64  /machine:x64 cmTC_8dd54.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_8dd54.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w7aycc\\Debug\\cmTC_8dd54.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_a2397.dir\\Debug\\cmTC_a2397.tlog\\unsuccessfulbuild".
-          Touching "cmTC_a2397.dir\\Debug\\cmTC_a2397.tlog\\cmTC_a2397.lastbuildstate".
-        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-k6d4ux\\cmTC_a2397.vcxproj" (default targets).
+          Deleting file "cmTC_8dd54.dir\\Debug\\cmTC_8dd54.tlog\\unsuccessfulbuild".
+          Touching "cmTC_8dd54.dir\\Debug\\cmTC_8dd54.tlog\\cmTC_8dd54.lastbuildstate".
+        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-w7aycc\\cmTC_8dd54.vcxproj" (default targets).
         
         Build succeeded.
             0 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:00.47
+        Time Elapsed 00:00:00.43
         
       exitCode: 0
   -
@@ -2163,8 +2163,8 @@ events:
     checks:
       - "Detecting CUDA compiler ABI info"
     directories:
-      source: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc"
-      binary: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc"
+      source: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2"
+      binary: "D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2"
     cmakeVariables:
       CMAKE_CUDA_ARCHITECTURES: "52"
       CMAKE_CUDA_FLAGS: "-D_WINDOWS -Xcompiler=\" /EHsc\""
@@ -2175,72 +2175,72 @@ events:
       variable: "CMAKE_CUDA_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc'
+        Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f000b.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_fd2b6.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 5/24/2026 2:48:07 PM.
+        Build started 5/25/2026 6:45:35 PM.
         
-        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" on node 1 (default targets).
+        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_f000b.dir\\Debug\\".
+          Creating directory "cmTC_fd2b6.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\Debug\\".
-          Creating directory "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\".
+          Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\Debug\\".
+          Creating directory "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\unsuccessfulbuild".
+          Creating "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\unsuccessfulbuild".
         AddCudaCompileDeps:
           C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe /E /nologo /showIncludes /TP /D__CUDACC__ /D__CUDACC_VER_MAJOR__=12 /D__CUDACC_VER_MINOR__=9 /D_WINDOWS /DCMAKE_INTDIR="Debug" /D_MBCS /DCMAKE_INTDIR="Debug" /ID:\\CUDAKIT\\bin /ID:\\CUDAKIT\\include /I. /FIcuda_runtime.h /c "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" 
-        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (1) is building "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (1:2) on node 1 (CudaBuildCore target(s)).
+        Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (1) is building "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (1:2) on node 1 (CudaBuildCore target(s)).
         CudaBuildCore:
           Compiling CUDA source file ..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu...
-          cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpab2a5bcd3b6149a68016145fddddfdc5.cmd"
-          "D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_f000b\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52,code=[compute_52,sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_f000b.dir\\Debug\\vc143.pdb" -o cmTC_f000b.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu"
+          cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp9d9b714231ec4b07a12c8675f57b51fc.cmd"
+          "D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_fd2b6\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52,code=[compute_52,sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_fd2b6.dir\\Debug\\vc143.pdb" -o cmTC_fd2b6.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu"
           
-          D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc>"D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_f000b\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52,code=[compute_52,sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_f000b.dir\\Debug\\vc143.pdb" -o cmTC_f000b.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" 
-        cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
+          D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2>"D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_fd2b6\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52,code=[compute_52,sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_fd2b6.dir\\Debug\\vc143.pdb" -o cmTC_fd2b6.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" 
+        cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
           CMakeCUDACompilerABI.cu
-        cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
+        cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
           CMakeCUDACompilerABI.cu
-        CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
+        CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
           CMakeCUDACompilerABI.cu
-        cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          tmpxft_00006140_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp
-        D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (CudaBuildCore target(s)).
+        cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          tmpxft_00001184_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp
+        D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (CudaBuildCore target(s)).
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\Debug\\cmTC_f000b.exe" /INCREMENTAL /ILK:"cmTC_f000b.dir\\Debug\\cmTC_f000b.ilk" /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudadevrt.lib cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.lib" /MACHINE:X64  /machine:x64 -v cmTC_f000b.dir\\Debug\\CMakeCUDACompilerABI.obj
-        LINK : warning LNK4044: unrecognized option '/v'; ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-             Creating library D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.lib and object D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.exp
-        LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          cmTC_f000b.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\Debug\\cmTC_f000b.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\Debug\\cmTC_fd2b6.exe" /INCREMENTAL /ILK:"cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.ilk" /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudadevrt.lib cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.lib" /MACHINE:X64  /machine:x64 -v cmTC_fd2b6.dir\\Debug\\CMakeCUDACompilerABI.obj
+        LINK : warning LNK4044: unrecognized option '/v'; ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+             Creating library D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.lib and object D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.exp
+        LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          cmTC_fd2b6.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\Debug\\cmTC_fd2b6.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\unsuccessfulbuild".
-          Touching "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\cmTC_f000b.lastbuildstate".
-        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (default targets).
+          Deleting file "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\unsuccessfulbuild".
+          Touching "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\cmTC_fd2b6.lastbuildstate".
+        Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (default targets).
         
         Build succeeded.
         
-        "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (default target) (1) ->
-        "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (CudaBuildCore target) (1:2) ->
+        "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (default target) (1) ->
+        "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (CudaBuildCore target) (1:2) ->
         (CudaBuildCore target) -> 
-          cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
+          cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
         
         
-        "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (default target) (1) ->
+        "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (default target) (1) ->
         (Link target) -> 
-          LINK : warning LNK4044: unrecognized option '/v'; ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
-          LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]
+          LINK : warning LNK4044: unrecognized option '/v'; ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
+          LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs; use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]
         
             7 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:01.67
+        Time Elapsed 00:00:01.68
         
       exitCode: 0
   -
@@ -2264,76 +2264,76 @@ events:
       Parsed CUDA implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
-        ignore line: [Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc']
+        ignore line: [Change Dir: 'D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2']
         ignore line: []
-        ignore line: [Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f000b.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n]
+        ignore line: [Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_fd2b6.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n]
         ignore line: [MSBuild version 17.14.40+3e7442088 for .NET Framework]
-        ignore line: [Build started 5/24/2026 2:48:07 PM.]
+        ignore line: [Build started 5/25/2026 6:45:35 PM.]
         ignore line: []
-        ignore line: [Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" on node 1 (default targets).]
+        ignore line: [Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" on node 1 (default targets).]
         ignore line: [PrepareForBuild:]
-        ignore line: [  Creating directory "cmTC_f000b.dir\\Debug\\".]
+        ignore line: [  Creating directory "cmTC_fd2b6.dir\\Debug\\".]
         ignore line: [  Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.]
-        ignore line: [  Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\Debug\\".]
-        ignore line: [  Creating directory "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\".]
+        ignore line: [  Creating directory "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\Debug\\".]
+        ignore line: [  Creating directory "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\".]
         ignore line: [InitializeBuildStatus:]
-        ignore line: [  Creating "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.]
-        ignore line: [  Touching "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\unsuccessfulbuild".]
+        ignore line: [  Creating "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.]
+        ignore line: [  Touching "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\unsuccessfulbuild".]
         ignore line: [AddCudaCompileDeps:]
         ignore line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe /E /nologo /showIncludes /TP /D__CUDACC__ /D__CUDACC_VER_MAJOR__=12 /D__CUDACC_VER_MINOR__=9 /D_WINDOWS /DCMAKE_INTDIR="Debug" /D_MBCS /DCMAKE_INTDIR="Debug" /ID:\\CUDAKIT\\bin /ID:\\CUDAKIT\\include /I. /FIcuda_runtime.h /c "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" ]
-        ignore line: [Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (1) is building "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (1:2) on node 1 (CudaBuildCore target(s)).]
+        ignore line: [Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (1) is building "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (1:2) on node 1 (CudaBuildCore target(s)).]
         ignore line: [CudaBuildCore:]
         ignore line: [  Compiling CUDA source file ..\\..\\..\\..\\..\\..\\..\\..\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu...]
-        ignore line: [  cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmpab2a5bcd3b6149a68016145fddddfdc5.cmd"]
-        ignore line: [  "D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_f000b\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52 code=[compute_52 sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_f000b.dir\\Debug\\vc143.pdb" -o cmTC_f000b.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu"]
+        ignore line: [  cmd.exe /C "C:\\Users\\joona\\AppData\\Local\\Temp\\tmp9d9b714231ec4b07a12c8675f57b51fc.cmd"]
+        ignore line: [  "D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_fd2b6\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52 code=[compute_52 sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_fd2b6.dir\\Debug\\vc143.pdb" -o cmTC_fd2b6.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu"]
         ignore line: [  ]
-        ignore line: [  D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc>"D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_f000b\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52 code=[compute_52 sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_f000b.dir\\Debug\\vc143.pdb" -o cmTC_f000b.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" ]
-        ignore line: [cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
+        ignore line: [  D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2>"D:\\CUDAKIT\\bin\\nvcc.exe"  --use-local-env -ccbin "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64" -x cu    -ID:\\CUDAKIT\\include     --keep-dir cmTC_fd2b6\\x64\\Debug  -maxrregcount=0    --machine 64 --compile -cudart static --generate-code=arch=compute_52 code=[compute_52 sm_52] -Xcompiler="/EHsc -Zi -Ob0 -v" -g  -D_WINDOWS -D"CMAKE_INTDIR=\\"Debug\\"" -D_MBCS -D"CMAKE_INTDIR=\\"Debug\\"" -Xcompiler "/EHsc /W1 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/FdcmTC_fd2b6.dir\\Debug\\vc143.pdb" -o cmTC_fd2b6.dir\\Debug\\CMakeCUDACompilerABI.obj "D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" ]
+        ignore line: [cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
         ignore line: [  CMakeCUDACompilerABI.cu]
-        ignore line: [cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
+        ignore line: [cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
         ignore line: [  CMakeCUDACompilerABI.cu]
-        ignore line: [CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
+        ignore line: [CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
         ignore line: [  CMakeCUDACompilerABI.cu]
-        ignore line: [cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [  tmpxft_00006140_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp]
-        ignore line: [D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (CudaBuildCore target(s)).]
+        ignore line: [cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [  tmpxft_00001184_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp]
+        ignore line: [D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (CudaBuildCore target(s)).]
         ignore line: [Link:]
-        ignore line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\Debug\\cmTC_f000b.exe" /INCREMENTAL /ILK:"cmTC_f000b.dir\\Debug\\cmTC_f000b.ilk" /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudadevrt.lib cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.lib" /MACHINE:X64  /machine:x64 -v cmTC_f000b.dir\\Debug\\CMakeCUDACompilerABI.obj]
+        ignore line: [  C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\Debug\\cmTC_fd2b6.exe" /INCREMENTAL /ILK:"cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.ilk" /NOLOGO /LIBPATH:D:\\CUDAKIT\\lib\\x64 cudadevrt.lib cudart_static.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.lib" /MACHINE:X64  /machine:x64 -v cmTC_fd2b6.dir\\Debug\\CMakeCUDACompilerABI.obj]
         ignore line: [LINK : warning LNK4044: unrecognized option '/v']
-        ignore line: [ ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [     Creating library D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.lib and object D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-ektvfc/Debug/cmTC_f000b.exp]
+        ignore line: [ ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [     Creating library D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.lib and object D:/code_projects/C/libc_enhanced/src/build/CMakeFiles/CMakeScratch/TryCompile-qi44j2/Debug/cmTC_fd2b6.exp]
         ignore line: [LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs]
-        ignore line: [ use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [  cmTC_f000b.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\Debug\\cmTC_f000b.exe]
+        ignore line: [ use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [  cmTC_fd2b6.vcxproj -> D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\Debug\\cmTC_fd2b6.exe]
         ignore line: [FinalizeBuildStatus:]
-        ignore line: [  Deleting file "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\unsuccessfulbuild".]
-        ignore line: [  Touching "cmTC_f000b.dir\\Debug\\cmTC_f000b.tlog\\cmTC_f000b.lastbuildstate".]
-        ignore line: [Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (default targets).]
+        ignore line: [  Deleting file "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\unsuccessfulbuild".]
+        ignore line: [  Touching "cmTC_fd2b6.dir\\Debug\\cmTC_fd2b6.tlog\\cmTC_fd2b6.lastbuildstate".]
+        ignore line: [Done Building Project "D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (default targets).]
         ignore line: []
         ignore line: [Build succeeded.]
         ignore line: []
-        ignore line: ["D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (default target) (1) ->]
-        ignore line: ["D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (CudaBuildCore target) (1:2) ->]
+        ignore line: ["D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (default target) (1) ->]
+        ignore line: ["D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (CudaBuildCore target) (1:2) ->]
         ignore line: [(CudaBuildCore target) -> ]
-        ignore line: [  cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [  cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [  CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [  cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
-        ignore line: [  D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
+        ignore line: [  cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [  cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [  CUDACOMPILE : nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning). [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [  cl : Command line warning D9002: ignoring unknown option '-v' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
+        ignore line: [  D:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': truncation from 'int' to 'bool' [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
         ignore line: []
         ignore line: []
-        ignore line: ["D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj" (default target) (1) ->]
+        ignore line: ["D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj" (default target) (1) ->]
         ignore line: [(Link target) -> ]
         ignore line: [  LINK : warning LNK4044: unrecognized option '/v']
-        ignore line: [ ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
+        ignore line: [ ignored [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
         ignore line: [  LINK : warning LNK4098: defaultlib 'LIBCMT' conflicts with use of other libs]
-        ignore line: [ use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ektvfc\\cmTC_f000b.vcxproj]]
+        ignore line: [ use /NODEFAULTLIB:library [D:\\code_projects\\C\\libc_enhanced\\src\\build\\CMakeFiles\\CMakeScratch\\TryCompile-qi44j2\\cmTC_fd2b6.vcxproj]]
         ignore line: []
         ignore line: [    7 Warning(s)]
         ignore line: [    0 Error(s)]
         ignore line: []
-        ignore line: [Time Elapsed 00:00:01.67]
+        ignore line: [Time Elapsed 00:00:01.68]
         ignore line: []
         ignore line: []
         linker tool for 'CUDA': C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/link.exe
@@ -42628,7 +42628,745 @@ events:
     kind: "find-v1"
     backtrace:
       - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
-      - "CMakeLists.txt:21 (find_package)"
+      - "CMakeLists.txt:23 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:43 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:43 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:42 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:42 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\VC\\VCPackages"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TestWindow"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\bin\\Roslyn"
+        - "C:\\Program Files (x86)\\Microsoft SDKs\\Windows\\v10.0A\\bin\\NETFX 4.8 Tools\\x64\\"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\FSharp\\Tools"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Team Tools\\DiagnosticsHub\\Collector"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\\\x64"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\\\x64"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\\\MSBuild\\Current\\Bin\\amd64"
+        - "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\Tools\\"
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\VC\\Linux\\bin\\ConnectionManagerExe"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\vcpkg"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+      ENV{INCLUDE}:
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\include"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\ATLMFC\\include"
+        - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\VS\\include"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\include\\10.0.26100.0\\ucrt"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\um"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\shared"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\winrt"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\\\include\\10.0.26100.0\\\\cppwinrt"
+        - "C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\include\\um"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:9 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:9 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:9 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:9 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:9 (find_package)"
+    mode: "path"
+    variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "cublas_v2.h"
+    candidate_directories:
+      - "D:/CUDAKIT/include/"
+    found: "D:/CUDAKIT/include/"
+    search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/CUDAKIT"
+      ENV{PATH}:
+        - "D:\\CUDAKIT\\bin"
+        - "D:\\CUDAKIT\\libnvvp"
+        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\windows\\system32"
+        - "C:\\windows"
+        - "C:\\windows\\System32\\Wbem"
+        - "C:\\windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\HP\\OMEN-Broadcast\\Common"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.2.0\\"
+        - "D:\\Program Files\\Git\\cmd"
+        - "D:\\Program Files\\CMake\\bin"
+        - "D:\\Program Files\\nodejs\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "D:\\msys64\\ucrt64\\bin\\gcc.exe"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Python\\Launcher\\"
+        - "C:\\Users\\joona\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\joona\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\joona\\AppData\\Roaming\\npm"
+        - "C:\\Users\\joona\\.dotnet\\tools"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/libc_enhanced"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "D:/Program Files/CMake"
+        - "C:/Program Files (x86)/libc_enhanced"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "D:/Program Files/CMake/share/cmake-4.1/Modules/FindCUDAToolkit.cmake:1043 (find_path)"
+      - "CMakeLists.txt:9 (find_package)"
     mode: "path"
     variable: "CUDAToolkit_CUBLAS_INCLUDE_DIR"
     description: "Path to a file."

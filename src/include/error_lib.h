@@ -1,4 +1,7 @@
-#include "libc_enhanced.h"
+#ifndef ERROR_H
+#define ERROR_H
+
+#include "libc_enhanced.h" 
 
 #ifdef __cplusplus
 extern "C" {
@@ -19,4 +22,5 @@ EXPORT error_t get_last_error();
 
 #ifdef __cplusplus
 }
+#endif
 #endif

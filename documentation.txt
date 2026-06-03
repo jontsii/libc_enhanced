@@ -1,0 +1,164 @@
+Documentation of libc_enhanced library:
+
+Libc_enhanced is a library that is supposed to enhance the experience of using libc. It fills the gaps of standard libc, like
+implementing dynamic data structures, pre-made algorithms, and cross-platform abstractions.
+
+1. Threading:
+
+The multithreading library of libc_enhanced provides platform agnostic threading functions. The threading functions work on windows and POSIX systems.
+
+1.1, thread type:
+
+The thread type has the following fields in this order:
+        -fptr fn: a function pointer that points to a function that takes 1 void pointer as an argument.
+        -void *args: a void pointer that contains the arguments for the function that runs on the thread.
+        -HANDLE / pthread_t t: the field that holds the thread. On windows the thread is type HANDLE and on POSIX systems it is type pthread_t
+
+1.2, functions:
+
+The threading library has three threading functions, all cross-platform.
+    thread_create(fptr fn, void *args, thread *t): creates thread and writes the data to t. Argument fn is the function the thread runs, argument args are the arguments to fn. Argument t is the thread
+    thread_join(thread t): makes the main thread of the program to wait for t to finish before continuing execution. Argument t is the thread you want the main thread to wait before continuing
+    thread_close(thread t): closes the thread and does cleanup work. Argument t is the thread you want to closes
+
+
+2. Time:
+
+The time utility library of libc_enhanced provides a few time functions that are platform-agnostic.
+
+2.1, timestamp_t type:
+    -the intergers are year, month, day (day of month), hour (hour of day), minute, second, millisecond
+    -the char weekday[] contains the name of the weekday
+
+2.2, functions:
+    -get_time: writes time to argument t.
+    -add_time: adds 2 timestamps together, writes result to timestamp a
+
+
+3. Array utilities:
+    The array utility library provides functions to handle arrays, like searching and cheking if an item exists in an array.
+
+3.1, functions:
+    -array_search: searches if target exists in arr. Argument len is the length of the array (amount of elements in it)
+    -array_contains: checks if val exists in arr. Argument len is the length of the array (amount of elements in it)
+    -array_conversion: converts arr into wanted type, and writes the data of new type into new_arr. Argument type is the type you want the array to be converted to
+    -get_sub_array: gets a sub array of arr, starting from the index. It returns a pointer to the start of the array. It does not allocate new memory,so if you modify the sub array, the original array gets modified
+
+
+4. Computing:
+    The computing library provides many computing and statistical functions meant for 1-dimensional arrays, and n dimensional vectors
+
+4.1, ndvector_t type:
+    The ndvector_t type allows the user to make an n-dimensional vector.
+    void *data: points to the data the vector holds (the dimensions). But only to that vector
+    int dimensions: amount of dimensions the vector has
+    datatype_t type: type of data the vector contains
+
+4.2, functions
+    4.2.1, 1-dimensional array functions:
+        element-wise operations (GPU use available to all of them):
+            add, subtract, multiply, divide, power, square_root, logarithmic , exponential,
+            sine, cosine, tangent, arcsine, arccosine, arctangent, sineh (hyperbolic sine), cosineh (hyperbolic cosine), 
+            tangenth (hyperbolic tangent), add_by, subtract_by, multiply_by, divide_by, power_by,
+            cmpt_floor (floor, cmpt_ in the start to avoid naming conflict), ceiling, cmpt_round (round, cmpt_ in the start to avoid naming conflict), absolute_val (absolute value),
+            sigmoid (sigmoid function), relu (ReLU function), generate_random_array (generates random array of len length).
+
+        statistical operations:
+            cmpt_min (finds smallest element of array), cmpt_max(finds largest element of array),
+            mean, median, summary, search_min (returns index of smallest element of array), search_max(returns index of largest element of array),
+            standard_deviation, percentile, product
+
+    4.2.2, ndvector_t operations:
+        magnitude, scale, normalize, dot, cosine_similarity, euclidean_distance, manhattan_distance, 
+        project, angle, concat, gaussian_rbf, generate_random_vector (generates random data to vector array),
+        vctr_add, vctr_subtract, vectr_multiply, vctr_divide
+
+    4.2.3, arguments of functions:
+        For element-wise operations, arr1 and arr2 are the arrays that get processed, the results are saved to arr1. For operations that take
+        1 array, the result gets written to that array. Argument len means the length of the array and the type argument means the type of data you are passing there.
+        For functions like add_by, the x argument is the number you want to add the array by, for example you have an array {1,2,3,4,5,6} and you use add_by on it, and pass x as 1,
+        the array will be this after the operation: {2,3,4,5,6,7}. Same applies for vector math functions.
+
+5. data structures
+The data structure library provides 3 datastructures: list (dynamic array), map (aka dictionary in higher-level languages) and ndvector_t.
+
+    5.1.1, list type:
+        -void *data: pointer to the data of the list.
+        -int len: amount of elements in the list
+        -int element_size: sizeof each element
+
+    5.1.2, map type:
+        -list keys: list of all the keys
+        -list vals: list of all the values
+
+    5.1.3, ndvector_t type:
+        explanation in 4.1
+
+    5.2.1, list functions:
+        -list_create: creates new list safely.
+        -list_add: add element to list l
+        -list_remove: remove element from list l
+        -list_access: modify element at index in list l
+        -delete_list: properly and safely deletes list l
+        -list_get: returns pointer to index
+
+    5.2.2, map functions:
+        -map_create: creates and returns a map
+        -map_add: adds a key-value pair
+        -map_remove: removes a key-value pair by key
+        -map-access: modifys the value of the key
+
+    5.2.3, ndvector_t functions:
+        -create_vector: creates and returns a single new vector safely.
+        -create_vector_array: creates and returns a vector array.
+        -copy_vector_array: copies everything but the data from src to dest
+
+6. OS interaction library
+The OS interaction library provides functions to interact with the OS:
+    
+6.1.1, osdata_t type:
+    The osdata_t struct contains information about the OS.
+        -char *version: contains the version of the OS (version.majorversion.minorversion)
+        -char *name: contains the name of the operating system
+
+    6.1.2, machinespecs_t type:
+        The machinespecs_t type contains information about the machine your program is running on.
+            int core_count: amount of logical processors in the machine.
+            int ram: amount of total ram in bytes.
+            int free_ram: amount of total free ram in bytes.
+            cpuarch_t architecture: CPU architecture of the machine
+            osdata_t os_data: info about the OS
+    
+6.2, functions:
+    -make_dir: make a directory to path
+    -remove_dir: remove dir at path
+    -delete: removes file at path
+    -write: writes a file at path, creates a new file if the file does not exists
+    -read: reads a file at path and writes data to dest.
+    -list_dir: returns a list that contains all files and directories in the directory.
+    -exists: returns true if path exists
+    -get_current_working_dir: returns current working directory of the program.
+    -get_environ_variable: returns value of wanted environment variable
+    -set_environ_variable: sets environment variable val
+    -get_machine_specs: returns a machinespecs_t that contains all the machine specs.
+
+7. sorting library:
+The sorting library provides 6 sorting functions, that sort an array.
+
+7.1, functions:
+    -quick_sort: sorts arr, len is the length of the array, and type is the datatype of the elements of arr. It is a standard implementation of quick sort
+    -paraller_sort: sorts arr, len is the length of the array and type is the datatype of the elements of arr. It is the standard implementation of quick sort, but it
+    runs it on 2 threads (one thread sorts each half) in parallel, then it merges the sorted arrays together.
+    -selection_sort: sorts arr, len is the length of the array and type is the datatype of the elements of arr. Selection_sort is a slow algorithm (O(n2))
+    -insertion_sort: sorts arr, len is the length of the array and type is the datatype of the elements of arr. Insertion_sort is a fast sorting algorithm on small arrays, or nearly sorted data.
+    -merge_sort: sorts arr, len is the length of the array and type is the datatype of the elements of arr. This is the standard implementation of merge sort
+    -sort: sorts arr, len is the length of the array and type is the datatype of the elements of arr. Chooses the best sorting algorithm based on length of arr
+
+8. searchin library:
+The searching library has 2 searching algorithms implemented.
+
+8.1 functions:
+    -binary_search: searches target from arr, and returns the index of it. It is the standard implementation of binary search.
+    -linear_search: searches target from arr, and returns the index of it. It is the standard implementattion of linear search, except it is SIMDed.
+
+    

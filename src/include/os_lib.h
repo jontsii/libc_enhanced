@@ -1,3 +1,5 @@
+#ifndef OS_H
+#define OS_H
 #include "libc_enhanced.h"
 #include "data_structure.h"
 
@@ -19,8 +21,9 @@ EXPORT void set_environ_variable(char *name, char *val);
 EXPORT void run_shell(char *command);
 
 
-typedef struct {char *version; char *name;} OSData;
-typedef struct {int coreCount; int RAM; int freeRAM;
-				cpuarch_t architecture; OSData osData; int pageSize;} machinespecs_t;
+typedef struct {char *version; char *name;} osdata_t;
+typedef struct {int core_count; int ram; int free_ram;
+				cpuarch_t architecture; osdata_t os_data; int page_size;} machinespecs_t;
 
 EXPORT machinespecs_t get_machine_info();
+#endif

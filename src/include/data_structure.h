@@ -1,4 +1,11 @@
-#include "libc_enhanced.h"
+#ifndef DATA_STRUCTURE_H
+#define DATA_STRUCTURE_H
+
+#include "include/libc_enhanced.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 typedef struct {void *data;
                 int len;
@@ -21,9 +28,15 @@ EXPORT void map_add(map *m, void *newKey, void *newVal);
 EXPORT void map_remove(map *m, void *kv);
 EXPORT void map_access(map m, void *key, void *dest);
 
-typedef struct {list data;
+typedef struct {void *data;
                 int dimensions;
-                int len;
                 datatype_t type;} ndvector_t; // n dimensional vector
 
-EXPORT ndvector_t create_vector(int size, int dimensions, numberType type);
+EXPORT ndvector_t create_vector(int dimensions, datatype_t type);
+EXPORT ndvector_t *create_vector_array(int amount, int dimensions, datatype_t type);
+EXPORT void copy_vector_array(ndvector_t *dest, const ndvector_t *src);
+
+#ifdef __cplusplus
+}
+#endif
+#endif //DATA_STRUCTURE_H

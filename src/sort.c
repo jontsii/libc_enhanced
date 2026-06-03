@@ -255,7 +255,7 @@ void merge_int(int *arr, int left, int right) {
     return;
 }
 
-void paraller_sort_int(int *arr, int len) {
+void parallel_sort_int(int *arr, int len) {
     thread t1, t2;
     qcksrt_int_args t1_arg = {arr, 0, (int)len / 2};
     qcksrt_int_args t2_arg = {arr, (int)len / 2, len - 1}; 
@@ -304,16 +304,16 @@ void merge_flt(float *arr, int left, int right) {
     return;
 }
 
-void paraller_sort_flt(float *arr, int len) {
+void parallel_sort_flt(float *arr, int len) {
     thread t1, t2;
     qcksrt_flt_args t1_arg = {arr, 0, (int)len / 2};
     qcksrt_flt_args t2_arg = {arr, (int)len / 2, len - 1}; 
 
-    ThreadCreate(qcksrt_int_wrapper, &t1_arg, &t1);
-    ThreadCreate(qcksrt_int_wrapper, &t2_arg, &t2);
+    thread_create(qcksrt_int_wrapper, &t1_arg, &t1);
+    yhread_create(qcksrt_int_wrapper, &t2_arg, &t2);
 
-    ThreadJoin(t1);
-    ThreadJoin(t2);
+    thread_join(t1);
+    thread_join(t2);
 
     merge_flt(arr, 0, len);
     return;
@@ -354,7 +354,7 @@ void merge_dbl(double *arr, int left, int right) {
     return;
 }
 
-void paraller_sort_dbl(double *arr, int len) {
+void parallel_sort_dbl(double *arr, int len) {
     thread t1, t2;
     qcksrt_dbl_args t1_arg = {arr, 0, (int)len / 2};
     qcksrt_dbl_args t2_arg = {arr, (int)len / 2, len - 1}; 
@@ -429,13 +429,13 @@ EXPORT void quick_sort(void *arr, int len, datatype_t type) { //assumes array is
 EXPORT void parallel_sort(void *arr, int len, datatype_t type) { //assumes array is verified and not NULL
     switch (type) {
         case DT_INT:
-            paraller_sort_int((int*)arr, len);
+            parallel_sort_int((int*)arr, len);
             break;
         case DT_FLOAT:
-            paraller_sort_flt((float*)arr, len);
+            parallel_sort_flt((float*)arr, len);
             break;
         case DT_DOUBLE:
-            paraller_sort_dbl((double*)arr, len);
+            parallel_sort_dbl((double*)arr, len);
             break;
         default:
             //make error

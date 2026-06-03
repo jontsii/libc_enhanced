@@ -1,3 +1,5 @@
+#ifndef THREADING_H
+#define THREADING_H
 #include "libc_enhanced.h"
 
 #ifdef _WIN32
@@ -18,6 +20,7 @@ typedef struct {fptr fn;
        	       	} thread;
 
 
-void ThreadCreate(fptr fn, void *args, thread *t);
-void ThreadJoin(thread t);
-void ThreadClose(thread t); //cleanup function for threading
+void thread_create(fptr fn, void *args, thread *t);
+void thread_join(thread t);
+void thread_close(thread t); //cleanup function for threading
+#endif

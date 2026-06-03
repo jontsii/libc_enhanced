@@ -1,3 +1,5 @@
+#ifndef STRING_H
+#define STRING_H
 #include "libc_enhanced.h"
 
 EXPORT int count(const char *str, const char *s);
@@ -17,3 +19,5 @@ extern char lower[26];
 extern char upper[26];
 extern char nums[10];
 extern char ascii[100]; //letters, numbers, punctuation
+
+#endif

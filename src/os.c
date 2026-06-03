@@ -10,7 +10,7 @@ typedef LONG (WINAPI *RtlGetVersionPtr)(PRTL_OSVERSIONINFOW);
 
 EXPORT machinespecs_t GetMachineInfo() {
     machinespecs_t specs;
-    specs.osData.name = malloc(16 * sizeof(char*)); specs.osData.name = "windows";
+    specs.os_data.name = malloc(16 * sizeof(char*)); specs.os_data.name = "windows";
     //               |
     //get OS version v
 
@@ -21,8 +21,8 @@ EXPORT machinespecs_t GetMachineInfo() {
     rovi.dwOSVersionInfoSize = sizeof(rovi);
     
     if (rtl_get_version(&rovi) == 0) { 
-        specs.osData.version = malloc(sizeof(char) * 64);
-        sprintf(specs.osData.version, "%lu.%lu.%lu.", rovi.dwMajorVersion, rovi.dwMinorVersion, rovi.dwBuildNumber);
+        specs.os_data.version = malloc(sizeof(char) * 64);
+        sprintf(specs.os_data.version, "%lu.%lu.%lu.", rovi.dwMajorVersion, rovi.dwMinorVersion, rovi.dwBuildNumber);
 
         free(rtl_get_version);
     }
@@ -36,16 +36,16 @@ EXPORT machinespecs_t GetMachineInfo() {
     else if (si.wProcessorArchitecture == PROCESSOR_ARCHITECTURE_ARM64) specs.architecture = ARM_64;
     else specs.architecture = X86_64;
 
-    specs.coreCount = si.dwNumberOfProcessors;
+    specs.core_count = si.dwNumberOfProcessors;
 
     //get RAM info
-    specs.pageSize = si.dwPageSize;
+    specs.page_size = si.dwPageSize;
     
     MEMORYSTATUSEX statex;
     statex.dwLength = sizeof(statex);
 
-    specs.RAM = statex.ullTotalPhys;
-    specs.freeRAM = statex.ullAvailPhys;
+    specs.ram = statex.ullTotalPhys;
+    specs.free_ram = statex.ullAvailPhys;
 
     return specs;
 }
@@ -207,14 +207,14 @@ EXPORT machineSpecs get_machine_info() {
     struct utsname buff;
     uname(&buff);
 
-    specs.OSData.name = malloc(sizeof(char) * 16);
-    specs.OSData.name = buff.sysname;
-    specs.OSData.version = buff.version;
+    specs.os_data.name = malloc(sizeof(char) * 16);
+    specs.os_data.name = buff.sysname;
+    specs.os_data.version = buff.version;
 
     struct sysinfo info;
     sysinfo(&info);
-    specs.RAM = info.totalRAM * info.mem_unit;
-    specs.freeRAM = info.freeram * info.mem_unit;
+    specs.ram = info.totalRAM * info.mem_unit;
+    specs.free_ram = info.freeram * info.mem_unit;
     if (strcmp(info.machine, "x86_64") == 0) specs.architecture = X86_64;
     else if (strcmp(info.machine, "aarch64") == 0) specs.architecture = ARM_64;
     else if (strcmp(info.machine, "riscv") == 0) specs.architecture = RISC_V;

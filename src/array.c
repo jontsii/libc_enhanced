@@ -32,7 +32,7 @@ EXPORT void array_conversion(void *arr, void *dest, datatype_t type, int len, in
     unsigned char *dest_addr = dest;
     unsigned char *addr = arr;
     switch (type) {
-        case TYPE_INT:
+        case DT_INT:
             for (int i = 0; i < len; i++) {
                 addr += i * elementSize;
                 dest_addr += i * elementSize;
@@ -40,20 +40,20 @@ EXPORT void array_conversion(void *arr, void *dest, datatype_t type, int len, in
                 memcpy(dest_addr, addr, sizeof(int));
             }
             break;
-        case TYPE_FLOAT:
+        case DT_FLOAT:
             for (int i = 0; i < len; i++) {
                 addr += i * elementSize;
                 dest_addr += i * elementSize;
 
-                memcpy(dest_addr, addr, sizeof(int));
+                memcpy(dest_addr, addr, sizeof(float));
             }
             break;
-        case TYPE_DOUBLE:
+        case DT_DOUBLE:
             for (int i = 0; i < len; i++) {
                 addr += i * elementSize;
                 dest_addr += i * elementSize;
 
-                memcpy(dest_addr, addr, sizeof(int));
+                memcpy(dest_addr, addr, sizeof(double));
             }
             break;
         default:
@@ -63,9 +63,7 @@ EXPORT void array_conversion(void *arr, void *dest, datatype_t type, int len, in
 }
 
 EXPORT void *get_sub_array(void *arr, int element_size, int start, int end) {
-    char *base = arr;
-    base += element_size * start;
-    void *sub_arr = malloc((end - start) * element_size);
-    memcpy(sub_arr, base, (end - start) * element_size);
-    return sub_arr;
+    char *p = arr; 
+    p += element_size * start;
+    return p;
 }

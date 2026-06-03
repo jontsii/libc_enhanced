@@ -96,3 +96,31 @@ EXPORT void map_access(map m, void *key, void *dest) {
     }
 }
 
+//ndvector_t
+EXPORT ndvector_t create_vector(int dimensions, datatype_t type) {
+    ndvector_t v = {malloc(sizes[type] * dimensions), dimensions, type};
+    return v;
+}
+
+EXPORT ndvector_t *create_vector_array(int amount, int dimensions, datatype_t type) {
+    void *data = malloc(sizes[type] * dimensions * amount); //allocate 1 contigous block of memory so no flattening is needed in every function
+    ndvector_t *v = malloc(sizes[DT_NDVECTOR] * amount);
+
+    char *base = data;
+
+    for (int i = 0; i <= amount; i++) {
+        v[i].data = base;
+        v[i].dimensions = dimensions;
+        v[i].type = type;
+
+        base += dimensions * sizes[type];
+    }
+    return(v);
+}
+
+EXPORT void copy_vector_array(ndvector_t *dest, const ndvector_t *src) {
+    SIMD_LOOP_32
+    for (int i = 0; i < src[0].dimensions; i++) {
+        memcpy(dest[i].data, src[i].data, src[0].dimensions * sizes[src[0].type]);
+    }
+}
