@@ -882,60 +882,23 @@ launcher l_table[] = {launchAdd, launchSub, launchMul, launchDiv, launchPow, lau
                       launchSubby, launchMulby, launchDivby, launchPowby, launchRndArr, launchAsine, launchAcos, launchAtan,
                       launchSineh, launchCosh, launchTanh, launchSigmoid, launchAbs};
 
+gpuptr_t upload(void *ptr, int size) {
+    gpuptr_t dev_ptr;
+    cudaMalloc((void**)&dev_ptr, size);
+    cudaMemcpy(dev_ptr, ptr, size, cudaMemcpyHostToDevice);
+    return dev_ptr;
+}
+
+void devfree(gpuptr_t ptr) {
+    cudaFree(ptr);
+}
+
+void download(gpuptr_t ptr, int size, void *dest) {
+    cudaMemcpy(dest, ptr, size, cudaMemcpyDeviceToHost);
+    cudaFree(ptr);
+}
+                    
 void LaunchGPU(void *args, int id) {
-    //allocate and copy memory
-    int threadsPerBlock;
-
-    if (id <= 4) {
-
-        type1Args *arg = (type1Args*)args;
-        void *dest1, *dest2;
-        
-        if (arg->type == DT_DOUBLE) threadsPerBlock = 128;
-        else threadsPerBlock = 256;
-
-        cudaMalloc((void**)&dest1, sizes[arg->type] * arg->len);
-        cudaMalloc((void**)&dest2, sizes[arg->type] * arg->len);
-
-        cudaMemcpy(dest1, arg->arr1, sizes[arg->type] * arg->len, cudaMemcpyHostToDevice);
-        cudaMemcpy(dest1, arg->arr1, sizes[arg->type] * arg->len, cudaMemcpyHostToDevice);
-        
-
-        type1Args kernel_args = {dest1, dest2, arg->len, arg->type};
-        
-        l_table[id]((void*)&kernel_args, threadsPerBlock);
-
-        cudaDeviceSynchronize();
-
-
-        cudaMemcpy(arg->arr1, dest1, arg->len * sizes[arg->type], cudaMemcpyDeviceToHost);
-        cudaMemcpy(arg->arr2, dest2, arg->len * sizes[arg->type], cudaMemcpyDeviceToHost);
-        
-        cudaFree(dest1);
-        cudaFree(dest2);
-
-        return;
-    }
-
-    else {
-        type2Args *arg = (type2Args*)args;
-
-        void *dest;
-
-        if (arg->type == DT_DOUBLE) threadsPerBlock = 256;
-        else threadsPerBlock = 512;
-
-        cudaMalloc((void**)&dest, sizes[arg->type] * arg->len);    
-        cudaMemcpy(dest, arg->arr, sizes[arg->type] * arg->len, cudaMemcpyHostToDevice);
-
-        type2Args kernel_args = {dest, arg->len, arg->base, arg->type};
-        l_table[id]((void*)&kernel_args, threadsPerBlock);
-
-        cudaDeviceSynchronize();
-
-        cudaMemcpy(arg->arr, dest, arg->len * sizes[arg->type], cudaMemcpyDeviceToHost);
-        
-        cudaFree(dest);
-        return;
-    }
+    l_table[id](args, 512);
+    cudaDeviceSynchronize();
 }

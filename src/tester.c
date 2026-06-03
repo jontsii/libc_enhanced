@@ -16,11 +16,8 @@ int main() {
         printf("how many tests:\n");
         scanf("%i", &test_count);
 
-        //float *arr1 = malloc(sizeof(int) * item_count);
-        float *res = malloc(sizeof(float) * item_count);
-
-        ndvector_t *arr1 = create_vector_array(item_count, 1000, DT_FLOAT);
-        ndvector_t *arr2 = create_vector_array(item_count, 1000, DT_FLOAT);
+        float *arr1 = malloc(sizeof(int) * item_count);
+        float *arr2 = malloc(sizeof(float) * item_count);
 
         printf("vectors created successfully\n");
 
@@ -32,8 +29,6 @@ int main() {
 
             //random data generation
 
-            generate_random_vector(arr1, 1000, item_count, true);
-            generate_random_vector(arr2, 1000, item_count, true);
             printf("random vector data created successfully\n");
 
             LARGE_INTEGER start, end, frequency;
@@ -41,8 +36,8 @@ int main() {
 
             QueryPerformanceCounter(&start);
 
-            //function to be tested
-            gaussian_rbf(arr1, arr2[233], res, 777, item_count - 1, true);
+            //function to be tested:
+            
 
             QueryPerformanceCounter(&end);
 
@@ -58,10 +53,7 @@ int main() {
         printf("avg execution time: %f\n", total);
         
         free(times);
-        free(arr1[0].data);
         free(arr1);
-        free(arr2[0].data);
         free(arr2);
-        free(res);
     }
 }

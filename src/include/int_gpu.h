@@ -1,6 +1,7 @@
 #ifndef GPU_H
 #define GPU_H
 
+typedef void *gpuptr_t;
 typedef void (*launcher)(void*, int);
               
 typedef struct {void *arr1;
@@ -19,6 +20,9 @@ typedef struct {void *arr;
 extern "C" {
 #endif
 void LaunchGPU(void *args, int id);
+gpuptr_t upload(void *ptr, int size);
+void devfree(gpuptr_t ptr);
+void download(gpuptr_t ptr, int size, void *dest);
 
 #ifdef __cplusplus
 }

@@ -4,21 +4,31 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-#include <stdio.h>
 #include "include/error_lib.h"
 #include <windows.h>
 
 EXPORT void dot(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * sizes[arr1[0].type] * len);
 
-    memcpy(copy, arr1[0].data, arr1[0].dimensions * sizes[arr1[0].type] * len);
+    if (use_gpu) {
+        gpuptr_t dev_arr1 = upload(arr1[0].data, len * sizes[arr1[0].type] * arr1[0].dimensions);
+        gpuptr_t dev_arr2 = upload(arr2[0].data, len * sizes[arr1[0].type] * arr1[0].dimensions);
+        
+        multiply(dev_arr1, dev_arr2, len * arr1[0].dimensions, arr1[0].type, true);
 
-    multiply(copy, arr2[0].data, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+        download(dev_arr1, len * sizes[arr1[0].type] * arr1[0].dimensions, copy);
+        devfree(dev_arr2);
+    }
+    else {
+        memcpy(copy, arr1[0].data, len * sizes[arr1[0].type] * arr1[0].dimensions);
+        multiply(copy, arr2[0].data, len, arr1[0].type, false);
+    }
 
     void *sub_arr;
 
     float *sum = malloc(sizeof(float) * len);
     
+    SIMD_LOOP_32
     for (int i = 0; i < len; i++) {
         sub_arr = get_sub_array(copy, sizes[arr1[0].type], i * arr1[0].dimensions, (i + 1) * arr1[0].dimensions);
         sum[i] = (float)summary(sub_arr, arr1[0].dimensions, arr1[0].type);
@@ -68,15 +78,28 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
         create_error(WRONG_DATATYPE, "in function sum_vectors, you used some other type than int, float or double", NULL);
         return;
     }
-    return;
+    return v;
 }
 
 EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * sizes[arr1[0].type] * len);
-    memcpy(copy, arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
 
-    subtract(copy, arr2[0].data, len, arr1[0].type, use_gpu);
-    power_by(copy, 2, arr1[0].dimensions * len, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev_copy = upload(arr1[0].data, len * arr1[0].dimensions * sizes[arr1[0].type]);
+        gpuptr_t dev_arr2 = upload(arr2[0].data, len * arr1[0].dimensions * sizes[arr1[0].type]);
+
+        subtract(dev_copy, dev_arr2, len, arr1[0].type, use_gpu);
+        power_by(dev_copy, 2, arr1[0].dimensions * len, arr1[0].type, use_gpu);
+
+        devfree(dev_arr2);
+        download(dev_copy, len * arr1[0].dimensions * sizes[arr1[0].type], copy);
+    }
+    else {
+        memcpy(copy, arr1[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
+        subtract(copy, arr2[0].data, len, arr1[0].type, false);
+        power_by(copy, 2, len, arr1[0].type, false);
+    }
+
 
     void *sub_arr;
 
@@ -85,21 +108,40 @@ EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
         dest[i] = (float)summary(copy, arr1[0].dimensions, arr1[0].type);
     }
 
-    square_root(dest, len, DT_FLOAT, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev_dest = upload(dest, sizeof(float) * len);
+        square_root(dest, len, DT_FLOAT, true);
+        download(dev_dest, sizeof(float) * len, dest);
+    }
+    else square_root(dest, len, DT_FLOAT, use_gpu);
 
     free(copy);
     return;
 }
 
 EXPORT void scale(ndvector_t *arr, int len, float scalar, bool use_gpu) {
-    multiply_by(arr[0].data, (double)scalar, len * arr[0].dimensions, arr[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev_arr = upload(arr[0].data, sizes[arr[0].type] * len * arr[0].dimensions);
+        multiply_by(dev_arr, (double)scalar, len * arr[0].dimensions, arr[0].type, true);
+        download(dev_arr, sizes[arr[0].type] * len * arr[0].dimensions, arr[0].data);
+    }
+    else multiply_by(arr[0].data, (double)scalar, len * arr[0].dimensions, arr[0].type, false);
+    return;
 }
 
 EXPORT void magnitude(const ndvector_t *arr1, int len, float *dest, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * len * sizes[arr1[0].type]);
     memcpy(copy, arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
 
-    power_by(copy, 2, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev_arr1 = upload(arr1[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
+        power_by(dev_arr1, 2, len * arr1[0].dimensions, arr1[0].type, true);
+        download(dev_arr1, arr1[0].dimensions * len * sizes[arr1[0].type], copy);
+    }
+    else {
+        memcpy(copy, arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+        power_by(copy, 2, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+    }
 
     void *sub_arr;
 
@@ -108,7 +150,12 @@ EXPORT void magnitude(const ndvector_t *arr1, int len, float *dest, bool use_gpu
         dest[i] = (float)summary(sub_arr, arr1[0].dimensions, arr1[0].type);
     }
 
-    square_root(dest, len, DT_FLOAT, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev_dest = upload(dest, sizeof(float) * len);
+        square_root(dev_dest, len, arr1[0].type, true);
+        download(dev_dest, len * sizes[arr1[0].type], dest);
+    }
+    else square_root(dest, len, DT_FLOAT, use_gpu);
 
     free(copy);
     return;
@@ -122,15 +169,33 @@ EXPORT void cosine_similarity(const ndvector_t *arr1, const ndvector_t *arr2, fl
     float *mag1 = malloc(len * sizeof(float));
     float *mag2 = malloc(len * sizeof(float));
 
+
     dot(arr1, arr2, dot_, len * dimensions, use_gpu);
     magnitude(arr1, len * dimensions, mag1, use_gpu);
     magnitude(arr2, len * dimensions, mag2, use_gpu);
-    square_root(mag1, len * dimensions, arr1[0].type, use_gpu);
-    square_root(mag2, len * dimensions, arr1[0].type, use_gpu);
-    multiply(mag1, mag2, len * dimensions, arr1[0].type, use_gpu);
-    divide(dot_, mag1, len * dimensions, arr1[0].type, use_gpu);
+    
+    if (use_gpu) {
+        gpuptr_t devmag1 = upload(mag1, sizeof(float) * len);
+        gpuptr_t devmag2 = upload(mag2, sizeof(float) * len);
+        gpuptr_t devdot = upload(dot_, sizeof(float) * len);
 
-    memcpy(dest, dot_, sizeof(float) * len);
+        square_root(devmag1, len * dimensions, arr1[0].type, use_gpu);
+        square_root(devmag2, len * dimensions, arr1[0].type, use_gpu);
+        multiply(devmag1, devmag2, len * dimensions, arr1[0].type, use_gpu);
+        divide(devdot, devmag1, len * dimensions, arr1[0].type, use_gpu);
+        
+        devfree(devmag1);
+        devfree(devmag2);
+        download(devdot, len * sizeof(float), dest);
+    }
+    else { 
+        square_root(mag1, len * dimensions, arr1[0].type, use_gpu);
+        square_root(mag2, len * dimensions, arr1[0].type, use_gpu);
+        multiply(mag1, mag2, len * dimensions, arr1[0].type, use_gpu);
+        divide(dot, mag1, len * dimensions, arr1[0].type, use_gpu);
+
+        memcpy(dest, dot_, sizeof(float) * len);
+    }
     free(dot_);
     free(mag1);
     free(mag2);
@@ -139,12 +204,23 @@ EXPORT void cosine_similarity(const ndvector_t *arr1, const ndvector_t *arr2, fl
 
 EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * len * sizes[arr1[0].type]);
-    memcpy(copy, arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
 
+    if (use_gpu) {
+        gpuptr_t devarr1 = upload(arr1[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
+        gpuptr_t devarr2 = upload(arr2[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
+        
+        subtract(devarr1, devarr2, len, arr1[0].type, use_gpu);
+        absolute_val(devarr1, arr1[0].dimensions * len, arr1[0].type, use_gpu);
 
-    subtract(copy, arr2[0].data, len, arr1[0].type, use_gpu);
-    absolute_val(copy, arr1[0].dimensions * len, arr1[0].type, use_gpu);
-
+        download(devarr1, sizes[arr1[0].type] * len * arr1[0].dimensions, copy);
+        devfree(devarr2);
+    }
+    else {
+        memcpy(copy, arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+        subtract(copy, arr2[0].data, len, arr1[0].type, use_gpu);
+        absolute_val(copy, arr1[0].dimensions * len, arr1[0].type, use_gpu);
+    }
+    
     void *sub_arr;
 
     for (int i = 0; i < len; i++) {
@@ -162,12 +238,23 @@ EXPORT void project(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_
 
     dot(arr1, arr2, dots, len, use_gpu);
     magnitude(arr2, len, mags, use_gpu);
-    power_by(mags, 2, len, DT_FLOAT, use_gpu);
+
+    if (use_gpu) {
+        gpuptr_t devmags = upload(mags, sizeof(float) * len);
+
+        power_by(devmags, 2, len, DT_FLOAT, true);
+
+        download(devmags, sizeof(float) * len, mags);
+    }
+    else {
+        power_by(mags, 2, len, DT_FLOAT, false);
+    }
 
     void *sub_arr;
     for (int i = 0; i < len; i++) {
         sub_arr = get_sub_array(arr1[0].data, sizes[arr1[0].type], i * arr1[0].dimensions, (i+1) * arr1[0].dimensions);
-        multiply_by(sub_arr, mags[i], arr1[0].dimensions, arr1[0].type, use_gpu);
+        multiply_by(sub_arr, mags[i], arr1[0].dimensions, arr1[0].type, false);
+        memcpy(arr1[i].data, sub_arr, sizeof(float) * arr1[0].dimensions);
     }
 
     free(dots);
@@ -175,20 +262,33 @@ EXPORT void project(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_
     return;
 }
 
-EXPORT void angle(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
+EXPORT void angle(ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     float *dots = malloc(len * arr1[0].dimensions * sizeof(float));
     float *mags1 = malloc(len * arr1[0].dimensions * sizeof(float));
-    //float *mags2 = malloc(len * arr1[0].dimensions * sizeof(float));
 
     dot(arr1, arr2, dots, len * arr1[0].dimensions, use_gpu);
     magnitude(arr1, len * arr1[0].dimensions, mags1, use_gpu);
-    //magnitude(arr2, len * arr1[0].dimensions, mags1, use_gpu);
 
-    square_root(mags1, len * arr1[0].dimensions, arr1[0].type, use_gpu);
-    //square_root(mags2, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t devmags1 = upload(mags1, sizeof(float) * len);
+        gpuptr_t devdots = upload(dots, sizeof(float) * len);
 
-    divide(dots, mags1, len, arr1[0].type, use_gpu);
-    arccosine(dots, len, arr1[0].type, use_gpu);
+        square_root(devmags1, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+
+        divide(devdots, devmags1, len, arr1[0].type, use_gpu);
+        arccosine(devdots, len, arr1[0].type, use_gpu);
+
+        devfree(devmags1);
+        download(devdots, sizeof(float) * len, dest);
+    }
+    else {
+        square_root(mags1, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+
+        divide(dots, mags1, len, arr1[0].type, use_gpu);
+        arccosine(dots, len, arr1[0].type, use_gpu);
+        
+        memcpy(dest, dots, sizeof(float) * len);
+    }
     
     free(dots);
     free(mags1);
@@ -224,27 +324,48 @@ EXPORT void gaussian_rbf(const ndvector_t *arr1, const ndvector_t center, float 
         memcpy(center_v[i].data, center.data, sizes[arr1[0].type] * arr1[0].dimensions); //WHY ALWAYS THAT FRICKING MEMCPY
     }
 
-    subtract(copy[0].data, center_v[0].data, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t devarr1 = upload(arr1[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
+        gpuptr_t devcenter = upload(center_v[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
 
-    power_by(copy[0].data, 2, len * arr1[0].dimensions, arr1[0].type, use_gpu);
+        subtract(devarr1, devcenter, len * arr1[0].dimensions, arr1[0].type, true);
+
+        power_by(devarr1, 2, len * arr1[0].dimensions, arr1[0].type, true);
+        
+        download(devarr1, sizes[arr1[0].type] * len * arr1[0].dimensions, copy[0].data);
+        devfree(devcenter);
+    }
 
     float *sum = malloc(sizeof(float) * len);
 
     void *sub_arr;
 
-    SIMD_LOOP_32
+    //summary is already SIMDed so no need to SIMD this
     for (int j = 0; j < len; j++) {
         sub_arr = get_sub_array(copy[0].data, sizes[arr1[0].type], j * arr1[0].dimensions, (j+1) * arr1[0].dimensions);
         sum[j] = (float)summary(sub_arr, arr1[0].dimensions, DT_FLOAT);
     }
 
-    divide_by(sum, denom, len, DT_FLOAT, use_gpu);
+    if (use_gpu) {
+        gpuptr_t devsum = upload(sum, sizeof(float) * len);
 
-    multiply_by(sum, -1, len, DT_FLOAT, use_gpu);
+        divide_by(devsum, denom, len, DT_FLOAT, true);
+ 
+        multiply_by(devsum, -1, len, DT_FLOAT, true);
 
-    exponential(sum, len, DT_FLOAT, use_gpu);
+        exponential(devsum, len, DT_FLOAT, true);
 
-    memcpy(dest, sum, sizeof(float) * len);
+        download(devsum, sizeof(float) * len, dest);
+    }
+    else {
+        divide_by(sum, denom, len, DT_FLOAT, false);
+ 
+        multiply_by(sum, -1, len, DT_FLOAT, false);
+
+        exponential(sum, len, DT_FLOAT, false);
+
+        memcpy(dest, sum, sizeof(float) * len);
+    }
 
     free(center_v[0].data);
     free(center_v);
@@ -255,7 +376,11 @@ EXPORT void gaussian_rbf(const ndvector_t *arr1, const ndvector_t center, float 
 }
 
 EXPORT void generate_random_vector(ndvector_t *arr, int dimensions, int len, bool use_gpu) {
-    generate_random_array(arr[0].data, len, 123, arr[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t devarr = upload(arr[0].data, dimensions * len * sizes[arr[0].type]);
+        generate_random_array(devarr, len, 123, arr[0].type, true);
+    }
+    else generate_random_array(arr[0].data, len, 123, arr[0].type, false);
 }
 
 /*EXPORT void vctr_relu(const ndvector_t *arr, bool *dest, int len) {
@@ -263,17 +388,57 @@ EXPORT void generate_random_vector(ndvector_t *arr, int dimensions, int len, boo
 }*/
 
 EXPORT void vctr_add(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
-    add(arr1[0].data, arr2[0].data, len, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev1 = upload(arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+        gpuptr_t dev2 = upload(arr2[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+
+        add(dev1, dev2, len, arr1[0].type, true);
+
+        devfree(dev2);
+        download(dev1, arr1[0].dimensions * len * sizes[arr1[0].type], arr1[0].data);
+        return;
+    }
+    else add(arr1[0].data, arr2[0].data, len, arr1[0].type, false);
 }
 
 EXPORT void vctr_subtract(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
-    subtract(arr1[0].data, arr2[0].data, len, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev1 = upload(arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+        gpuptr_t dev2 = upload(arr2[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+
+        subtract(dev1, dev2, len, arr1[0].type, true);
+
+        devfree(dev2);
+        download(dev1, arr1[0].dimensions * len * sizes[arr1[0].type], arr1[0].data);
+        return;
+    }
+    else subtract(arr1[0].data, arr2[0].data, len, arr1[0].type, false);
 }
 
 EXPORT void vctr_multiply(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
-    multiply(arr1[0].data, arr2[0].data, len, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev1 = upload(arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+        gpuptr_t dev2 = upload(arr2[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+
+        multiply(dev1, dev2, len, arr1[0].type, true);
+
+        devfree(dev2);
+        download(dev1, arr1[0].dimensions * len * sizes[arr1[0].type], arr1[0].data);
+        return;
+    }
+    else multiply(arr1[0].data, arr2[0].data, len, arr1[0].type, false);
 }
 
 EXPORT void vctr_divide(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
-    divide(arr1[0].data, arr2[0].data, len, arr1[0].type, use_gpu);
+    if (use_gpu) {
+        gpuptr_t dev1 = upload(arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+        gpuptr_t dev2 = upload(arr2[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
+
+        divide(dev1, dev2, len, arr1[0].type, true);
+
+        devfree(dev2);
+        download(dev1, arr1[0].dimensions * len * sizes[arr1[0].type], arr1[0].data);
+        return;
+    }
+    else divide(arr1[0].data, arr2[0].data, len, arr1[0].type, false);
 }

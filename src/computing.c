@@ -986,7 +986,7 @@ void absCPU_dbl(double *arr, int len) {
 
 EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type1Args args = {arr1, arr2, len, type};
+        type1Args args = {upload(arr1, len * sizes[type]), upload(arr2, len * sizes[type]), len, type};
         
         LaunchGPU((void*)&args, 0);
         return;
@@ -1012,7 +1012,7 @@ EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
 
 EXPORT void subtract(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type1Args args = {arr1, arr2, len, type};
+        type1Args args = {upload(arr1, len * sizes[type]), upload(arr2, len * sizes[type]), len, type};
         
         LaunchGPU((void*)&args, 1);
         return;
@@ -1038,7 +1038,7 @@ EXPORT void subtract(void *arr1, void *arr2, int len, datatype_t type, bool useG
 
 EXPORT void multiply(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type1Args args = {arr1, arr2, len, type};
+        type1Args args = {upload(arr1, len * sizes[type]), upload(arr2, len * sizes[type]), len, type};
         
         LaunchGPU((void*)&args, 2);
         return;
@@ -1064,7 +1064,7 @@ EXPORT void multiply(void *arr1, void *arr2, int len, datatype_t type, bool useG
 
 EXPORT void divide(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type1Args args = {arr1, arr2, len, type};
+        type1Args args = {upload(arr1, len * sizes[type]), upload(arr2, len * sizes[type]), len, type};
         
         LaunchGPU((void*)&args, 3);
         return;
@@ -1090,7 +1090,7 @@ EXPORT void divide(void *arr1, void *arr2, int len, datatype_t type, bool useGPU
 
 EXPORT void power(void *arr1, void *arr2, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type1Args args = {arr1, arr2, len, type};
+        type1Args args = {upload(arr1, len * sizes[type]), upload(arr2, len * sizes[type]), len, type};
         
         LaunchGPU((void*)&args, 4);
         return;
@@ -1116,7 +1116,7 @@ EXPORT void power(void *arr1, void *arr2, int len, datatype_t type, bool useGPU)
 
 EXPORT void square_root(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 5);
         return;
@@ -1142,7 +1142,7 @@ EXPORT void square_root(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void exponential(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 6);
         return;
@@ -1168,7 +1168,7 @@ EXPORT void exponential(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void logarithmic(void *arr, int len, datatype_t type, int base, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, base, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, base, type};
         
         LaunchGPU((void*)&args, 7);
         return;
@@ -1194,7 +1194,7 @@ EXPORT void logarithmic(void *arr, int len, datatype_t type, int base, bool useG
 
 EXPORT void sine(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 8);
         return;
@@ -1220,7 +1220,7 @@ EXPORT void sine(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void cosine(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 9);
         return;
@@ -1246,7 +1246,7 @@ EXPORT void cosine(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void tangent(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 10);
         return;
@@ -1272,7 +1272,7 @@ EXPORT void tangent(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void cmpt_floor(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 12);
         return;
@@ -1297,7 +1297,7 @@ EXPORT void cmpt_floor(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void ceiling(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 13);
         return;
@@ -1322,7 +1322,7 @@ EXPORT void ceiling(void *arr, int len, datatype_t type, bool useGPU) {
 
 EXPORT void cmpt_round(void *arr, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 14);
         return;
@@ -1437,7 +1437,7 @@ EXPORT double product(void *arr, int len, datatype_t type) {
 
 EXPORT void generate_random_array(void *arr, int len, int multiplier, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr, len, multiplier, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, multiplier, type};
 
         LaunchGPU((void*)&args, 19);
     }
@@ -1462,7 +1462,7 @@ EXPORT void generate_random_array(void *arr, int len, int multiplier, datatype_t
 
 EXPORT void add_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr1, len, x, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, x, type};
         
         LaunchGPU((void*)&args, 14);
         return;
@@ -1488,7 +1488,7 @@ EXPORT void add_by(void *arr1, double x, int len, datatype_t type, bool useGPU) 
 
 EXPORT void subtract_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr1, len, x, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, x, type};
         
         LaunchGPU((void*)&args, 15);
         return;
@@ -1514,7 +1514,7 @@ EXPORT void subtract_by(void *arr1, double x, int len, datatype_t type, bool use
 
 EXPORT void multiply_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr1, len, x, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, x, type};
         
         LaunchGPU((void*)&args, 16);
         return;
@@ -1540,7 +1540,7 @@ EXPORT void multiply_by(void *arr1, double x, int len, datatype_t type, bool use
 
 EXPORT void divide_by(void *arr1, double x, int len, datatype_t type, bool useGPU) {
     if (useGPU) {
-        type2Args args = {arr1, len, x, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, x, type};
         
         LaunchGPU((void*)&args, 17);
         return;
@@ -1566,7 +1566,7 @@ EXPORT void divide_by(void *arr1, double x, int len, datatype_t type, bool useGP
 
 EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, x, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, x, type};
         
         LaunchGPU((void*)&args, 18);
         return;
@@ -1592,7 +1592,7 @@ EXPORT void power_by(void *arr1, double x, int len, datatype_t type, bool use_gp
 
 EXPORT void arcsine(void *arr1, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, 0, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 20);
         return;
@@ -1618,7 +1618,7 @@ EXPORT void arcsine(void *arr1, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void arccosine(void *arr1, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, 0, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 21);
         return;
@@ -1644,7 +1644,7 @@ EXPORT void arccosine(void *arr1, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void arctangent(void *arr1, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, 0, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 22);
         return;
@@ -1670,7 +1670,7 @@ EXPORT void arctangent(void *arr1, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void sineh(void *arr1, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, 0, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 23);
         return;
@@ -1696,7 +1696,7 @@ EXPORT void sineh(void *arr1, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void cosineh(void *arr1, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, 0, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 24);
         return;
@@ -1722,7 +1722,7 @@ EXPORT void cosineh(void *arr1, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void tangenth(void *arr1, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr1, len, 0, type};
+        type2Args args = {upload(arr1, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 25);
         return;
@@ -1748,7 +1748,7 @@ EXPORT void tangenth(void *arr1, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void sigmoid(void *arr, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 26);
         return;
@@ -1774,7 +1774,7 @@ EXPORT void sigmoid(void *arr, int len, datatype_t type, bool use_gpu) {
 
 EXPORT void absolute_val(void *arr, int len, datatype_t type, bool use_gpu) {
     if (use_gpu) {
-        type2Args args = {arr, len, 0, type};
+        type2Args args = {upload(arr, len * sizes[type]), len, 0, type};
         
         LaunchGPU((void*)&args, 27);
         return;

@@ -3,6 +3,11 @@
 #include "libc_enhanced.h"
 #include "data_structure.h"
 
+typedef void* gpuptr_t;
+gpuptr_t upload(void *ptr, int size);
+void download(gpuptr_t ptr, int size, void *dest);
+void devfree(gpuptr_t ptr);
+
 EXPORT void add(void *arr1, void *arr2, int len, datatype_t type, bool useGPU);
 EXPORT void subtract(void *arr1, void *arr2, int len, datatype_t type, bool useGPU);
 EXPORT void multiply(void *arr1, void *arr2, int len, datatype_t type, bool useGPU);
@@ -48,7 +53,7 @@ EXPORT int search_max(const void *arr, int len, datatype_t type);
 EXPORT double standard_deviation(const void *arr, int len, datatype_t type, bool useGPU);
 EXPORT double percentile(const void *arr, int percent, int len, datatype_t type);
 EXPORT double product(const void *arr, int len, datatype_t type);
-EXPORT void sigmoid(void *arr, int len, datatype_t type, bool use_gpu);
+EXPORT void sig5moid(void *arr, int len, datatype_t type, bool use_gpu);
 EXPORT void relu(void *arr, int len, bool *dest, datatype_t type, bool use_gpu);
 
 EXPORT void stream_file(char *path, char *dest, char *fnName); 
