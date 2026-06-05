@@ -53,7 +53,7 @@ EXPORT int search_max(const void *arr, int len, datatype_t type);
 EXPORT double standard_deviation(const void *arr, int len, datatype_t type, bool useGPU);
 EXPORT double percentile(const void *arr, int percent, int len, datatype_t type);
 EXPORT double product(const void *arr, int len, datatype_t type);
-EXPORT void sig5moid(void *arr, int len, datatype_t type, bool use_gpu);
+EXPORT void sigmoid(void *arr, int len, datatype_t type, bool use_gpu);
 EXPORT void relu(void *arr, int len, bool *dest, datatype_t type, bool use_gpu);
 
 EXPORT void stream_file(char *path, char *dest, char *fnName); 

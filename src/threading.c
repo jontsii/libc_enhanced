@@ -58,3 +58,41 @@ void thread_close() {
     return;
 }
 #endif
+
+#if defined(_WIN32) || defined(_WIN64)
+HANDLE mutex_unlocked;
+#else
+int *mutex_unlocked;
+#endif
+
+void mutex_init() {
+    #if defined(_WIN32) || defined(_WIN64)
+    mutex_unlocked = CreateEvent(NULL, FALSE, FALSE, NULL);
+    #else
+    int *mutex_unlocked = malloc(sizeof(int));
+    *mutex_unlocked = 0;
+    #endif
+}
+
+void mutex_lock(mutex_t *m) {
+    if (m->locked) {
+        #if defined(_WIN32) || defined(_WIN64)
+        WaitForSingleObject(mutex_unlocked, INFINITE);
+        #else
+        #include <linux/futex.h>
+        futex(mutex_unlocked, FUTEX_WAIT, 1);
+        #endif
+    }
+    m->locked = true;
+    return;
+}
+
+void mutex_unlock(mutex_t *m) {
+    m->locked = false;
+    #if defined(_WIN32) || defined(_WIN64)
+    SetEvent(mutex_unlocked);
+    #else
+    *mutex_unlocked = 1;
+    #endif
+}
+
