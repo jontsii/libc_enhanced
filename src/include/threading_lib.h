@@ -19,11 +19,17 @@ typedef struct {fptr fn;
 #endif //WIN32
        	       	} thread;
 
-typedef struct {bool locked;} mutex_t;
-void mutex_init();
+typedef struct {bool locked;
+				#if defined(_WIN32) || defined(_WIN64)
+				HANDLE unlocked;
+				#else
+				int *unlocked;
+				#endif
+				} mutex_t;
+
+void mutex_init(mutex_t *m);
 void mutex_lock(mutex_t *m);
 void mutex_unlock(mutex_t *m);
-
 
 typedef struct {thread *threads; int thread_count; fptr *tasks;
 				int task_count; void *worker_data;
