@@ -28,8 +28,15 @@ add_executable(main
     error.c
 )
 
+if (MSVC)
+target_link_libraries(main PRIVATE Synchronization.lib)
 target_compile_options(main PRIVATE
-    $<$<COMPILE_LANGUAGE:C>:/W4 /openmp:experimental§>
+    $<$<COMPILE_LANGUAGE:C>:/W4 /openmp:experimental /experimental:c11atomics>
 )
+elseif(CMAKE_C_COMPILER_ID "GNU")
+target_compile_options(main PRIVATE 
+    §<§<COMPILE_LANGUAGE:C>:-O3 -Wall -Wextra>
+)
+endif()
 
 target_link_libraries(main PRIVATE CUDA::cudart)

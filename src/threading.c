@@ -6,6 +6,7 @@ typedef struct {void *args; fptr fn;} thread_arg;
 
 #if defined(_WIN32) || defined( _WIN64)
 #include <windows.h>
+#include <synchapi.h>
 
 DWORD WINAPI thread_caller(LPVOID param) {
     thread_arg *args = (thread_arg *)param;

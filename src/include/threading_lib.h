@@ -19,7 +19,8 @@ typedef struct {fptr fn;
 #endif //WIN32
        	       	} thread;
 
-typedef struct {bool locked;
+#include <stdatomic.h>
+typedef struct {atomic_bool locked;
 				int *unlocked;
 				} mutex_t;
 
