@@ -82,6 +82,11 @@ EXPORT void net_close() {
 
 #else
 
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+
 EXPORT address_t create_addr(char *ip, int port, protocol_t p) {
     address_t addr = {ip, port, NULL, p};
     if (p == PROTOCOL_UDP) {

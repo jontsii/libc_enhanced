@@ -26,6 +26,7 @@ add_executable(main
     vector_math.c
     os.c
     error.c
+    networking.c
 )
 
 if (MSVC)
