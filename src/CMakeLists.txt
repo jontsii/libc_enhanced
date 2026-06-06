@@ -12,7 +12,7 @@ set_source_files_properties(num_computing.cu PROPERTIES
     COMPILE_OPTIONS ""
 )
 
-add_executable(main
+add_library(libc_enhanced STATIC
     array.c
     computing.c
     data_structure.c
@@ -21,7 +21,22 @@ add_executable(main
     sort.c
     string.c
     threading.c
-    tester.c
+    time.c
+    vector_math.c
+    os.c
+    error.c
+    networking.c
+)
+
+add_library(libc_enhanced SHARED
+    array.c
+    computing.c
+    data_structure.c
+    num_computing.cu
+    search.c
+    sort.c
+    string.c
+    threading.c
     time.c
     vector_math.c
     os.c
