@@ -7,7 +7,7 @@
 char week_day[7][9] = {"sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"};
 
 typedef struct tm format_time;
-EXPORT void getTime(timestamp_t *t) {
+EXPORT void get_time(timestamp_t *t) {
     time_t now = time(NULL);
 
     format_time *time = gmtime(&now);
@@ -24,7 +24,7 @@ EXPORT void getTime(timestamp_t *t) {
     return;
 }
 
-EXPORT void addTime(timestamp_t *a, timestamp_t b) {
+EXPORT void add_time(timestamp_t *a, timestamp_t b) {
     a->year += b.year;
     a->month += b.month;
     a->day += b.day;

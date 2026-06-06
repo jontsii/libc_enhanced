@@ -86,7 +86,7 @@ void mutex_unlock(mutex_t *m) {
 
 typedef struct {void *args; fptr function; threadpool_t *pool;} worker_args;
 
-void wait(int *ptr, int expected_val) {
+EXPORT void wait(int *ptr, int expected_val) {
     #if defined(_WIN32) || defined(_WIN64)
     WaitOnAddress(ptr, &expected_val, sizeof(int), INFINITE);
     #else
@@ -95,7 +95,7 @@ void wait(int *ptr, int expected_val) {
 }
 
 //TODO: make function that runs tasks on EACH THREAD and when it finishes, schedules itself a new task to execute
-void thread_executor(void *args) {
+EXPORT void thread_executor(void *args) {
     worker_args *data = (worker_args*)args;
     fptr fn;
     while (data->pool->running) {
@@ -118,7 +118,7 @@ void thread_executor(void *args) {
     }
 }
 
-threadpool_t threadpool_create(int threads) {
+EXPORT threadpool_t threadpool_create(int threads) {
     threadpool_t pool;
     pool.threads = malloc(sizeof(thread) * threads);
     pool.thread_count = threads;
@@ -129,7 +129,7 @@ threadpool_t threadpool_create(int threads) {
     return pool;
 }
 
-void add_task(threadpool_t *pool, fptr task, void *args) {
+EXPORT void add_task(threadpool_t *pool, fptr task, void *args) {
     if (pool->task_count > pool->threads) {
         pool->task_count++;
         realloc(pool->tasks, sizeof(fptr) * pool->task_count);

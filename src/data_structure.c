@@ -2,10 +2,12 @@
 #include <string.h>
 #include "include/libc_enhanced.h"
 #include "include/data_structure.h"
+#include "include/error_lib.h"
 
 //LIST:
 EXPORT list list_create(int len, int elementSize) {
     list l = (list){malloc(elementSize * len), len, elementSize};
+    if (l.data == NULL) {create_error(SYSCALL_FAILURE, "allocation of memory failed in list_create", NULL); return;}
     return l;
 }
 
@@ -52,6 +54,8 @@ EXPORT void list_access(list *l, int index, void *var) {
 EXPORT void *list_get(list l, int index) {
     char *base = l.data;
     void *d = malloc(l.elementSize);
+    if (d == NULL) {create_error(SYSCALL_FAILURE, "allocation failed in list_get", NULL); return;}
+
     base += l.elementSize * index;
     memcpy(d, base, l.elementSize);
     return d;
@@ -99,11 +103,14 @@ EXPORT void map_access(map m, void *key, void *dest) {
 //ndvector_t
 EXPORT ndvector_t create_vector(int dimensions, datatype_t type) {
     ndvector_t v = {malloc(sizes[type] * dimensions), dimensions, type};
+    if (v.data == NULL) { create_error(SYSCALL_FAILURE, "allocation failed in create_vector", NULL); return;}
     return v;
 }
 
 EXPORT ndvector_t *create_vector_array(int amount, int dimensions, datatype_t type) {
     void *data = malloc(sizes[type] * dimensions * amount); //allocate 1 contigous block of memory so no flattening is needed in every function
+    if (data == NULL) {create_error(SYSCALL_FAILURE, "allocation failed in create_vector_array", NULL); return;}
+
     ndvector_t *v = malloc(sizes[DT_NDVECTOR] * amount);
 
     char *base = data;

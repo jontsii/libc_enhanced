@@ -9,14 +9,14 @@
 
 WSADATA wsa;
 
-void init() {
+EXPORT void init() {
     if(WSAStartup(MAKEWORD(2, 2), &wsa)) {
         create_error(SYSCALL_FAILURE, "In function init, WSAStartup failed", NULL);
     }
     return;
 }
 
-address_t create_addr(char *ip, int port, protocol_t p) {
+EXPORT address_t create_addr(char *ip, int port, protocol_t p) {
     address_t addr = {ip, port, NULL, p};
     if (p == PROTOCOL_UDP) {
         addr.fd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
@@ -29,7 +29,7 @@ address_t create_addr(char *ip, int port, protocol_t p) {
     }
 }
 
-void addr_connect(address_t addr) {
+EXPORT void addr_connect(address_t addr) {
     struct sockaddr_in _addr;
     _addr.sin_family = AF_INET;
     _addr.sin_port = htons(addr.port);
@@ -40,7 +40,7 @@ void addr_connect(address_t addr) {
     }
 }
 
-void addr_bind(int sock, int port) {
+EXPORT void addr_bind(int sock, int port) {
     struct sockaddr_in addr;
     addr.sin_family = AF_INET;
     addr.sin_port = htons(port);
@@ -51,11 +51,11 @@ void addr_bind(int sock, int port) {
     }
 }
 
-int addr_listen(int sock) {
+EXPORT int addr_listen(int sock) {
     return listen(sock, SOMAXCONN);
 }
 
-void addr_receive(int sock, char *buff) {
+EXPORT void addr_receive(int sock, char *buff) {
     SOCKET client;
     client = accept(sock, NULL, NULL);
     
@@ -68,15 +68,15 @@ void addr_receive(int sock, char *buff) {
     return;
 }
 
-void addr_send(char *msg, address_t addr) {
+EXPORT void addr_send(char *msg, address_t addr) {
     send(addr.fd, msg, strlen(msg), 0);
 }
 
-void close_sock(int sock) {
+EXPORT void close_sock(int sock) {
     closesocket(sock);
 }
 
-void net_close() {
+EXPORT void net_close() {
     WSACleanup();
 }
 

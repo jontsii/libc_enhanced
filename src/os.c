@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "include/error_lib.h"
 #if defined(_WIN32) || defined(_WIN64)
 #include <windows.h>
 #include <stdio.h>
@@ -8,9 +9,13 @@
 
 typedef LONG (WINAPI *RtlGetVersionPtr)(PRTL_OSVERSIONINFOW);
 
-EXPORT machinespecs_t GetMachineInfo() {
+EXPORT machinespecs_t set_machine_info() {
     machinespecs_t specs;
-    specs.os_data.name = malloc(16 * sizeof(char*)); specs.os_data.name = "windows";
+    specs.os_data.name = malloc(16 * sizeof(char*));
+    if (specs.os_data.name == NULL) create_error(SYSCALL_FAILURE, "In function get_machine_info, allocation failed", NULL);
+    return;
+
+    specs.os_data.name = "windows";
     //               |
     //get OS version v
 

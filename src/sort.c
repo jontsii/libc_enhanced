@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include "include/libc_enhanced.h"
 #include "include/threading_lib.h"
+#include "include/error_lib.h"
 #include <string.h>
 #ifdef _WIN32
 #define EXPORT __declspec(dllexport)
@@ -224,6 +225,7 @@ void qcksrt_dbl_wrapper(void *args) {
 
 void merge_int(int *arr, int left, int right) {
     int *new_arr = malloc(sizeof(int) * (right - left));
+    if (new_arr == NULL) {create_error(SYSCALL_FAILURE, "allocation of new array failed", NULL); return;}
     int mid = (left + right) / 2;
     int i = left;
     int j = mid;
@@ -273,6 +275,7 @@ void parallel_sort_int(int *arr, int len) {
 //float:
 void merge_flt(float *arr, int left, int right) {
     float *new_arr = malloc(sizeof(float) * (right - left));
+    if (new_arr == NULL) {create_error(SYSCALL_FAILURE, "allocation of new array failed", NULL); return;}
     int mid = (left + right) / 2;
     int i = left;
     int j = mid;
@@ -323,6 +326,7 @@ void parallel_sort_flt(float *arr, int len) {
 
 void merge_dbl(double *arr, int left, int right) {
     double *new_arr = malloc(sizeof(double) * (right - left));
+    if (new_arr == NULL) {create_error(SYSCALL_FAILURE, "allocation of new array failed", NULL); return;}
     int mid = (left + right) / 2;
     int i = left;
     int j = mid;

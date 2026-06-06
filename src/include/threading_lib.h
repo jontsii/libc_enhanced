@@ -33,12 +33,12 @@ typedef struct {thread *threads; int thread_count; fptr *tasks;
 				bool running; int available_tasks; int unfreed_task_data;
 				} threadpool_t;
 
-void wait(int *ptr, int expected_val);
+EXPORT void wait(int *ptr, int expected_val);
 
-threadpool_t threadpool_create(int threads);
-void add_task(threadpool_t *pool);
+EXPORT threadpool_t threadpool_create(int threads);
+EXPORT void add_task(threadpool_t *pool);
 
-void thread_create(fptr fn, void *args, thread *t);
-void thread_join(thread t);
-void thread_close(thread t); //cleanup function for threading
+EXPORT void thread_create(fptr fn, void *args, thread *t);
+EXPORT void thread_join(thread t);
+EXPORT void thread_close(thread t); //cleanup function for threading
 #endif

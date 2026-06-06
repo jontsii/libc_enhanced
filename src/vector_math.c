@@ -9,6 +9,7 @@
 
 EXPORT void dot(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * sizes[arr1[0].type] * len);
+    if (copy == NULL) {create_error(SYSCALL_FAILURE, "in function dot, allocation failed", NULL); return; }
 
     if (use_gpu) {
         gpuptr_t dev_arr1 = upload(arr1[0].data, len * sizes[arr1[0].type] * arr1[0].dimensions);
@@ -83,6 +84,7 @@ EXPORT ndvector_t sum_vectors(const ndvector_t *arr, int len) {
 
 EXPORT void euclidean_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * sizes[arr1[0].type] * len);
+    if (copy == NULL) {create_error(SYSCALL_FAILURE, "in function euclidean_distance, allocation failed", NULL); return; }
 
     if (use_gpu) {
         gpuptr_t dev_copy = upload(arr1[0].data, len * arr1[0].dimensions * sizes[arr1[0].type]);
@@ -131,6 +133,7 @@ EXPORT void scale(ndvector_t *arr, int len, float scalar, bool use_gpu) {
 
 EXPORT void magnitude(const ndvector_t *arr1, int len, float *dest, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * len * sizes[arr1[0].type]);
+    if (copy == NULL) {create_error(SYSCALL_FAILURE, "in function magnitude, allocation failed", NULL); return; }
     memcpy(copy, arr1[0].data, arr1[0].dimensions * len * sizes[arr1[0].type]);
 
     if (use_gpu) {
@@ -204,6 +207,7 @@ EXPORT void cosine_similarity(const ndvector_t *arr1, const ndvector_t *arr2, fl
 
 EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     void *copy = malloc(arr1[0].dimensions * len * sizes[arr1[0].type]);
+    if (copy == NULL) {create_error(SYSCALL_FAILURE, "in function manhattan_distance, allocation failed", NULL); return; }
 
     if (use_gpu) {
         gpuptr_t devarr1 = upload(arr1[0].data, sizes[arr1[0].type] * len * arr1[0].dimensions);
@@ -234,7 +238,9 @@ EXPORT void manhattan_distance(const ndvector_t *arr1, const ndvector_t *arr2, f
 
 EXPORT void project(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_gpu) {
     float *dots = malloc(sizeof(float) * len);
+    if (dots == NULL) {create_error(SYSCALL_FAILURE, "in function project, allocation failed", NULL); return; }
     float *mags = malloc(sizeof(float) * len);
+    if (mags == NULL) {create_error(SYSCALL_FAILURE, "in function project, allocation failed", NULL); return; }
 
     dot(arr1, arr2, dots, len, use_gpu);
     magnitude(arr2, len, mags, use_gpu);
@@ -264,7 +270,9 @@ EXPORT void project(ndvector_t *arr1, const ndvector_t *arr2, int len, bool use_
 
 EXPORT void angle(ndvector_t *arr1, const ndvector_t *arr2, float *dest, int len, bool use_gpu) {
     float *dots = malloc(len * arr1[0].dimensions * sizeof(float));
+    if (dots == NULL) {create_error(SYSCALL_FAILURE, "in function angle, allocation failed", NULL); return; }
     float *mags1 = malloc(len * arr1[0].dimensions * sizeof(float));
+    if (mags1 == NULL) {create_error(SYSCALL_FAILURE, "in function angle, allocation failed", NULL); return; }
 
     dot(arr1, arr2, dots, len * arr1[0].dimensions, use_gpu);
     magnitude(arr1, len * arr1[0].dimensions, mags1, use_gpu);

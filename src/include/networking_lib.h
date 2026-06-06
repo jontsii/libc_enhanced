@@ -15,13 +15,13 @@ typedef struct {char ip[46];
                 protocol_t p;
                 } address_t;
 
-void init();
-address_t create_addr(char *ip, int port, protocol_t p);
-void addr_connect(address_t addr);
-void addr_listen(int sock);
-void addr_receive(int sock, char *buff);
-void addr_send(char *msg, address_t addr);
-void close_sock(int sock);
-void net_close();
+EXPORT void init();
+EXPORT address_t create_addr(char *ip, int port, protocol_t p);
+EXPORT void addr_connect(address_t addr);
+EXPORT void addr_listen(int sock);
+EXPORT void addr_receive(int sock, char *buff);
+EXPORT void addr_send(char *msg, address_t addr);
+EXPORT void close_sock(int sock);
+EXPORT void net_close();
 
 #endif
